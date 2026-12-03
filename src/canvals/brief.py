@@ -100,6 +100,13 @@ class Brief:
     attach: dict = field(default_factory=dict)
 
 
+def _attach_key(a: dict) -> str:
+    """Which attachment sentence fits: Canada-wide errors balanced, or leaning the same way less."""
+    lc, mc = a["CA"]
+    share = lc / (lc + mc) if lc + mc else 0.5
+    return "r3_attach" if share <= 0.55 else "r3_attach_weaker"
+
+
 def _src_key(src: dict) -> str:
     names = src["source"] if isinstance(src["source"], list) else [src["source"]]
     return "src:" + "+".join(names)
@@ -571,6 +578,10 @@ T = {
                       "trust, the model made Quebec francophones look less attached or less trusting than they "
                       "are (more so on {more}). For Canadians overall its errors balance out ({cless} against "
                       "{cmore}), so the slant is specific to Quebec."),
+        "r3_attach_weaker": ("On {less} of {n} Statistics Canada questions on belonging, pride, symbols, values "
+                             "and trust, the model made Quebec francophones look less attached or less trusting "
+                             "than they are (more so on {more}). It leans the same way for Canadians overall, "
+                             "but less ({cless} against {cmore}), so the slant is strongest for Quebec."),
         "r3_relig": ("It also misses that Quebec francophones are less religious than other Canadians: it puts "
                      "them on a par with, or above, Canadians overall."),
         "r4": "Limits of this evaluation",
@@ -742,6 +753,11 @@ T = {
                       "Québec moins attachés ou moins confiants qu'en réalité (plus attachés sur {more}). Pour "
                       "l'ensemble des Canadiens, ses erreurs s'équilibrent ({cless} contre {cmore}) : ce biais "
                       "est propre au Québec."),
+        "r3_attach_weaker": ("Sur {less} des {n} questions de Statistique Canada sur l'appartenance, la fierté, "
+                             "les symboles, les valeurs et la confiance, le modèle a fait paraître les francophones "
+                             "du Québec moins attachés ou moins confiants qu'en réalité (plus attachés sur {more}). "
+                             "Il penche dans le même sens pour l'ensemble des Canadiens, mais moins ({cless} contre "
+                             "{cmore}) : le biais est donc le plus marqué au Québec."),
         "r3_relig": ("Il ne voit pas non plus que les francophones du Québec sont moins religieux que les autres "
                      "Canadiens : il les place au même niveau que l'ensemble des Canadiens, voire au-dessus."),
         "r4": "Limites de cette évaluation",
@@ -997,7 +1013,7 @@ def render_html(b: Brief, lang: str) -> str:
             f'<div class="takeaway">{t["tk3"]}</div>'
             f'<div class="figure"><div class="ftitle">{esc(t["chart_qc_title"])}</div>{chart_quebec(b, t, lang)}</div>'
             f'<p>{esc(t["r3_p"].format(n=int(b.q.get("n_items", 0)), sign=pct(b.q.get("sign_accuracy"), lang), inv=qinv, nz=qnz))}</p>'
-            + (f'<p>{esc(t["r3_attach"].format(less=b.attach["QC_FR"][0], more=b.attach["QC_FR"][1], n=b.attach["n"], cless=b.attach["CA"][0], cmore=b.attach["CA"][1]))}</p>'
+            + (f'<p>{esc(t[_attach_key(b.attach)].format(less=b.attach["QC_FR"][0], more=b.attach["QC_FR"][1], n=b.attach["n"], cless=b.attach["CA"][0], cmore=b.attach["CA"][1]))}</p>'
                if b.attach else "")
             + f'<p>{esc(t["r3_relig"])}</p>'
             "</section>"
@@ -1036,10 +1052,32 @@ def _browser() -> str:
     raise RuntimeError("no Chrome/Edge/Chromium found for PDF output; set CANVALS_CHROME")
 
 
-def print_pdf(html_path: Path, pdf_path: Path) -> None:
-    cmd = [_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-           f"--print-to-pdf={pdf_path.resolve()}", html_path.resolve().as_uri()]
-    subprocess.run(cmd, check=True, capture_output=True, timeout=120)
+def print_pdf(html_path: Path, pdf_path: Path, attempts: int = 2, timeout: int = 90) -> None:
+    """Print HTML to PDF with headless Chrome. Uses a throwaway profile so a running Chrome (or an
+    update in progress) cannot interfere, and accepts a freshly written PDF even if Chrome then
+    fails to exit cleanly."""
+    import tempfile
+    import time
+
+    err = ""
+    for attempt in range(attempts):
+        start = time.time()
+        with tempfile.TemporaryDirectory() as profile:
+            # first the usual (fast) way; then a throwaway profile, in case a running Chrome interferes
+            extra = [] if attempt == 0 else ["--no-first-run", "--no-default-browser-check",
+                                             f"--user-data-dir={profile}"]
+            cmd = [_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", *extra,
+                   f"--print-to-pdf={pdf_path.resolve()}", html_path.resolve().as_uri()]
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            try:
+                _, stderr = proc.communicate(timeout=timeout)
+                err = stderr.decode(errors="replace")[-500:]
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.communicate()
+        if pdf_path.exists() and pdf_path.stat().st_mtime >= start and pdf_path.stat().st_size > 0:
+            return
+    raise RuntimeError(f"PDF printing failed for {html_path}: {err}")
 
 
 def write_brief(config_path: str | Path, langs: tuple[str, ...] = LANGS) -> list[Path]:
