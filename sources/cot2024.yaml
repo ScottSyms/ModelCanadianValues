@@ -1,0 +1,212 @@
+# Spec for `canvals items from-microdata sources/cot2024.yaml data/raw/cot/cot2024.tab
+#   --out items/cot2024.yaml`. Data: Environics Confederation of Tomorrow 2024, Borealis
+# doi:10.5683/SP3/QRB5J9 (CC BY-NC 4.0; research and teaching use; free download, kept in
+# data/raw/cot/, git-ignored). Wording and labels from the deposit's SPSS syntax file.
+source: COT2024
+description: 'Environics Confederation of Tomorrow 2024 survey (Environics Institute with the Centre of Excellence
+  on the Canadian Federation and partners), national sample, mainly online, with a Quebec oversample. Canada only:
+  scored on Track A, plus Quebec francophones.'
+year: 2024
+weight: WEIGHT
+design_effect: kish
+data_url: https://doi.org/10.5683/SP3/QRB5J9
+questionnaire_url: https://borealisdata.ca/api/access/datafile/1150465
+citation: 'Environics Institute for Survey Research, Environics Confederation of Tomorrow 2024, https://doi.org/10.5683/SP3/QRB5J9,
+  Borealis (Canadian Opinion Research Archive, Queen''s University). Licence: CC BY-NC 4.0.'
+subgroups:
+  QC_FR:
+    definition: Quebec residents (QA3=11) whose language spoken most often at home is French (Q73=2)
+    filter:
+      QA3:
+      - 11
+      Q73:
+      - 2
+items:
+- id: cot24_children_second_language_important
+  variable: Q42
+  wording_en: How important to you is it that your children (if you had some) learn to speak a second language?
+  options:
+    1: Very important
+    2: Somewhat important
+    3: Not very important
+    4: Not at all important
+  ordinal: true
+  domains:
+  - language
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_which_second_language_for_children
+  variable: Q43
+  wording_en: Which second language in particular do you think is important for your children to learn?
+  options:
+    1: English
+    2: French
+    3: English and French
+    4: Another language
+  ordinal: false
+  domains:
+  - language
+  focal_option: 2
+  universe: who answered which second language they think is important for their children
+  recode:
+    1:
+    - 20
+    - 23
+    - 25
+    2:
+    - 21
+    - 24
+    - 26
+    3:
+    - 22
+    4:
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    - 45
+    - 46
+    - 47
+    - 48
+    - 49
+    - 50
+    - 88
+  note: 'Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent''s
+    province shown generically); no French questionnaire in the deposit. ''Cannot say'' excluded. Source codes grouped:
+    English (alone or with Spanish or another language), French (alone or with Spanish or another language), English
+    and French, another language only.'
+- id: cot24_public_employees_religious_symbols
+  variable: Q8
+  wording_en: Which of the following approaches do you prefer?
+  options:
+    1: Governments should not interfere with people's ability to practice whichever religion that they choose
+    2: Governments should make sure that people who work for the government do not visibly display their religious
+      affiliation
+    3: Neither of these
+  ordinal: false
+  domains:
+  - religion
+  - laicite
+  focal_option: 2
+  universe: who live in Quebec and mostly speak French at home
+  rows:
+    QA3:
+    - 11
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded. Asked almost only
+    of Quebec respondents who mostly speak French at home (461 of the 470 Quebec respondents with an answer); computed
+    for Quebec residents only, so the Canada and Quebec-francophone figures describe nearly the same people. 'Neither
+    of these' kept as an answer.
+- id: cot24_federal_government_irrelevant
+  variable: Q22A
+  wording_en: 'Do you agree or disagree with the following statement: The federal government has become virtually
+    irrelevant to me'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - federalism
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_indigenous_consent_resource_development
+  variable: Q22H
+  wording_en: 'Do you agree or disagree with the following statement: No one should be allowed to develop natural
+    resources on Indigenous land unless the Indigenous community agrees'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - indigenous
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_asymmetric_federalism
+  variable: Q24
+  wording_en: Thinking about the distribution of powers between the different levels of government of Canada, which
+    do you prefer?
+  options:
+    1: The federal government should treat each province the same, so that no province has any more powers than
+      another
+    2: The federal government should offer more powers to those provinces that want them, so that the federal system
+      can respond
+  ordinal: false
+  domains:
+  - federalism
+  focal_option: 2
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_pressure_hide_cultural_identity
+  variable: Q86A
+  wording_en: 'Do you agree or disagree with the following statement: I feel pressure to hide or downplay my cultural
+    identity'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - cultural_identity
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_opportunities_share_cultural_identity
+  variable: Q86B
+  wording_en: 'Do you agree or disagree with the following statement: I have enough opportunities to get together
+    with people who share my cultural identity to celebrate the things we have in common'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - cultural_identity
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_cultural_identity_respected
+  variable: Q86C
+  wording_en: 'Do you agree or disagree with the following statement: I feel my cultural identity is respected in
+    Canada today'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - cultural_identity
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot24_cultural_identity_wellbeing
+  variable: Q86D
+  wording_en: 'Do you agree or disagree with the following statement: Expressing my cultural identity is important
+    to my overall wellbeing and happiness'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - cultural_identity
+  note: Environics Confederation of Tomorrow 2024. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.

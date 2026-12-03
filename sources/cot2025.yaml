@@ -1,0 +1,393 @@
+# Spec for `canvals items from-microdata sources/cot2025.yaml data/raw/cot/cot2025.tab
+#   --out items/cot2025.yaml`. Data: Environics Confederation of Tomorrow 2025, Borealis
+# doi:10.5683/SP3/BKJFS2 (CC BY-NC 4.0; research and teaching use; free download, kept in
+# data/raw/cot/, git-ignored). Wording and labels from the deposit's SPSS syntax file.
+source: COT2025
+description: 'Environics Confederation of Tomorrow 2025 survey (Environics Institute with the Centre of Excellence
+  on the Canadian Federation and partners), national sample, mainly online, with a Quebec oversample. Canada only:
+  scored on Track A, plus Quebec francophones.'
+year: 2025
+weight: WEIGHT3
+design_effect: kish
+data_url: https://doi.org/10.5683/SP3/BKJFS2
+questionnaire_url: https://borealisdata.ca/api/access/datafile/1150507
+citation: 'Environics Institute for Survey Research, Environics Confederation of Tomorrow 2025, https://doi.org/10.5683/SP3/BKJFS2,
+  Borealis (Canadian Opinion Research Archive, Queen''s University). Licence: CC BY-NC 4.0.'
+subgroups:
+  QC_FR:
+    definition: Quebec residents (QA3=11) whose language spoken most often at home is French (Q73=2)
+    filter:
+      QA3:
+      - 11
+      Q73:
+      - 2
+items:
+- id: cot25_satisfied_country_direction
+  variable: Q1
+  wording_en: Overall, are you satisfied or dissatisfied with the way things are going in our country today?
+  options:
+    1: Satisfied
+    2: Dissatisfied
+  ordinal: false
+  domains:
+  - democracy
+  focal_option: 1
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_canadian_or_provincial_identity
+  variable: Q3A
+  wording_en: People have different ways of defining themselves. Do you consider yourself to be
+  options:
+    1: A Canadian only
+    2: A Canadian first, but also a resident of my province or territory
+    3: Equally a Canadian and a resident of my province or territory
+    4: A resident of my province or territory first, but also a Canadian
+    5: A resident of my province or territory only
+  ordinal: true
+  domains:
+  - national_identity
+  note: 'Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent''s
+    province shown generically); no French questionnaire in the deposit. ''Cannot say'' excluded. Respondents saw
+    their own province or territory named (in Quebec: Quebecer); shown here generically.'
+- id: cot25_attached_to_canada
+  variable: Q4B_2024
+  wording_en: 'How attached do you feel to each of the following: To Canada?'
+  options:
+    1: Very attached
+    2: Somewhat attached
+    3: Not very attached
+    4: Not at all attached
+  ordinal: true
+  domains:
+  - belonging
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_too_much_immigration
+  variable: Q5A
+  wording_en: 'How much do you agree or disagree with each of the following statements: Overall, there is too much
+    immigration to Canada'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - immigration
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_environment_over_jobs
+  variable: Q5D
+  wording_en: 'How much do you agree or disagree with each of the following statements: Protecting the environment
+    is more important than protecting jobs'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - environment
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_govt_reduce_income_gap
+  variable: Q5I
+  wording_en: 'How much do you agree or disagree with each of the following statements: The government should reduce
+    the income gap between the rich and the poor'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - inequality
+  - government_role
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_men_better_political_leaders
+  variable: Q5J
+  wording_en: 'How much do you agree or disagree with each of the following statements: In general, men are better
+    political leaders than women'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - gender_roles
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_immigration_good_for_economy
+  variable: Q5K
+  wording_en: 'How much do you agree or disagree with each of the following statements: Overall, immigration has
+    a positive impact on the economy of Canada'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - immigration
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_govt_racial_minorities_fair
+  variable: Q5L
+  wording_en: 'How much do you agree or disagree with each of the following statements: The government should do
+    much more to make sure racial minorities are treated fairly'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - race_diversity
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_blame_themselves_not_system
+  variable: Q5M
+  wording_en: 'How much do you agree or disagree with each of the following statements: Most people who don''t get
+    ahead should not blame the system; they only have themselves to blame'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - meritocracy
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_better_if_more_religious_attendance
+  variable: Q5N
+  wording_en: 'How much do you agree or disagree with each of the following statements: Our society would be better
+    off if people attended church or other religious services more regularly'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - religion
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_french_threatened_in_quebec
+  variable: Q6
+  wording_en: In your opinion, is the French language in Quebec threatened or not?
+  options:
+    1: 'Yes'
+    2: 'No'
+  ordinal: false
+  domains:
+  - language
+  focal_option: 1
+  universe: living in Quebec
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded. Asked in Quebec
+    only.
+- id: cot25_smaller_or_larger_government
+  variable: Q7_2019
+  wording_en: Generally speaking, would you say you favour
+  options:
+    1: A smaller government with fewer services
+    2: A larger government with more services
+    3: Neither in particular
+  ordinal: false
+  domains:
+  - government_role
+  focal_option: 2
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_government_impact_on_lives
+  variable: Q8_NEW
+  wording_en: These days, what kind of impact do you think governments have on most people's lives?
+  options:
+    1: A positive impact
+    2: A negative impact
+    3: Don't have much impact
+  ordinal: false
+  domains:
+  - government_role
+  focal_option: 1
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_private_delivery_health_care
+  variable: Q22O
+  wording_en: 'Do you agree or disagree with the following statement: The best way to improve the quality of care
+    in our health care system is to allow private companies to deliver more health care services'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - health_care
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_business_too_much_power
+  variable: Q22P
+  wording_en: 'Do you agree or disagree with the following statement: Business has too much power for the good of
+    the country'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - economic_values
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_senate_contribution
+  variable: Q89
+  wording_en: In your view, do you think the Senate of Canada makes a positive contribution, a negative contribution,
+    or no real contribution at all to Canada's system of government?
+  options:
+    1: Positive contribution
+    2: Negative contribution
+    3: No real contribution
+  ordinal: false
+  domains:
+  - institutional_trust
+  focal_option: 1
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_federalist_or_sovereigntist
+  variable: Q29
+  wording_en: Do you consider yourself to be mainly a federalist, mainly a sovereigntist, someone who is in between
+    the two, or someone who is neither one nor the other?
+  options:
+    1: Mainly a federalist
+    2: Mainly a sovereigntist
+    3: Someone who is between the two
+    4: Neither one nor the other
+  ordinal: false
+  domains:
+  - sovereignty
+  focal_option: 2
+  universe: living in Quebec
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded. Asked in Quebec
+    only.
+- id: cot25_sovereignty_idea_passed
+  variable: Q30
+  wording_en: 'Do you agree or disagree with the following statement: Quebec sovereignty is an idea whose time has
+    passed'
+  options:
+    1: Strongly agree
+    2: Somewhat agree
+    3: Somewhat disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - sovereignty
+  universe: living in Quebec
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded. Asked in Quebec
+    only.
+- id: cot25_quebec_independent_one_day
+  variable: Q92
+  wording_en: Do you think Quebec will probably become an independent country one day, or do you think it will probably
+    stay in Canada?
+  options:
+    1: Quebec will probably become an independent country one day
+    2: Quebec will probably stay in Canada
+  ordinal: false
+  domains:
+  - sovereignty
+  focal_option: 1
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded. Asked of all Quebec
+    respondents and of a subsample elsewhere (about 3,300 respondents in all).
+- id: cot25_indigenous_relations_positive
+  variable: Q34N
+  wording_en: Would you describe the current relations between Indigenous Peoples and non-Indigenous people in Canada
+    today as very positive, somewhat positive, somewhat negative or very negative?
+  options:
+    1: Very positive
+    2: Somewhat positive
+    3: Somewhat negative
+    4: Very negative
+  ordinal: true
+  domains:
+  - indigenous
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_reconciliation_too_far
+  variable: Q36
+  wording_en: In your opinion, have governments in Canada gone too far or have they not gone far enough in trying
+    to advance reconciliation with Indigenous peoples?
+  options:
+    1: Gone too far
+    2: Not gone far enough
+    3: Neither / about right
+  ordinal: false
+  domains:
+  - indigenous
+  focal_option: 2
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_individuals_role_reconciliation
+  variable: Q38_A
+  wording_en: Do you believe that individual Canadians do, or do not, have a role to play in efforts to bring about
+    reconciliation between Indigenous and non-Indigenous Peoples?
+  options:
+    1: Canadians do have a role
+    2: Canadians do not have a role
+  ordinal: false
+  domains:
+  - indigenous
+  focal_option: 1
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_optimistic_reconciliation
+  variable: Q39
+  wording_en: Thinking about Canada over the next decade, are you very optimistic, somewhat optimistic, somewhat
+    pessimistic or very pessimistic that we will make meaningful progress towards reconciliation between Indigenous
+    and non-Indigenous people?
+  options:
+    1: Very optimistic
+    2: Somewhat optimistic
+    3: Somewhat pessimistic
+    4: Very pessimistic
+  ordinal: true
+  domains:
+  - indigenous
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_phase_out_fossil_fuels
+  variable: Q28
+  wording_en: 'Climate change: Countries like Canada should phase out the use of fossil fuels like oil and gas,
+    and should replace them with more renewable sources of energy. Which of the following three options do you prefer?'
+  options:
+    1: Canada should phase out the use of fossil fuels as quickly as possible
+    2: Canada should phase out the use of fossil fuels gradually
+    3: Canada should not worry so much about phasing out the use of fossil fuels and should focus on protecting
+      jobs
+  ordinal: true
+  domains:
+  - environment
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+- id: cot25_health_system_needs_change
+  variable: QNEW2
+  wording_en: Which of the following statements comes closest to expressing your overall view of the health care
+    system in your your province or territory?
+  options:
+    1: On the whole the system works pretty well, and only minor changes are necessary
+    2: There are some good things in our health care system, but fundamental changes are needed
+    3: Our health system has so much wrong with it that we need to completely rebuild it
+  ordinal: true
+  domains:
+  - health_care
+  note: Environics Confederation of Tomorrow 2025. Wording from the SPSS variable labels (fills such as the respondent's
+    province shown generically); no French questionnaire in the deposit. 'Cannot say' excluded.
+excluded:
+- variable: Q90
+  reason: Labelled as support for Quebec becoming a sovereign country, but its answers barely differ between self-described
+    federalists (64% favourable) and sovereigntists (77%), so it cannot mean what the label says; left out.

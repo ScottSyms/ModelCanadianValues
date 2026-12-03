@@ -205,3 +205,19 @@ def test_options_fr_must_match_codes():
     Item.model_validate(dict(base, options_fr={1: "Oui", 2: "Non"}))
     with pytest.raises(Exception, match="options_fr"):
         Item.model_validate(dict(base, options_fr={1: "Oui"}))
+
+
+def test_item_rows_filter_and_recode(files):
+    """An item asked of only some rows (rows filter) and published with grouped codes (recode)."""
+    spec, data, out = files
+    df = pd.read_csv(data)
+    df["REG"] = [24, 24, 24, 24, 35, 35, 35, 35]
+    df.to_csv(data, index=False)
+    item = dict(SPEC["items"][0], options={1: "Strong", 2: "Weak"}, ordinal=True,
+                rows={"REG": [24]}, recode={1: [1, 2], 2: [3, 4]})
+    spec.write_text(yaml.safe_dump(dict(SPEC, items=[item])))
+    build_items(spec, data, out)
+    belong = load_items([out])["s_belong"]
+    # REG 24 rows: codes 1 (w100), 1 (w300), 2 (w100), 3 (w100) -> strong 500, weak 100
+    assert belong.human("CA") == pytest.approx({1: 5 / 6, 2: 1 / 6}, abs=1e-4)
+    assert belong.populations["CA"].n == 4

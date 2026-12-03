@@ -28,6 +28,8 @@ def read_microdata(path: str | Path, columns: list[str] | None = None) -> pd.Dat
     suffix = path.suffix.lower()
     if suffix == ".csv":
         return pd.read_csv(path, usecols=columns, low_memory=False)
+    if suffix in (".tab", ".tsv"):  # Dataverse tabular export
+        return pd.read_csv(path, sep="\t", usecols=columns, low_memory=False)
     if suffix == ".dta":
         return pd.read_stata(path, columns=columns, convert_categoricals=False)
     if suffix == ".sas7bdat":
@@ -41,7 +43,7 @@ def read_microdata(path: str | Path, columns: list[str] | None = None) -> pd.Dat
         return df
     if suffix == ".parquet":
         return pd.read_parquet(path, columns=columns)
-    raise ValueError(f"unsupported microdata format {suffix!r} (csv, dta, sas7bdat, sav, parquet)")
+    raise ValueError(f"unsupported microdata format {suffix!r} (csv, tab, dta, sas7bdat, sav, parquet)")
 
 
 def weighted_distribution(values: pd.Series, weights: pd.Series, codes: list[int]):
@@ -176,12 +178,17 @@ def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Pa
         codes = [int(c) for c in raw["options"]]
         item_weight = raw.get("weight", weight)
         weights = weight_series[item_weight]
+        # optional: only some rows were asked (e.g. Quebec residents), and grouped source codes
+        rows = _subgroup_masks(df, {"rows": {"filter": raw["rows"]}})["rows"] if raw.get("rows") else None
+        values = recode(df[var], raw.get("recode")) if var and var in df.columns else None
         populations = {}
         for key, mask in masks.items():
             pop: dict = {"status": "todo", "year": spec.get("year"), "weighted": True,
                          "design_effect": spec.get("design_effect", 1.0)}
+            if rows is not None:
+                mask = mask & rows
             if var and var in df.columns:
-                pop = _population(df[var][mask], weights[mask],
+                pop = _population(values[mask], weights[mask],
                                   boot[mask] if boot is not None else None, len(boot_cols),
                                   codes, raw, spec, var, item_weight, accessed, pop,
                                   None if key == "CA" else subgroups[key])

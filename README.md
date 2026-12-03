@@ -65,9 +65,11 @@ API keys come from environment variables: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
 canvals items inspect data/raw/gss2020/<file>.csv BELONG                 # find variables and codes
 canvals items from-microdata sources/gss2020.yaml data/raw/gss2020/<file>.csv --out items/gss2020.yaml
 canvals items from-microdata sources/ces2025.yaml data/raw/ces2025/2025_CES_v1.dta --out items/ces2025.yaml
+canvals items from-microdata sources/cot2025.yaml data/raw/cot/cot2025.tab --out items/cot2025.yaml
+canvals items from-microdata sources/cot2024.yaml data/raw/cot/cot2024.tab --out items/cot2024.yaml
 ```
 
-The 2025 CES data and codebook are a free download from Harvard Dataverse (doi:10.7910/DVN/2YAQ8D, CC BY-NC 4.0). A spec item can name its own `weight` column (the CES has one per survey wave), and can carry `wording_fr` and `options_fr`.
+The 2025 CES data and codebook are a free download from Harvard Dataverse (doi:10.7910/DVN/2YAQ8D, CC BY-NC 4.0). The Confederation of Tomorrow files (2019–2025) are a free download from Borealis, in Queen's University's CORA collection (CC BY-NC 4.0). A spec item can name its own `weight` column (the CES has one per survey wave), limit itself to some `rows` (a question asked only in Quebec), group source codes with `recode`, and carry `wording_fr` and `options_fr`.
 
 Map each question's `variable` in `sources/gss2020.yaml` to a PUMF column first, and check its answer codes against the codebook. A `subgroups` block in the spec adds subgroup populations; the GSS spec computes Quebec francophones (`QC_FR`: Quebec residents whose mother tongue is French). Add `C3` to a config's `conditions` to ask the Quebec-francophone persona; it is asked only for items with `QC_FR` data.
 

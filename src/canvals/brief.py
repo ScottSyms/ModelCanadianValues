@@ -100,6 +100,11 @@ class Brief:
     attach: dict = field(default_factory=dict)
 
 
+def _src_key(src: dict) -> str:
+    names = src["source"] if isinstance(src["source"], list) else [src["source"]]
+    return "src:" + "+".join(names)
+
+
 def _read(run: Path, name: str) -> pd.DataFrame:
     p = run / f"{name}.csv"
     return pd.read_csv(p) if p.exists() and p.stat().st_size > 1 else pd.DataFrame()
@@ -147,8 +152,9 @@ def compute(cfg: dict) -> Brief:
             "qc": _norm(rows, "C3", "QC_FR", rng),
         }
         for src in cfg.get("canada_only_sources", []):  # one bar per Canada-only survey
-            sub = ca_only[ca_only["item_id"].map(source_of) == src["source"]]
-            out_sets[f"src:{src['source']}"] = _norm(sub, "C1", "CA", rng)
+            names = src["source"] if isinstance(src["source"], list) else [src["source"]]
+            sub = ca_only[ca_only["item_id"].map(source_of).isin(names)]
+            out_sets[_src_key(src)] = _norm(sub, "C1", "CA", rng)
         return out_sets
 
     out.match = sets(model)
@@ -260,6 +266,8 @@ SOURCE_PATTERNS = {
     "Environics": r"Environics|AmericasBarometer|Americas Barometer|LAPOP|Focus Canada",
     "GSS2020": r"Statistics Canada|StatCan|Statistique Canada|General Social Survey|\bGSS\b",
     "CES2025": r"Canadian Election Stud|\bCES\b|[ÉE]tude électorale canadienne",
+    "COT2025": r"Confederation of Tomorrow|Confédération de demain|Environics",
+    "COT2024": r"Confederation of Tomorrow|Confédération de demain|Environics",
 }
 
 
@@ -310,7 +318,7 @@ def chart_match(b: Brief, t: dict, lang: str) -> str:
     """Horizontal bars: % of the way from random guessing (0) to a perfect match (100)."""
     srcs = b.cfg.get("canada_only_sources", [])
     rows = ([(t["set_intl"], b.match["intl"])]
-            + ([(src["label"][lang], b.match[f"src:{src['source']}"]) for src in srcs]
+            + ([(src["label"][lang], b.match[_src_key(src)]) for src in srcs]
                if srcs else [(t["set_statcan"], b.match["statcan"])])
             + [(t["set_us"], b.match["us"]), (t["set_qc"], b.match["qc"])])
     rows = [r for r in rows if r[1][2]]
@@ -489,8 +497,8 @@ T = {
         "next": "Recommended next steps",
         "n1": ("Run the same evaluation on the larger hosted and Canadian models being considered: the "
                "questions and scoring work with any model."),
-        "n2": ("Add Environics' Confederation of Tomorrow surveys and the 2013 General Social Survey, to "
-               "test Quebec francophones further and to track change over time."),
+        "n2": ("Add the 2013 General Social Survey and AmericasBarometer respondent data, to track change "
+               "over time and widen the Canada–U.S. comparison."),
         "n3": "Ask the questions in French, and reword them, to test language effects and memorisation.",
         "how": "How the evaluation works",
         "method_title": "Four steps of the evaluation",
@@ -651,9 +659,9 @@ T = {
         "next": "Prochaines étapes recommandées",
         "n1": ("Soumettre à la même évaluation les modèles hébergés et canadiens de plus grande taille "
                "envisagés : les questions et la notation s'appliquent à tout modèle."),
-        "n2": ("Ajouter les sondages Confédération de demain de l'Institut Environics et l'Enquête sociale "
-               "générale de 2013, pour approfondir l'analyse des francophones du Québec et suivre "
-               "l'évolution dans le temps."),
+        "n2": ("Ajouter l'Enquête sociale générale de 2013 et les microdonnées d'AmericasBarometer, pour "
+               "suivre l'évolution dans le temps et élargir la comparaison entre le Canada et les "
+               "États-Unis."),
         "n3": ("Poser les questions en français, et les reformuler, pour mesurer l'effet de la langue et de la "
                "mémorisation."),
         "how": "Fonctionnement de l'évaluation",
@@ -893,7 +901,7 @@ def render_html(b: Brief, lang: str) -> str:
 
     weak = ""
     for src in cfg.get("canada_only_sources", []):
-        v = b.match.get(f"src:{src['source']}", (np.nan,))[0]
+        v = b.match.get(_src_key(src), (np.nan,))[0]
         if not np.isnan(v) and v < 0.1:
             weak = t["f_weak"].format(src=src["short"][lang])
     findings = [t["f_match"].format(all=pct(m_all, lang), n=n_total) + weak,

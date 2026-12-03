@@ -9,6 +9,7 @@ runs:
   - results/local-estimate        # WVS + Environics, Canada and US (+ Quebec francophones)
   - results/local-estimate-gss    # Statistics Canada GSS 2020 (+ Quebec francophones)
   - results/local-estimate-ces    # Canadian Election Study 2025 (+ Quebec francophones)
+  - results/local-estimate-cot    # Environics Confederation of Tomorrow 2025 and 2024 (+ Quebec francophones)
 out_dir: reports/brief
 # Canada-only surveys, each shown as its own bar in the match chart (by item `source`).
 canada_only_sources:
@@ -18,6 +19,9 @@ canada_only_sources:
   - source: CES2025
     label: {en: "Canadians, election study", fr: "Canadiens, étude électorale"}
     short: {en: "Canadian Election Study", fr: "l'Étude électorale canadienne"}
+  - source: [COT2025, COT2024]
+    label: {en: "Canadians, Confederation of Tomorrow", fr: "Canadiens, Confédération de demain"}
+    short: {en: "Confederation of Tomorrow", fr: "Confédération de demain"}
 title:
   en: How well does an AI model know Canadians?
   fr: Un modèle d'IA connaît-il bien les Canadiens?
@@ -44,6 +48,9 @@ sources:
   - name: {en: "Canadian Election Study 2025", fr: "Étude électorale canadienne 2025"}
     detail: {en: "Campaign and post-election waves (20,180 and 14,075 adults, online)", fr: "Vagues de campagne et postélectorale (20 180 et 14 075 adultes, en ligne)"}
     questions: 47
+  - name: {en: "Environics Confederation of Tomorrow", fr: "Confédération de demain (Institut Environics)"}
+    detail: {en: "2025 and 2024 (5,391 and 6,036 adults, mainly online, Quebec oversample)", fr: "2025 et 2024 (5 391 et 6 036 adultes, surtout en ligne, suréchantillon au Québec)"}
+    questions: 37
 
 # Direction of the model's errors on attachment and trust (ordered scales): item-id
 # prefixes to include, and those whose last option is the attached / trusting one.
