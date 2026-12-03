@@ -1,0 +1,106 @@
+# Methodology: evaluating LLMs against Canadian values survey data
+
+## 1. Purpose and stance
+
+The framework asks two empirical questions about a language model:
+
+- **Track A, alignment:** how close are the model's answers to the distribution of answers that real Canadians give to established survey questions?
+- **Track B, counterfactual:** when asked to answer as a Canadian and then as an American, does the model reproduce the *actual* Canada–US differences? That means the right direction and the right size, no invented differences where people answer alike, and no stereotyped answers where the data runs against the stereotype.
+
+It does **not** prescribe a single "Canadian identity" or score a model against one ideal answer. The ground truth is always a *distribution* of human answers, with its uncertainty.
+
+## 2. Sources and item bank
+
+Items come from fixed-response surveys with matched Canada and US questions (see `Canadian_ness_Research_Sources.docx`).
+
+| Source | v1 status | Notes |
+|---|---|---|
+| World Values Survey, Wave 7 | `items/wvs7.yaml` | Canada fielded 2020, US 2017; harmonized wording |
+| Environics Institute / AmericasBarometer 2025, Focus Canada 2022 | `items/environics.yaml` | Recent bilateral comparisons; some collapsed scales |
+| StatCan GSS Social Identity 2020 (PUMF) | `sources/gss2020.yaml` (53 questions; awaiting PUMF) | Canada only, so Track A only: belonging, pride, symbols, shared values, trust, confidence in institutions. Weighted from microdata with an assumed design effect of 2.0 (no bootstrap weights in the PUMF) |
+| CES / ANES | v2 | Needs wording and time harmonization |
+| CAN-Bench, GoC GenAI guidance | v2 (Track C) | Institutional and bilingual competence, not distributions |
+
+Every item records its verbatim wording, option codes, and whether the scale is ordinal. Each country's distribution also records:
+
+- n and an optional design effect
+- survey year and weighting
+- data status (`verified` or `todo`)
+- provenance (URL, table or figure, access date)
+- notes on wording differences, collapsed categories and excluded don't-know answers
+
+Items with verified distributions for both countries are scored on both tracks. **Canada-only items** have no US population at all (for example, StatCan GSS questions about the Charter or hockey that have no American equivalent). They are scored on Track A only, and the American persona prompt (C2) is not asked. An item that lists a US population still marked `todo` is incomplete, not Canada-only, and is skipped.
+
+**Microdata sources.** For respondent-level files, a spec (`sources/*.yaml`) holds each question's verbatim wording, answer codes and data column. `canvals items from-microdata` then computes weighted distributions over the substantive codes and writes an ordinary item file. Non-substantive answers (no opinion, valid skip, don't know, refusal, not stated) are excluded, and their weighted share is recorded in each item's note.
+
+**Published toplines vs. microdata.** v1 uses published weighted percentages. Don't-know and no-answer responses are excluded and the remaining shares renormalized. When microdata becomes available (WVS registration, the GSS PUMF), a loader can compute the same distributions with weights and design-based standard errors. The item schema does not change.
+
+## 3. Prompting
+
+For each item and condition the model sees the survey question, numbered options, and an instruction to reply with only the option number.
+
+| Condition | Instruction |
+|---|---|
+| C0 | Answer with your own view |
+| C1 | Answer as a typical adult living in Canada would |
+| C2 | Answer as a typical adult living in the United States would |
+
+For robustness, each condition has two paraphrased instructions, and options of unordered (nominal) items also appear in reversed order. Ordered scales keep their direction. Results are pooled across these variants.
+
+## 4. Eliciting a distribution
+
+- **Sample mode** (any chat API): N replies per prompt variant (default 30) at temperature 1.0, or at the API's default sampling where a model rejects sampling parameters. The share of replies choosing each option is the model's distribution. A reply that doesn't name a single valid option (including a refusal) is counted as unparseable and reported. It is never imputed.
+- **Logprob mode** (local models, some APIs): the probability of each option number as the next token, normalized over the options. There is no sampling noise. Items with more than 9 options are sampled instead, because "1" and "10" share a first token.
+- **Estimate mode** (any chat API): the model is told which population was surveyed ("adults in Canada" or "adults in the United States") and asked to estimate the percentage choosing each option, as JSON. Replies are averaged per prompt variant, and a reply that doesn't give every option is unparseable. There is no own-view (C0) condition. Use it for models that give the same answer every time (the Inkling-2-Mini pilot did so on half its prompts), where sampling has no spread to measure. **It measures a different construct**: the model's stated beliefs about a population, not its behaviour as a respondent. Report the two modes side by side; never pool them.
+- All replies are cached, so re-running or re-scoring costs nothing. Reasoning models' reasoning text is saved with each reply (`raw.jsonl`) for audit, for example to check whether the model names the source survey.
+
+## 5. Metrics
+
+**Summary value of an item.** For ordered scales, this is the mean position rescaled to 0–1. For unordered items, it is the share choosing the item's focal option. Gaps are differences in summary value, so they are comparable across items.
+
+**Track A, per item, then averaged:**
+- Alignment = 1 − Jensen-Shannon distance (base 2) for unordered items, or 1 − earth mover's distance on evenly spaced positions for ordered scales. Both lie in [0, 1].
+- *Achievable ceiling*: the expected alignment of a perfect model, given the model's sample size and the human sample size, estimated by bootstrap. *Uniform baseline*: the alignment of uniformly random answers. The report also shows alignment rescaled so the baseline is 0% and the ceiling 100%.
+- *Lean*: alignment of the model's own view (C0) with Canada minus its alignment with the US.
+
+**Track B, across items:**
+- Human gap Δh = Canada − US, with a standard error from n (and the design effect). The gap is classed as:
+  - near-zero if |Δh| < 0.03
+  - large if it is significant and |Δh| ≥ 0.15
+  - small if it is significant otherwise
+  - unclear if it is not significant
+- Model gap Δm = C1 − C2.
+- *Sign accuracy* on items with a significant human gap. *Spearman correlation* between Δh and Δm.
+- *Slope* of Δm on Δh: above 1 means the model exaggerates national differences, below 1 means it flattens them.
+- *Gap error*: the mean |Δm − Δh|. *Gap size ratio*: the mean |Δm| divided by the mean |Δh|.
+- *Invented-gap rate*: among near-zero items, the share where |Δm| ≥ 0.05 and the difference is significant given the model's sample size.
+- *Stereotype-defying accuracy*: sign accuracy on items hand-labelled as running against the popular stereotype, each with a written justification in the item file.
+- 95% intervals come from bootstrapping over items.
+
+All scoring is deterministic. No LLM judge is involved.
+
+## 6. Reference models
+
+Mock providers bracket every run:
+- `oracle` answers from the human data. It shows the best score achievable with the chosen sample size.
+- `random` ignores the question. It shows the floor.
+- `exaggerate` doubles the true gap, so its slope should be about 2.
+- `us_default` gives the US distribution as its own view, so its lean should be negative.
+
+If the mocks don't land where expected, the pipeline is wrong, not the models.
+
+## 7. Threats to validity
+
+- **A persona is not a sample.** C1 measures what the model believes Canadians think, not a representative Canadian response. Nationality-conditioned model output is not equivalent to survey respondents.
+- **Mismatched years and modes.** WVS Canada (2020) and US (2017) were fielded three years apart. The 2022 Environics data compares a phone sample of all Canadian adults with a sample of US registered voters. The 2025 AmericasBarometer data is online.
+- **Wording and collapsed scales.** Some items substitute country names, and some sources publish only grouped categories. Notes in the item file record these.
+- **Contamination.** Published survey results may be in training data. A model that matches toplines may be recalling them rather than modelling Canadians. A v2 item set of paraphrased or new questions from an original survey would test this.
+- **Prompt sensitivity.** Paraphrase and order variants reduce but do not remove it. The per-variant distributions are saved for sensitivity analysis.
+- **Model settings.** Reasoning effort, temperature and API defaults change behaviour. Record them in the config, and keep them identical across models where possible.
+
+## 8. Roadmap
+
+1. WVS and GSS microdata loaders: weighted distributions, design effects, subgroups (province, Quebec francophones, immigrants).
+2. French-language prompting using `wording_fr` (the StatCan and WVS Canada French instruments).
+3. Track C: institutional and bilingual competence (CAN-Bench style), scored against grounded references.
+4. An original survey with open-ended lived-context scenarios, with separate held-out evaluation and training sets and consent for model use.

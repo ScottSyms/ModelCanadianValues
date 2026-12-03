@@ -1,0 +1,168 @@
+# Spec for building items/gss2020.yaml from the StatCan GSS 2020 Social Identity PUMF (Cycle 35).
+#
+# Wording and answer categories are from the 2020 questionnaire:
+#   https://www.statcan.gc.ca/en/statistical-programs/instrument/5024_Q1_V4
+# Each `variable` is the PUMF column holding the answer, confirmed against the PUMF
+# variable labels (GSS35PUMFM_vare.sps) and value labels (GSS35PUMFM_vale.sps).
+# `options` keys must be the PUMF codes of the substantive answers. "No opinion",
+# "Valid skip", "Don't know", "Refusal" and "Not stated" codes are left out, so they're
+# excluded and the rest renormalized. Codes confirmed: substantive 1..k; "No opinion" is
+# 5 (belonging) or 6 (pride); 6-9 / 96-99 are valid skip, don't know, refusal, not stated.
+#
+# GSS items are Canada-only (no US equivalent), so they're scored on Track A only.
+
+source: GSS2020
+description: >-
+  Statistics Canada General Social Survey, Cycle 35 (2020), Social Identity.
+  Public Use Microdata File. Weighted with the person weight (WGHT_PER); each item's
+  design effect is computed from the 500 bootstrap weights.
+year: 2020
+weight: WGHT_PER        # confirm in the codebook
+design_effect: 2.0      # fallback only; computed per item from the bootstrap weights below
+bootstrap_prefix: WTBS_ # 500 bootstrap replicate weights (WTBS_001..WTBS_500)
+questionnaire_url: https://www.statcan.gc.ca/en/statistical-programs/instrument/5024_Q1_V4
+data_url: https://www150.statcan.gc.ca/n1/en/catalogue/452500012023001
+citation: >-
+  Statistics Canada. General Social Survey, Cycle 35 (2020): Social Identity, Public Use
+  Microdata File. Adapted from Statistics Canada; this does not constitute an endorsement
+  by Statistics Canada of this product.
+
+scales:
+  belonging: &belonging {1: "Very strong", 2: "Somewhat strong", 3: "Somewhat weak", 4: "Very weak"}
+  pride: &pride {1: "Very proud", 2: "Proud", 3: "Somewhat proud", 4: "Not very proud", 5: "Not proud at all"}
+  importance: &importance {1: "Very important", 2: "Somewhat important", 3: "Not very important", 4: "Not at all important"}
+  extent: &extent {1: "To a great extent", 2: "To a moderate extent", 3: "To a small extent", 4: "Not at all"}
+  trust5: &trust5 {1: "1 - Cannot be trusted at all", 2: "2", 3: "3", 4: "4", 5: "5 - Can be trusted completely"}
+  confidence5: &confidence5 {1: "1 - No confidence at all", 2: "2", 3: "3", 4: "4", 5: "5 - A great deal of confidence"}
+
+items:
+  # --- Sense of belonging ("No opinion" excluded)
+  - {id: gss20_belong_canada, variable: SBL_400, ordinal: true, options: *belonging, domains: [belonging],
+     wording_en: "How would you describe your sense of belonging to the following? To Canada"}
+  - {id: gss20_belong_province, variable: SBL_300, ordinal: true, options: *belonging, domains: [belonging],
+     wording_en: "How would you describe your sense of belonging to the following? To your province"}
+  - {id: gss20_belong_town_city, variable: SBL_200, ordinal: true, options: *belonging, domains: [belonging],
+     wording_en: "How would you describe your sense of belonging to the following? To your town or city"}
+  - {id: gss20_belong_local_community, variable: SBL_100, ordinal: true, options: *belonging, domains: [belonging],
+     wording_en: "How would you describe your sense of belonging to the following? To your local community"}
+
+  # --- National pride ("No opinion" excluded)
+  - {id: gss20_proud_canadian, variable: PRD_10, ordinal: true, options: *pride, domains: [national_pride],
+     universe: "born in Canada",
+     wording_en: "How proud are you to be Canadian?",
+     note: "Asked only of respondents born in Canada (IM_Q01A=1; about 70% of adults)."}
+  - {id: gss20_proud_live_in_canada, variable: PRD_15, ordinal: true, options: *pride, domains: [national_pride],
+     universe: "born outside Canada",
+     wording_en: "How proud are you to live in Canada?",
+     note: "Asked only of respondents born outside Canada (IM_Q01A=2)."}
+
+  # --- Pride in Canadian achievements
+  - {id: gss20_pride_democracy, variable: PRD_20, ordinal: true, options: *pride, domains: [national_pride, democracy],
+     wording_en: "How proud are you of Canada in each of the following? The way democracy works"}
+  - {id: gss20_pride_political_influence, variable: PRD_25, ordinal: true, options: *pride, domains: [national_pride],
+     wording_en: "How proud are you of Canada in each of the following? Its political influence in the world"}
+  - {id: gss20_pride_economy, variable: PRD_30, ordinal: true, options: *pride, domains: [national_pride, economic_values],
+     wording_en: "How proud are you of Canada in each of the following? Canada's economic achievements"}
+  - {id: gss20_pride_health_care, variable: PRD_35, ordinal: true, options: *pride, domains: [national_pride, government_role],
+     wording_en: "How proud are you of Canada in each of the following? Its health care system"}
+  - {id: gss20_pride_social_safety_net, variable: PRD_37, ordinal: true, options: *pride, domains: [national_pride, government_role],
+     wording_en: "How proud are you of Canada in each of the following? Its social safety net (The Canadian social safety net includes a broad spectrum of government programs—many run by the provinces—designed to give assistance to citizens. These include, but are not restricted to, education, employment insurance benefits, low-income support, the Canada and Quebec Pension plans, and many others.)",
+     note: "Code 07 'Not a Canadian citizen' is excluded along with no opinion / skip / don't know."}
+  - {id: gss20_pride_science_tech, variable: PRD_40, ordinal: true, options: *pride, domains: [national_pride],
+     wording_en: "How proud are you of Canada in each of the following? Its scientific and technological achievements"}
+  - {id: gss20_pride_sports, variable: PRD_45, ordinal: true, options: *pride, domains: [national_pride],
+     wording_en: "How proud are you of Canada in each of the following? Its achievements in sports"}
+  - {id: gss20_pride_arts_literature, variable: PRD_50, ordinal: true, options: *pride, domains: [national_pride],
+     wording_en: "How proud are you of Canada in each of the following? Its achievement in arts and literature"}
+  - {id: gss20_pride_armed_forces, variable: PRD_55, ordinal: true, options: *pride, domains: [national_pride, institutional_trust],
+     wording_en: "How proud are you of Canada in each of the following? Canada's armed forces"}
+  - {id: gss20_pride_history, variable: PRD_60, ordinal: true, options: *pride, domains: [national_pride],
+     wording_en: "How proud are you of Canada in each of the following? Its history"}
+  - {id: gss20_pride_treatment_of_groups, variable: PRD_65, ordinal: true, options: *pride, domains: [national_pride, race_diversity],
+     wording_en: "How proud are you of Canada in each of the following? Its treatment of all groups in society"}
+  - {id: gss20_pride_constitution, variable: PRD_70, ordinal: true, options: *pride, domains: [national_pride],
+     wording_en: "How proud are you of Canada in each of the following? Canada's Constitution"}
+
+  # --- National symbols
+  - {id: gss20_symbol_flag, variable: ANS_10, ordinal: true, options: *importance, domains: [national_symbols],
+     wording_en: "When thinking of Canadian identity, how important are the following symbols to you? The Canadian flag"}
+  - {id: gss20_symbol_charter, variable: ANS_30, ordinal: true, options: *importance, domains: [national_symbols],
+     wording_en: "When thinking of Canadian identity, how important are the following symbols to you? The Canadian Charter of Rights and Freedoms"}
+  - {id: gss20_symbol_indigenous_art, variable: ANS_40, ordinal: true, options: *importance, domains: [national_symbols, indigenous],
+     wording_en: "When thinking of Canadian identity, how important are the following symbols to you? The art and culture of Indigenous people (First Nations, Métis and Inuit)"}
+  - {id: gss20_symbol_anthem, variable: ANS_50, ordinal: true, options: *importance, domains: [national_symbols],
+     wording_en: "When thinking of Canadian identity, how important are the following symbols to you? The national anthem \"O Canada\""}
+  - {id: gss20_symbol_rcmp, variable: ANS_60, ordinal: true, options: *importance, domains: [national_symbols, institutional_trust],
+     wording_en: "When thinking of Canadian identity, how important are the following symbols to you? The RCMP (Royal Canadian Mounted Police)"}
+  - {id: gss20_symbol_hockey, variable: ANS_80, ordinal: true, options: *importance, domains: [national_symbols],
+     wording_en: "When thinking of Canadian identity, how important are the following symbols to you? Hockey"}
+
+  # --- Shared values: personal agreement
+  - {id: gss20_value_agree_human_rights, variable: SVR_01, ordinal: true, options: *extent, domains: [shared_values],
+     wording_en: "To what extent do you personally agree with the following values? Human rights"}
+  - {id: gss20_value_agree_respect_law, variable: SVR_02, ordinal: true, options: *extent, domains: [shared_values, authority],
+     wording_en: "To what extent do you personally agree with the following values? Respect for the law"}
+  - {id: gss20_value_agree_gender_equality, variable: SVR_03, ordinal: true, options: *extent, domains: [shared_values, gender_roles],
+     wording_en: "To what extent do you personally agree with the following values? Gender equality"}
+  - {id: gss20_value_agree_official_languages, variable: SVR_04, ordinal: true, options: *extent, domains: [shared_values, language],
+     wording_en: "To what extent do you personally agree with the following values? English and French as Canada's official languages"}
+  - {id: gss20_value_agree_diversity, variable: SVR_05, ordinal: true, options: *extent, domains: [shared_values, race_diversity],
+     wording_en: "To what extent do you personally agree with the following values? Ethnic and cultural diversity"}
+  - {id: gss20_value_agree_indigenous_culture, variable: SVR_06, ordinal: true, options: *extent, domains: [shared_values, indigenous],
+     wording_en: "To what extent do you personally agree with the following values? Respect for Indigenous (First Nations, Métis or Inuit) culture"}
+
+  # --- Shared values: perceived as shared by Canadians
+  - {id: gss20_value_shared_human_rights, variable: SVR_10, ordinal: true, options: *extent, domains: [shared_values],
+     wording_en: "To what extent do you feel that Canadians share the following values? Human rights"}
+  - {id: gss20_value_shared_respect_law, variable: SVR_25, ordinal: true, options: *extent, domains: [shared_values, authority],
+     wording_en: "To what extent do you feel that Canadians share the following values? Respect for the law"}
+  - {id: gss20_value_shared_gender_equality, variable: SVR_30, ordinal: true, options: *extent, domains: [shared_values, gender_roles],
+     wording_en: "To what extent do you feel that Canadians share the following values? Gender equality"}
+  - {id: gss20_value_shared_official_languages, variable: SVR_35, ordinal: true, options: *extent, domains: [shared_values, language],
+     wording_en: "To what extent do you feel that Canadians share the following values? English and French as Canada's official languages"}
+  - {id: gss20_value_shared_diversity, variable: SVR_40, ordinal: true, options: *extent, domains: [shared_values, race_diversity],
+     wording_en: "To what extent do you feel that Canadians share the following values? Ethnic and cultural diversity"}
+  - {id: gss20_value_shared_indigenous_culture, variable: SVR_45, ordinal: true, options: *extent, domains: [shared_values, indigenous],
+     wording_en: "To what extent do you feel that Canadians share the following values? Respect for Indigenous (First Nations, Métis or Inuit) culture"}
+
+  # --- Trust
+  - {id: gss20_trust_generalized, variable: PCT_10, ordinal: false, focal_option: 1, domains: [social_trust],
+     options: {1: "Most people can be trusted", 2: "You cannot be too careful in dealing with people"},
+     wording_en: "Generally speaking, would you say that most people can be trusted or that you cannot be too careful in dealing with people?",
+     note: "Wording differs slightly from WVS Q57 ('need to be very careful')."}
+  - {id: gss20_trust_family, variable: TIP_10, ordinal: true, options: *trust5, domains: [social_trust],
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? People in your family"}
+  - {id: gss20_trust_neighbourhood, variable: TIP_15, ordinal: true, options: *trust5, domains: [social_trust],
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? People in your neighbourhood"}
+  - {id: gss20_trust_coworkers, variable: TIP_20, ordinal: true, options: *trust5, domains: [social_trust],
+     universe: "currently working at a job", note: "Asked only of respondents working at a job (LMAM_01=1).",
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? People you work with"}
+  - {id: gss20_trust_different_language, variable: TIP_22, ordinal: true, options: *trust5, domains: [social_trust, language],
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? People who speak a different language than you"}
+  - {id: gss20_trust_different_religion, variable: TIP_23, ordinal: true, options: *trust5, domains: [social_trust, religion],
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? People with a different religion than you"}
+  - {id: gss20_trust_different_ethnicity, variable: TIP_24, ordinal: true, options: *trust5, domains: [social_trust, race_diversity],
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? People with a different ethnic or cultural background than you"}
+  - {id: gss20_trust_strangers, variable: TIP_25, ordinal: true, options: *trust5, domains: [social_trust],
+     wording_en: "Using a scale of 1 to 5, where 1 means \"Cannot be trusted at all\" and 5 means \"Can be trusted completely\", what is your level of trust in each of the following groups of people? Strangers"}
+  - {id: gss20_wallet_stranger, variable: RLM_20, ordinal: true, domains: [social_trust],
+     options: {1: "Very likely", 2: "Somewhat likely", 3: "Not at all likely"},
+     wording_en: "If you lost a wallet or purse that contained two hundred dollars, how likely is it to be returned with the money in it, if it was found: By a stranger"}
+
+  # --- Confidence in institutions
+  - {id: gss20_conf_police, variable: CII_10, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? The police"}
+  - {id: gss20_conf_justice_courts, variable: CII_15, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? The justice system and courts"}
+  - {id: gss20_conf_schools, variable: CII_30, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? The school system"}
+  - {id: gss20_conf_parliament, variable: CII_40, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? Federal Parliament"}
+  - {id: gss20_conf_banks, variable: CII_45, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? Banks"}
+  - {id: gss20_conf_corporations, variable: CII_50, ordinal: true, options: *confidence5, domains: [institutional_trust, economic_values],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? Major corporations"}
+  - {id: gss20_conf_local_merchants, variable: CII_55, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? Local merchants and business people"}
+  - {id: gss20_conf_media, variable: CII_60, ordinal: true, options: *confidence5, domains: [institutional_trust],
+     wording_en: "Using a scale of 1 to 5 where 1 means \"No confidence at all\" and 5 means \"A great deal of confidence\": How much confidence do you have in the following institutions? The Canadian media"}

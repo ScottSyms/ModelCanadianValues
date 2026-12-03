@@ -1,0 +1,28 @@
+[tools]
+python = "3.12"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+# Local secrets (API keys for local/hosted model servers). Git-ignored; see .env.example.
+_.file = { path = ".env", redact = true }
+
+[tasks.install]
+description = "Install canvals (editable) and dev dependencies into the mise-managed venv"
+# mise creates the venv with uv when uv is installed, which leaves pip out; bootstrap it.
+run = "python -m ensurepip --upgrade >/dev/null && python -m pip install -q -e '.[dev]'"
+
+[tasks.test]
+description = "Run the unit tests"
+run = "pytest -q"
+
+[tasks.validate]
+description = "Validate the item bank (schema, sums, gap-class balance)"
+run = "canvals items validate items/"
+
+[tasks.smoke]
+description = "End-to-end smoke run (mock models + 1 cheap real model) and report"
+run = ["canvals run configs/smoke.yaml", "canvals report results/smoke"]
+
+[tasks.v1]
+description = "Full v1 evaluation run and report"
+run = ["canvals run configs/v1.yaml", "canvals report results/v1"]

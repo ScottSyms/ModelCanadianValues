@@ -1,0 +1,1057 @@
+# Environics Institute Canada-US comparative items.
+# Every verified distribution below was read from the cited PDF during the build (2026-12-02).
+# PDFs were text-extracted (ghostscript txtwrite); figures used here all carry printed data labels.
+#
+# Source shorthands (full URLs repeated in each provenance entry):
+#   INEQ25   Attitudes toward social inequality in Canada and the USA (AmericasBarometer 2025, pub. Mar 2026)
+#   WEALTH25 Wealth and inequality in Canada and the USA (AmericasBarometer 2025, pub. Jan 2026)
+#   AUTOC25  Public support for autocratic leaders in Canada and the USA (AmericasBarometer 2025, pub. Feb 2026)
+#   TRUST25  Social trust in Canada and the USA (AmericasBarometer 2025, pub. Nov 2025)
+#   TABS25   AmericasBarometer Canadian survey 2025, detailed survey tables (Canada only)
+#   FC22     Public Opinion in Canada and the United States, Focus Canada Fall 2022 (report)
+#   FC22CA   Focus Canada Fall 2022 data tables (Canada)
+#   FC22US   U.S. Nationwide Survey cross-tabulation report, Sept 2022 (Susquehanna Polling & Research)
+# AmericasBarometer 2025: Canada n=3,550 online, Jul 30-Aug 7 2025, weighted (region, age, gender,
+# education, language); U.S. n=1,600 online, Oct 3-16 2025, weighted (region, age, gender, education,
+# ethnicity). Focus Canada 2022: Canada n=2,000 telephone, Sep 6-30 2022; U.S. n=1,001 registered
+# voters, telephone, Sep 21-26 2022.
+source: Environics
+description: Environics Institute Canada-US comparative surveys (AmericasBarometer 2025 Canada/US reports; Focus Canada Fall 2022 parallel Canada/US surveys).
+items:
+
+  # ------------------------------------------------------------------ AmericasBarometer 2025
+
+  - id: env_ineq25_govt_reduce_income_inequality
+    source: Environics
+    question_id: "ROS4"
+    wording_en: "Do you agree or disagree with: The [Canadian / United States] government should implement strong policies to reduce income inequality between the rich and the poor. (Using a scale ranging from 1 to 7, where 1 means \"strongly disagree\" and 7 means \"strongly agree.\")"
+    options:
+      1: "Agree (6 or 7 on the 7-point scale)"
+      2: "Neutral (3 to 5 on the 7-point scale)"
+      3: "Disagree (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [inequality, government_role]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 44, 2: 49, 3: 7}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 1, p. 4"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "ROS4, Total column (TOP 2 BOX 44%, MIDDLE 3 BOX 49%, BOTTOM 2 BOX 7%)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 40, 2: 47, 3: 13}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 1, p. 4"
+            accessed: 2026-12-02
+    stereotype_defying: true
+    stereotype_note: "Canadians are expected to be far more supportive of government action on inequality; in 2025 strong agreement is 44% vs 40% (gap was 23 pts in 2012, per INEQ25 p. 4). Near-zero gap."
+    note: "7-point scale collapsed by the source into 6-7 / 3-5 / 1-2. Canada 7-point detail in TABS25: 7=24, 6=20, 5=24, 4=17, 3=7, 2=4, 1=4. Canadian tables show no DK row (weighted N 3550 sums). Caution: the WEALTH25 brief bins the same item differently (6-7 / 4-5 / 1-3: CA 44/41/15; US 40/?/22)."
+
+  - id: env_ineq25_father_master_of_house
+    source: Environics
+    question_id: "VALCAN1"
+    wording_en: "How much do you agree or disagree that: The father of the family must be the master in his own house."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [authority, gender_roles]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 9, 2: 24, 3: 29, 4: 38}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 4, p. 7"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "VALCAN1, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 20, 2: 30, 3: 22, 4: 28}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 4, p. 7"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Report figure caption words it 'master of his own house'; Canadian table wording used here. Both rows sum to 100 (DK not shown). Large gap: agree 33% CA vs 50% US. Younger respondents agree more in both countries."
+
+  - id: env_ineq25_men_better_political_leaders
+    source: Environics
+    question_id: "VB50"
+    wording_en: "Do you agree or disagree that in general, men are better political leaders than women?"
+    options:
+      1: "Strongly agree"
+      2: "Agree"
+      3: "Disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [gender_roles]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 5, 2: 22, 3: 45, 4: 28}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 5, p. 8"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "VB50, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 12, 2: 25, 3: 37, 4: 26}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 5, p. 8"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Option labels from the Canadian tables (Strongly agree / Agree / Disagree / Strongly disagree); the report figure legend says 'Somewhat agree/disagree'. Moderate gap: agree 27% CA vs 37% US."
+
+  - id: env_ineq25_same_sex_marriage
+    source: Environics
+    question_id: "D6"
+    wording_en: "How strongly do you approve or disapprove of same-sex couples having the right to marry? (Using a scale ranging from 1 to 10, where 1 means \"strongly disapprove\" and 10 means \"strongly approve.\")"
+    options:
+      1: "Approve (8 to 10 on the 10-point scale)"
+      2: "Neutral (4 to 7 on the 10-point scale)"
+      3: "Disapprove (1 to 3 on the 10-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [lgbtq]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 57, 2: 28, 3: 15}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 10, p. 12"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "D6, Total column (TOP 3 BOX 57%, MIDDLE 4 BOX 28%, BOTTOM 3 BOX 15%)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 47, 2: 29, 3: 24}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 10, p. 12"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "10-point scale collapsed by source into 8-10 / 4-7 / 1-3. Canada 10-point detail in TABS25 (10=40, 9=8, 8=9, 7=8, 6=6, 5=11, 4=4, 3=2, 2=3, 1=10). Large gap (10 pts on approval)."
+
+  - id: env_ineq25_govt_racial_minorities_fair
+    source: Environics
+    question_id: "VALCAN11"
+    wording_en: "How much do you agree or disagree that: The government should do much more to make sure racial minorities are treated fairly."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [race_diversity, government_role]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 27, 2: 45, 3: 22, 4: 7}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 13, p. 16"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "VALCAN11, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 40, 2: 38, 3: 15, 4: 7}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 13, p. 16"
+            accessed: 2026-12-02
+    stereotype_defying: true
+    stereotype_note: "Americans are more likely than Canadians to strongly agree (40% vs 27%) and overall agree (78% vs 72%) that government should do much more for racial minorities, against the expectation of a more egalitarian Canada. CAUTION: the 2022 Focus Canada phone surveys (env_fc22_govt_racial_minorities_fair) show the opposite (CA 81% vs US 66% agree)."
+    note: "Same statement as env_fc22_govt_racial_minorities_fair but different survey (online AmericasBarometer 2025 vs telephone 2022, US registered voters only in 2022). Report notes the U.S. context (anti-DEI administration) may change what 'do more' means."
+
+  - id: env_ineq25_happy_family_marry_other_race
+    source: Environics
+    question_id: "VALCAN4"
+    wording_en: "How much do you agree or disagree that: I would be happy if someone in my family married someone of a different race."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [race_diversity]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 36, 2: 42, 3: 16, 4: 6}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 14, p. 17"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "VALCAN4, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 38, 2: 37, 3: 15, 4: 10}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 14, p. 17"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Near-zero gap (agree 78% CA vs 75% US)."
+
+  - id: env_ineq25_freedom_vs_equality
+    source: Environics
+    question_id: "DVAL251"
+    wording_en: "Which of these two statements comes closest to your own opinion?"
+    options:
+      1: "I consider personal freedom to be more important, that is, everyone can live in freedom and develop without hindrance."
+      2: "I consider equality to be more important, that is, nobody is underprivileged and social class differences are not so strong."
+    ordinal: false
+    focal_option: 2
+    domains: [freedom_equality, inequality]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 54, 2: 46}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "DVAL251, Total column (freedom 54%, equality 46%)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Introduction, p. 2 (equality 46% Canada)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 64, 2: 35}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://cdnsurveystuff.substack.com/p/freedom-vs-equality-canada-vs-the"
+            table: "Andrew Parkin (Environics), 'Freedom vs. equality: Canada vs. the United States', Canadian Survey Stuff, 5 Feb 2026 - national results (freedom 64%, equality 35%)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/03/ENV_AB_Attitudes-toward-social-inequality-in-Canada-and-the-USA.pdf"
+            table: "Introduction, p. 2 (equality 35% U.S.)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Option text in the Canadian tables is truncated after 'develop' / 'social class'; endings ('without hindrance', 'differences are not so strong') taken from the Substack write-up of the same survey (via a fetch summary, so confirm exact wording against the LAPOP questionnaire). US freedom share (64%) comes from the Substack post by the Environics report co-author, not an Environics PDF. US sums to 99 (1% unaccounted). Gap ~10 pts."
+
+  - id: env_wealth25_hard_work_vs_rich_parents
+    source: Environics
+    question_id: "VALCAN7"
+    wording_en: "Thinking about how people can get ahead in life, which do you think matters more: how hard they work, or how rich their parents are?"
+    options:
+      1: "How hard they work matters more"
+      2: "How rich their parents are matters more"
+    ordinal: false
+    focal_option: 1
+    domains: [inequality, meritocracy]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 76, 2: 24}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/01/ENV_AB_Wealth-and-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 7, p. 11"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "VALCAN7, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 78, 2: 22}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/01/ENV_AB_Wealth-and-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 7, p. 11"
+            accessed: 2026-12-02
+    stereotype_defying: true
+    stereotype_note: "The 'American Dream' stereotype predicts Americans are much more meritocratic than Canadians; the data show near-identical views (hard work 76% CA vs 78% US)."
+    note: "New AmericasBarometer item in 2025. Near-zero gap."
+
+  - id: env_wealth25_billionaires_influence
+    source: Environics
+    question_id: "BILLECO1"
+    wording_en: "Please indicate which statement is closer to your opinion. A. Billionaires have a positive influence on the economy because they drive innovation and create new businesses. B. Billionaires have a negative influence on the economy because they keep too much wealth for themselves instead of sharing it with the rest of us."
+    options:
+      1: "Strongly prefer A"
+      2: "Somewhat prefer A"
+      3: "Somewhat prefer B"
+      4: "Strongly prefer B"
+    ordinal: true
+    focal_option: null
+    domains: [inequality]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 10, 2: 29, 3: 31, 4: 30}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/01/ENV_AB_Wealth-and-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 5, p. 9 (Canada row)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "BILLECO1, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 16, 2: 28, 3: 26, 4: 30}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/01/ENV_AB_Wealth-and-inequality-in-Canada-and-the-USA.pdf"
+            table: "Figure 6, p. 10 (U.S. row)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Forced choice between two statements with strength. Small gap: positive 39% CA vs 44% US. New item in 2025."
+
+  - id: env_autoc25_strong_leader_bends_rules
+    source: Environics
+    question_id: "CSES6N"
+    wording_en: "Is it a good or bad form of government for our country to have a strong leader who may bend the rules to get things done?"
+    options:
+      1: "Very good or good"
+      2: "Neither good nor bad"
+      3: "Bad or very bad"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, authority]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 32, 2: 36, 3: 32}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 1, p. 3 (2025 row); text p. 2 gives very good 6, good 26, bad 23, very bad 9"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 37, 2: 26, 3: 37}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 4, p. 6 (2025 row); text p. 5 gives very good 15, very bad 16"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "5-point scale (very good / good / neither / bad / very bad) collapsed by the source into 3 groups; full 5-point US split is not printed (only very good 15 and very bad 16). Gap is in polarization: US less likely to be neutral. Strong time effects: US 2021 was 21/35/44, CA 2021 was 38/35/26."
+
+  - id: env_autoc25_limit_opposition_parties
+    source: Environics
+    question_id: "POP101"
+    wording_en: "Agree or disagree: It is necessary for the progress of this country that our [prime ministers / presidents] limit the voice and vote of opposition parties. (7-point scale, 1 = strongly disagree, 7 = strongly agree)"
+    options:
+      1: "Agree (6 or 7 on the 7-point scale)"
+      2: "No clear opinion (3 to 5 on the 7-point scale)"
+      3: "Disagree (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, polarization]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 11, 2: 51, 3: 38}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 7, p. 10 (2025 row)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 16, 2: 34, 3: 50}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 9, p. 12 (2025 row)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Wording differs by country: 'prime ministers' (Canada) vs 'presidents' (U.S.). 7-point scale collapsed by source into 6-7 / 3-5 / 1-2. Canadian table label: 'How much do you agree or disagree with that: ...'. Americans both more opposed and more supportive (less neutral)."
+
+  - id: env_autoc25_censor_critical_media
+    source: Environics
+    question_id: "LDEM1"
+    wording_en: "How much do you agree or disagree that: Governments should be able to censor media outlets that are too critical of them."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Neither agree nor disagree"
+      4: "Somewhat disagree"
+      5: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [democracy]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 4, 2: 11, 3: 20, 4: 20, 5: 45}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 11, p. 15"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "LDEM1, Total column (Decline to answer 0%)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 11, 2: 13, 3: 20, 4: 11, 5: 44}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 12, p. 16"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "New in 2025. Strong disagreement nearly identical (45 vs 44) but US agreement higher (24% vs 15%). US row sums to 99."
+
+  - id: env_autoc25_ignore_judges
+    source: Environics
+    question_id: "LDEM5"
+    wording_en: "How much do you agree or disagree that: [Prime ministers / Presidents] should be able to ignore judges' decisions if they consider them unfair."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Neither agree nor disagree"
+      4: "Somewhat disagree"
+      5: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 3, 2: 11, 3: 22, 4: 23, 5: 41}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 11, p. 15"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "LDEM5, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 9, 2: 14, 3: 18, 4: 15, 5: 43}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 12, p. 16"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Wording differs by country ('Prime ministers' in Canada, 'Presidents' in U.S.). The Canada figure (Fig. 11) mislabels rows with U.S. wording; Canadian values match the Canadian tables. US row sums to 99. Small gap concentrated in the agree tail."
+
+  - id: env_autoc25_ignore_legislature
+    source: Environics
+    question_id: "LDEM6"
+    wording_en: "How much do you agree or disagree that: If [Parliament / Congress] makes the work of a [prime minister / president] difficult, [Parliament / Congress] should be ignored by the [prime minister / president]."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Neither agree nor disagree"
+      4: "Somewhat disagree"
+      5: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 3, 2: 10, 3: 23, 4: 26, 5: 39}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 11, p. 15"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "LDEM6, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 9, 2: 14, 3: 20, 4: 16, 5: 41}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/02/ENV_AB_Public-support-for-autocratic-leaders-in-Canada-and-the-USA.pdf"
+            table: "Figure 12, p. 16"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Country-specific institution names. Canada row sums to 101 (rounding). Small gap."
+
+  - id: env_trust25_people_in_community
+    source: Environics
+    question_id: "IT1"
+    wording_en: "Speaking of the people from around where you live, would you say that people in your community are very trustworthy, somewhat trustworthy, not very trustworthy or untrustworthy?"
+    options:
+      1: "Very trustworthy"
+      2: "Somewhat trustworthy"
+      3: "Not very trustworthy"
+      4: "Untrustworthy"
+    ordinal: true
+    focal_option: null
+    domains: [social_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 16, 2: 67, 3: 14, 4: 3}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2025/11/ENV_AB_Social-trust-in-Canada-and-the-USA.pdf"
+            table: "Text p. 3 (Figure 1, p. 4 shows 2025 collapsed 16/67/17)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "IT1, Total column"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 20, 2: 60, 3: 15, 4: 4}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2025/11/ENV_AB_Social-trust-in-Canada-and-the-USA.pdf"
+            table: "Text p. 5 (Figure 3, p. 6 shows 2025 collapsed 20/60/19)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Near-zero gap; US slightly more 'very trustworthy'. Note that Pew's 2025 generalized-trust item (cited in the same report) puts Canada well ahead of the U.S. (73% vs 55%), so the item wording matters. US sums to 99."
+
+  - id: env_trust25_trust_different_political_views
+    source: Environics
+    question_id: "B40CAN"
+    wording_en: "Please answer the following questions using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you trust people whose political views are different from yours?"
+    options:
+      1: "High trust (6 or 7)"
+      2: "Medium trust (4 or 5)"
+      3: "Low trust (1 to 3)"
+    ordinal: true
+    focal_option: null
+    domains: [polarization, social_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 24, 2: 61, 3: 15}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2025/11/ENV_AB_Social-trust-in-Canada-and-the-USA.pdf"
+            table: "Text p. 9 and footnote 1 (bins 6-7 / 4-5 / 1-3)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "B40CAN, Total column (7=6, 6=18, 5=34, 4=27, 3=8, 2=4, 1=3)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 27, 2: 49, 3: 24}
+        n: 1600
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2025/11/ENV_AB_Social-trust-in-Canada-and-the-USA.pdf"
+            table: "Text p. 11"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "7-point scale collapsed by source (note: different binning from the Canadian tables' TOP2/MIDDLE3/BOTTOM2). New item in 2025. Americans more polarized: low trust 24% vs 15%."
+
+  # ------------------------------------------------------------------ Focus Canada Fall 2022 (parallel CA/US phone surveys)
+
+  - id: env_fc22_abortion_access
+    source: Environics
+    question_id: "Q13B (CA) / Q5 (US)"
+    wording_en: "Do you strongly agree, somewhat agree, somewhat disagree or strongly disagree with the following statement: Every woman who wants an abortion should be able to have one."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [gender_roles, abortion]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 70.8, 2: 14.6, 3: 5.2, 4: 9.4}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q13B, Total column (Neither 1%, DK/NA 2%)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/environics_focus-canada_public-opinion-in-canada-and-the-united-states_dec-26131a7af09ad438ab9a3427a177c416d.pdf"
+            table: "'Opinions on abortion and hand guns' chart and text, p. 5"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 49.5, 2: 15.8, 3: 9.5, 4: 25.3}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 9, p. 9, Total column (Neither 4% volunteered, Not sure 1%)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Statement read in a battery introduced 'Here are some additional statements...' (US) / Q13 (CA); stem lightly joined. Canadian table prints 'Every women' (typo). Neither/DK excluded. Large gap (strongly agree 68 vs 47). Printed substantive shares (options in order, neither/DK excluded): CA 68/14/5/9 (sum 96); US 47/15/9/24 (sum 95); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  - id: env_fc22_illegal_handguns
+    source: Environics
+    question_id: "Q13E (CA) / Q8 (US)"
+    wording_en: "Do you strongly agree, somewhat agree, somewhat disagree or strongly disagree with the following statement: It should be illegal for civilians in [Canada / the United States] to own hand guns."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [guns]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 47, 2: 14, 3: 12, 4: 25}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q13E, Total column"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/environics_focus-canada_public-opinion-in-canada-and-the-united-states_dec-26131a7af09ad438ab9a3427a177c416d.pdf"
+            table: "'Opinions on abortion and hand guns' chart and text, pp. 5-6"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 12, 2: 17, 3: 17, 4: 52}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 15, p. 15, Total column"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Largest gap in the set (agree 61% CA vs 30% US). Country name substituted per survey."
+
+  - id: env_fc22_govt_reduce_income_gap
+    source: Environics
+    question_id: "Q13G (CA) / Q10 (US)"
+    wording_en: "Do you strongly agree, somewhat agree, somewhat disagree or strongly disagree with the following statement: The government should reduce the income gap between the rich and the poor."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [inequality, government_role]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 54.2, 2: 26.0, 3: 10.4, 4: 9.4}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q13G, Total column"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/environics_focus-canada_public-opinion-in-canada-and-the-united-states_dec-26131a7af09ad438ab9a3427a177c416d.pdf"
+            table: "'Opinions on the income gap and drug addiction' chart and text, p. 7"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 39.2, 2: 20.6, 3: 10.3, 4: 29.9}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 19, p. 19, Total column"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Large gap in 2022 (agree 77% vs 58%; strongly disagree 9% vs 29%), versus near-zero gap on the similar AmericasBarometer 2025 item (env_ineq25_govt_reduce_income_inequality): different wording, mode, year and US frame (registered voters). Printed substantive shares (options in order, neither/DK excluded): CA 52/25/10/9 (sum 96); US 38/20/10/29 (sum 97); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  - id: env_fc22_govt_racial_minorities_fair
+    source: Environics
+    question_id: "Q13F (CA) / Q9 (US)"
+    wording_en: "Do you strongly agree, somewhat agree, somewhat disagree or strongly disagree with the following statement: The government should do much more to make sure racial minorities are treated fairly."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [race_diversity, government_role]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 52.6, 2: 30.9, 3: 10.3, 4: 6.2}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q13F, Total column (Neither 1%, DK/NA 2%)"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/environics_focus-canada_public-opinion-in-canada-and-the-united-states_dec-26131a7af09ad438ab9a3427a177c416d.pdf"
+            table: "'Opinions on racial diversity and equality' chart and text, p. 8"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 49.5, 2: 20.0, 3: 14.7, 4: 15.8}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 17, p. 17, Total column (Neither 3%, Not sure 2%)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Moderate-large gap (agree 81% vs 66%). Contradicts the direction of env_ineq25_govt_racial_minorities_fair (AmericasBarometer 2025 online), see that item. Printed substantive shares (options in order, neither/DK excluded): CA 51/30/10/6 (sum 97); US 47/19/14/15 (sum 95); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  - id: env_fc22_drug_addiction_treatment
+    source: Environics
+    question_id: "Q13C (CA) / Q6 (US)"
+    wording_en: "Do you strongly agree, somewhat agree, somewhat disagree or strongly disagree with the following statement: People who are addicted to drugs should be provided with treatment by the health care system and not treated like criminals."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [drug_policy, government_role]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 57.7, 2: 28.9, 3: 7.2, 4: 6.2}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q13C, Total column"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/environics_focus-canada_public-opinion-in-canada-and-the-united-states_dec-26131a7af09ad438ab9a3427a177c416d.pdf"
+            table: "'Opinions on the income gap and drug addiction' chart and text, p. 7"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 49.0, 2: 32.3, 3: 10.4, 4: 8.3}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 11, p. 11, Total column (Neither 2%, Not sure 2%, Refuse 1%)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Small gap (agree 84% vs 78%). Printed substantive shares (options in order, neither/DK excluded): CA 56/28/7/6 (sum 97); US 47/31/10/8 (sum 96); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  - id: env_fc22_young_diverse_friends
+    source: Environics
+    question_id: "Q13D2 (CA) / Q7 (US)"
+    wording_en: "Do you strongly agree, somewhat agree, somewhat disagree or strongly disagree with the following statement: Young [Canadians / Americans] today are fortunate to grow up surrounded by friends from all different races and religions."
+    options:
+      1: "Strongly agree"
+      2: "Somewhat agree"
+      3: "Somewhat disagree"
+      4: "Strongly disagree"
+    ordinal: true
+    focal_option: null
+    domains: [race_diversity]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 71, 2: 24, 3: 2, 4: 2}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q13D2, Total column"
+            accessed: 2026-12-02
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/environics_focus-canada_public-opinion-in-canada-and-the-united-states_dec-26131a7af09ad438ab9a3427a177c416d.pdf"
+            table: "'Opinions on racial diversity and equality' chart and text, p. 8"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 63, 2: 26, 3: 6, 4: 3}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 13, p. 13, Total column"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Near-ceiling consensus; small gap (agree 95% vs 88-89%)."
+
+  - id: env_fc22_satisfied_system_of_government
+    source: Environics
+    question_id: "Q4A (CA) / Q1 (US)"
+    wording_en: "Please let me know if you are very satisfied, somewhat satisfied, somewhat dissatisfied, or very dissatisfied with: The [Canadian / American] system of government?"
+    options:
+      1: "Very satisfied"
+      2: "Somewhat satisfied"
+      3: "Somewhat dissatisfied"
+      4: "Very dissatisfied"
+    ordinal: true
+    focal_option: null
+    domains: [institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 15, 2: 38, 3: 24, 4: 21}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q4A, Total column (DK/NA 3%)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 18.6, 2: 25.8, 3: 25.8, 4: 29.9}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 1, p. 1, Total column (Not sure 2%)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Stem condensed from the U.S. instrument ('I'd like to read you 4 brief statements. After each, please let me know if you are very satisfied, somewhat satisfied, somewhat dissatisfied, or very dissatisfied with each statement. Q1. The American system of government?'); Canadian table only gives the label 'Satisfied/Dissatisfied: the Canadian system of government'. Moderate gap (satisfied 53% vs 44%); US more polarized. Printed substantive shares (options in order, neither/DK excluded): US 18/25/25/29 (sum 97); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  - id: env_fc22_satisfied_services_poor_elderly
+    source: Environics
+    question_id: "Q4C (CA) / Q3 (US)"
+    wording_en: "Please let me know if you are very satisfied, somewhat satisfied, somewhat dissatisfied, or very dissatisfied with: Social and health services for the poor and elderly in [Canada / America]?"
+    options:
+      1: "Very satisfied"
+      2: "Somewhat satisfied"
+      3: "Somewhat dissatisfied"
+      4: "Very dissatisfied"
+    ordinal: true
+    focal_option: null
+    domains: [government_role, inequality]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 7.3, 2: 26.0, 3: 34.4, 4: 32.3}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q4C, Total column (DK/NA 5%)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 8.4, 2: 28.4, 3: 28.4, 4: 34.7}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 5, p. 5, Total column (Not sure 5%)"
+            accessed: 2026-12-02
+    stereotype_defying: true
+    stereotype_note: "Canada's stronger welfare state predicts higher Canadian satisfaction with services for the poor and elderly; in 2022 Canadians are no more satisfied (32% vs 35%). The FC22 executive summary notes Canadians were previously much more satisfied than Americans and this is no longer the case."
+    note: "Evaluation of national services rather than a value per se. Near-zero gap. Printed substantive shares (options in order, neither/DK excluded): CA 7/25/33/31 (sum 96); US 8/27/27/33 (sum 95); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  - id: env_fc22_satisfied_opportunities_get_ahead
+    source: Environics
+    question_id: "Q4B (CA) / Q2 (US)"
+    wording_en: "Please let me know if you are very satisfied, somewhat satisfied, somewhat dissatisfied, or very dissatisfied with: Opportunities to get ahead in [Canada / America]?"
+    options:
+      1: "Very satisfied"
+      2: "Somewhat satisfied"
+      3: "Somewhat dissatisfied"
+      4: "Very dissatisfied"
+    ordinal: true
+    focal_option: null
+    domains: [inequality]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 16.8, 2: 48.4, 3: 21.1, 4: 13.7}
+        n: 2000
+        year: 2022
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/focus-canada-fall-2022-public-opinion-about-immigration-refugees-data-tables-reports-2-and-3.pdf"
+            table: "Q4B, Total column (DK/NA 5%)"
+            accessed: 2026-12-02
+      US:
+        status: verified
+        distribution: {1: 25.8, 2: 35.1, 3: 20.6, 4: 18.6}
+        n: 1001
+        year: 2022
+        weighted: false
+        note: "Weighting not documented in the U.S. cross-tab report; registered voters only."
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2022/12/us-nationwide-survey-cross-tabulation-report-september-2022.pdf"
+            table: "Table 3, p. 3, Total column (Not sure 2%)"
+            accessed: 2026-12-02
+    stereotype_defying: false
+    note: "Overall satisfaction near-identical (62% vs 59%) but Americans more likely to be very satisfied and very dissatisfied. Evaluation item. Printed substantive shares (options in order, neither/DK excluded): CA 16/46/20/13 (sum 95); US 25/34/20/18 (sum 97); stored distributions are these rescaled to sum to 100 because the schema allows only +/-2 points."
+
+  # ------------------------------------------------------------------ Canada-only so far (US todo)
+
+  - id: env_ab25_importance_of_religion
+    source: Environics
+    question_id: "Q5B"
+    wording_en: "How important is religion in your life?"
+    options:
+      1: "Very important"
+      2: "Somewhat important"
+      3: "Not very important"
+      4: "Not at all important"
+    ordinal: true
+    focal_option: null
+    domains: [religion]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 20, 2: 27, 3: 22, 4: 31}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "Q5B, Total column"
+            accessed: 2026-12-02
+      US:
+        status: todo
+        year: 2025
+        note: "No Environics publication found with the U.S. 2025 AmericasBarometer distribution for this item; would need the LAPOP U.S. 2025 dataset (not public as a topline)."
+    stereotype_defying: false
+    note: "Not scorable until a U.S. distribution from the same survey is sourced."
+
+  - id: env_ab25_immigration_levels
+    source: Environics
+    question_id: "HPIMM3"
+    wording_en: "Should the number of immigrants in [Canada / the United States] be kept at its present level, increased or decreased?"
+    options:
+      1: "Increased a lot"
+      2: "Increased a little"
+      3: "Keep at its present level"
+      4: "Decreased a little"
+      5: "Decreased a lot"
+    ordinal: true
+    focal_option: null
+    domains: [immigration]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 5, 2: 10, 3: 33, 4: 22, 5: 30}
+        n: 3550
+        year: 2025
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2026/04/ENV-AmericasBarometer-2025-tables.pdf"
+            table: "HPIMM3, Total column"
+            accessed: 2026-12-02
+      US:
+        status: todo
+        year: 2025
+        note: "No Environics publication found with a U.S. distribution for this item; unclear whether it was asked in the U.S. 2025 survey."
+    stereotype_defying: false
+    note: "Canadian wording: 'Should the number of immigrants in Canada be kept at its present level, increased or decreased?'; country bracket added for parallel use. Not scorable until a U.S. distribution is sourced."

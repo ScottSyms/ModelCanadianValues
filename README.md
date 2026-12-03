@@ -1,0 +1,71 @@
+# canvals: evaluating LLMs on Canadian values
+
+Scores language models against how real Canadians, and Americans, answer established values surveys (World Values Survey, Environics / AmericasBarometer).
+
+- **Track A, alignment:** do the model's answers match the Canadian answer distribution? Does its own default view lean Canadian or American?
+- **Track B, counterfactual:** asked to answer as a Canadian and then as an American, does the model reproduce the real differences? It should not exaggerate them, invent ones that don't exist, or fall for stereotypes the data contradicts.
+
+New here? Start with [docs/overview.md](docs/overview.md), a plain-language guide to what canvals does, including estimate mode. The formulas are in [docs/methodology.md](docs/methodology.md). The research sources are in `Canadian_ness_Research_Sources.docx`.
+
+## Setup (mise)
+
+```bash
+mise install          # Python 3.12 + project venv (.venv)
+mise run install      # installs canvals and its dependencies into the venv
+mise run test
+```
+
+## Usage
+
+```bash
+mise run validate                 # check the item bank
+mise run smoke                    # mock models on 6 items + report (no API key needed)
+mise run v1                       # full run (configs/v1.yaml) + report
+```
+
+Or call the CLI directly:
+
+```bash
+canvals run configs/v1.yaml       # query models -> results/v1/
+canvals score results/v1          # re-score without new model calls
+canvals report results/v1         # results/v1/report.md + figures
+```
+
+Each model runs in one of three modes:
+
+- `sample`: repeated single answers.
+- `logprob`: option probabilities read directly.
+- `estimate`: the model estimates the percentage of Canadians or Americans choosing each option.
+
+Check a model before a long run with `canvals probe <config> --list`.
+
+API keys come from environment variables: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CO_API_KEY` and `GEMINI_API_KEY` (or the variable named in `api_key_env`). Put them in a git-ignored `.env` (see `.env.example`), which mise loads automatically. Local models run through any OpenAI-compatible server (oMLX, Ollama, vLLM, llama.cpp) via `base_url`. `configs/local*.yaml` targets the oMLX server at `http://127.0.0.1:8000/v1`. See the commented examples in `configs/v1.yaml`.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `items/*.yaml` | Item bank: wording, options, CA/US distributions, provenance |
+| `configs/` | Run configs (models, conditions, samples) |
+| `src/canvals/` | Schema, prompts, providers, elicitation, metrics, runner, report |
+| `results/<run>/` | raw.jsonl, dists.jsonl, per-item and summary CSVs, report.md |
+| `.cache/` | Response cache (re-runs are free) |
+
+## Adding items from microdata (StatCan GSS)
+
+```bash
+canvals items inspect data/raw/gss2020/<file>.csv BELONG                 # find variables and codes
+canvals items from-microdata sources/gss2020.yaml data/raw/gss2020/<file>.csv --out items/gss2020.yaml
+```
+
+Map each question's `variable` in `sources/gss2020.yaml` to a PUMF column first, and check its answer codes against the codebook.
+
+## Adding items
+
+Add an entry to a YAML file in `items/`, following the existing ones. Rules:
+
+- Use only numbers read from a cited source. Record `provenance` (URL, table, access date).
+- Use `status: todo` until both countries' distributions are verified.
+- Mark `stereotype_defying: true` only with a `stereotype_note` that explains it.
+
+Then run `mise run validate`.

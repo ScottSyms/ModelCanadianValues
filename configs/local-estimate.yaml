@@ -1,0 +1,21 @@
+# Estimate mode on Inkling-2-Mini (oMLX): the model estimates the percentage of Canadian
+# (C1) and American (C2) adults choosing each option, instead of answering as one person.
+# Suits models that give the same answer every time. All scorable items.
+run_name: local-estimate
+items: [items/]
+conditions: [C1, C2]
+paraphrases: 1
+reverse_options: false
+estimate_samples: 1     # replies averaged per prompt (Inkling: ~50 s each, so 1)
+temperature: 1.0
+models:
+  - {name: mock-oracle, provider: mock, model: oracle, mode: estimate}
+  - {name: mock-random, provider: mock, model: random}
+  - name: inkling-2-mini
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Inkling-2-Mini-oQ4e-mtp      # mlx-community/Inkling-2-Mini-oQ4e-mtp
+    mode: estimate
+    max_tokens: 6144                    # reasoning counts toward this
+    max_workers: 3

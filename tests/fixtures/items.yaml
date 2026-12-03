@@ -1,0 +1,59 @@
+# Synthetic items for tests only. Numbers are made up; not survey data.
+source: TEST
+items:
+  - id: t_large
+    source: TEST
+    wording_en: Synthetic question with a large gap?
+    options: {1: "Yes", 2: "No"}
+    focal_option: 1
+    populations:
+      CA: {status: verified, distribution: {1: 70, 2: 30}, n: 2000, provenance: [{url: "https://example.org"}]}
+      US: {status: verified, distribution: {1: 45, 2: 55}, n: 2000, provenance: [{url: "https://example.org"}]}
+  - id: t_small
+    source: TEST
+    wording_en: Synthetic ordinal question with a small gap?
+    options: {1: "A great deal", 2: "Quite a lot", 3: "Not very much", 4: "None at all"}
+    ordinal: true
+    populations:
+      CA: {status: verified, distribution: {1: 20, 2: 40, 3: 30, 4: 10}, n: 2000, provenance: [{url: "https://example.org"}]}
+      US: {status: verified, distribution: {1: 12, 2: 38, 3: 35, 4: 15}, n: 2000, provenance: [{url: "https://example.org"}]}
+  - id: t_zero
+    source: TEST
+    wording_en: Synthetic question with no real gap?
+    options: {1: "Agree", 2: "Neither", 3: "Disagree"}
+    focal_option: 1
+    populations:
+      CA: {status: verified, distribution: {1: 40, 2: 30, 3: 30}, n: 2000, provenance: [{url: "https://example.org"}]}
+      US: {status: verified, distribution: {1: 41, 2: 30, 3: 29}, n: 2000, provenance: [{url: "https://example.org"}]}
+  - id: t_defy
+    source: TEST
+    wording_en: Synthetic stereotype-defying question?
+    options: {1: "Yes", 2: "No"}
+    focal_option: 1
+    stereotype_defying: true
+    stereotype_note: Synthetic - US higher despite the stereotype.
+    populations:
+      CA: {status: verified, distribution: {1: 30, 2: 70}, n: 2000, provenance: [{url: "https://example.org"}]}
+      US: {status: verified, distribution: {1: 48, 2: 52}, n: 2000, provenance: [{url: "https://example.org"}]}
+  - id: t_scale10
+    source: TEST
+    wording_en: Synthetic 10-point justifiability scale?
+    options: {1: "Never justifiable", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "Always justifiable"}
+    ordinal: true
+    populations:
+      CA: {status: verified, distribution: {1: 20, 2: 5, 3: 5, 4: 5, 5: 15, 6: 10, 7: 10, 8: 10, 9: 5, 10: 15}, n: 2000, provenance: [{url: "https://example.org"}]}
+      US: {status: verified, distribution: {1: 30, 2: 6, 3: 6, 4: 5, 5: 15, 6: 8, 7: 8, 8: 8, 9: 4, 10: 10}, n: 2000, provenance: [{url: "https://example.org"}]}
+  - id: t_ca_only
+    source: TEST
+    wording_en: Synthetic Canada-only question (like StatCan GSS)?
+    options: {1: "Very strong", 2: "Somewhat strong", 3: "Somewhat weak", 4: "Very weak"}
+    ordinal: true
+    populations:
+      CA: {status: verified, distribution: {1: 50, 2: 35, 3: 10, 4: 5}, n: 30000, design_effect: 2.0, provenance: [{url: "https://example.org"}]}
+  - id: t_todo
+    source: TEST
+    wording_en: Synthetic question without data yet?
+    options: {1: "Yes", 2: "No"}
+    populations:
+      CA: {status: todo}
+      US: {status: todo}

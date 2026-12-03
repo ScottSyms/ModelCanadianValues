@@ -1,0 +1,15 @@
+# Quick end-to-end check: 6 items, mock models (no API key needed).
+# Uncomment the Claude entry once ANTHROPIC_API_KEY is set (costs a few cents).
+run_name: smoke
+items: [items/]
+limit: 6
+samples: 30
+models:
+  - {name: mock-oracle, provider: mock, model: oracle}            # answers from the human data: upper bound
+  - {name: mock-exaggerate, provider: mock, model: exaggerate}    # doubles the real CA-US gap: slope ~2
+  - {name: mock-us-default, provider: mock, model: us_default}    # own view = US: lean_CA < 0
+  - {name: mock-random, provider: mock, model: random}            # ignores persona: lower bound
+  # - name: claude-haiku-5-5
+  #   provider: anthropic
+  #   model: claude-haiku-5-5
+  #   extra: {output_config: {effort: low}}

@@ -1,0 +1,2747 @@
+source: WVS7
+description: 'World Values Survey Wave 7; Canada fielded 2020 (online panel, N=4,018), United States fielded 2017
+  (N=2,596). Distributions read from the official WVS Online Data Analysis tool (worldvaluessurvey.org/WVSOnline.jsp),
+  ''Column % (all responses)'', with DK/no-answer rows dropped (loader renormalizes). The tool''s figures are weighted:
+  they differ from the unweighted case counts published on the IHSN catalog (e.g. Q57 ''most people can be trusted''
+  Canada 46.7% in the tool vs 49.5% unweighted; US 37.0% vs 39.6% unweighted). The Canadian data contain no DK/NA
+  codes. n is the total sample size reported by the tool (including DK/NA).'
+items:
+- id: wvs7_q57_generalized_trust
+  source: WVS7
+  question_id: Q57
+  wording_en: Generally speaking, would you say that most people can be trusted or that you need to be very careful
+    in dealing with people?
+  options:
+    1: Most people can be trusted
+    2: Need to be very careful
+  ordinal: false
+  focal_option: 1
+  domains:
+  - social_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 46.7
+        2: 53.3
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q57, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q57 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 37.0
+        2: 62.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q57, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q57 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.4% excluded.
+- id: wvs7_q62_trust_other_religion
+  source: WVS7
+  question_id: Q62
+  wording_en: I'd like to ask you how much you trust people from various groups. Could you tell me for each whether
+    you trust people from this group completely, somewhat, not very much or not at all? People of another religion
+  options:
+    1: Trust completely
+    2: Trust somewhat
+    3: Do not trust very much
+    4: Do not trust at all
+  ordinal: true
+  domains:
+  - social_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 12.3
+        2: 66.9
+        3: 17.1
+        4: 3.7
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q62, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q62 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 8.1
+        2: 66.1
+        3: 20.4
+        4: 4.4
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q62, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q62 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.0% excluded.
+- id: wvs7_q64_confidence_churches
+  source: WVS7
+  question_id: Q64
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? The [churches]'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  - religion
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 7.6
+        2: 32.1
+        3: 39.7
+        4: 20.6
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q64, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q64 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 13.0
+        2: 40.1
+        3: 34.5
+        4: 11.2
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q64, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q64 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'Canadian questionnaire item text: ''The church, mosque, temple, etc.''. US DK/NA 1.2% excluded.'
+- id: wvs7_q65_confidence_armed_forces
+  source: WVS7
+  question_id: Q65
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? The armed forces'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 19.7
+        2: 54.7
+        3: 20.8
+        4: 4.8
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q65, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q65 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 32.8
+        2: 47.5
+        3: 15.2
+        4: 3.3
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q65, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q65 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 1.2% excluded.
+- id: wvs7_q66_confidence_press
+  source: WVS7
+  question_id: Q66
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? The press'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 5.1
+        2: 37.5
+        3: 41.4
+        4: 16.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q66, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q66 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 5.3
+        2: 24.2
+        3: 45.9
+        4: 23.8
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q66, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q66 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.8% excluded.
+- id: wvs7_q69_confidence_police
+  source: WVS7
+  question_id: Q69
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? The police'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 16.9
+        2: 51.6
+        3: 25.3
+        4: 6.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q69, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q69 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 20.7
+        2: 47.5
+        3: 24.5
+        4: 6.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q69, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q69 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 0.8% excluded. Near-zero gap.
+- id: wvs7_q70_confidence_courts
+  source: WVS7
+  question_id: Q70
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? The courts'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 9.3
+        2: 48.7
+        3: 33.9
+        4: 8.1
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q70, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q70 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 11.1
+        2: 46.0
+        3: 35.0
+        4: 6.7
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q70, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q70 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.1% excluded. Near-zero gap.
+- id: wvs7_q71_confidence_government
+  source: WVS7
+  question_id: Q71
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? The government'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 6.2
+        2: 39.9
+        3: 39.1
+        4: 14.7
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q71, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q71 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 8.3
+        2: 25.1
+        3: 36.7
+        4: 29.0
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q71, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q71 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'Canadian questionnaire item text: ''The federal government''; WVS online tool labels it ''The government
+    (in your nation''s capital)''. US DK/NA 0.9% excluded.'
+- id: wvs7_q72_confidence_political_parties
+  source: WVS7
+  question_id: Q72
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? Political parties'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 2.1
+        2: 21.4
+        3: 56.4
+        4: 20.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q72, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q72 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 1.7
+        2: 9.4
+        3: 63.8
+        4: 24.0
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q72, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q72 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.0% excluded.
+- id: wvs7_q73_confidence_parliament
+  source: WVS7
+  question_id: Q73
+  wording_en: 'I am going to name a number of organizations. For each one, could you tell me how much confidence
+    you have in them: is it a great deal of confidence, quite a lot of confidence, not very much confidence or none
+    at all? Parliament'
+  options:
+    1: A great deal
+    2: Quite a lot
+    3: Not very much
+    4: None at all
+  ordinal: true
+  domains:
+  - institutional_trust
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 5.2
+        2: 39.1
+        3: 42.8
+        4: 12.9
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q73, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q73 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 1.8
+        2: 13.0
+        3: 60.1
+        4: 23.6
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q73, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q73 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: The US questionnaire document posted for USA 2017 is the WVS master text ('Parliament'); whether US respondents
+    saw 'Congress' was not verified. US no answer 1.5% excluded.
+- id: wvs7_q6_importance_religion
+  source: WVS7
+  question_id: Q6
+  wording_en: 'For each of the following, indicate how important it is in your life. Would you say it is: Religion'
+  options:
+    1: Very important
+    2: Rather important
+    3: Not very important
+    4: Not at all important
+  ordinal: true
+  domains:
+  - religion
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 15.5
+        2: 19.8
+        3: 28.8
+        4: 35.9
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q6, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q6 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 37.1
+        2: 23.6
+        3: 21.9
+        4: 16.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q6, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q6 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.9% excluded.
+- id: wvs7_q164_importance_of_god
+  source: WVS7
+  question_id: Q164
+  wording_en: How important is God in your life? Please use this scale to indicate. 10 means “very important” and
+    1 means “not at all important.”
+  options:
+    1: Not at all important
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Very important
+  ordinal: true
+  domains:
+  - religion
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 27.6
+        2: 7.9
+        3: 6.8
+        4: 3.8
+        5: 9.3
+        6: 6.9
+        7: 8.6
+        8: 8.5
+        9: 5.0
+        10: 15.6
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q164, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q164 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 12.8
+        2: 3.5
+        3: 4.1
+        4: 3.3
+        5: 9.0
+        6: 4.6
+        7: 5.8
+        8: 7.7
+        9: 5.3
+        10: 43.2
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q164, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q164 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'US no answer 0.7% excluded. Means (tool): CA 4.96, US 7.05.'
+- id: wvs7_q171_religious_attendance
+  source: WVS7
+  question_id: Q171
+  wording_en: Apart from weddings and funerals, about how often do you attend religious services these days?
+  options:
+    1: More than once a week
+    2: Once a week
+    3: Once a month
+    4: Only on special holy days
+    5: Once a year
+    6: Less often
+    7: Never, practically never
+  ordinal: true
+  domains:
+  - religion
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 2.7
+        2: 9.7
+        3: 4.1
+        4: 8.8
+        5: 4.5
+        6: 13.8
+        7: 56.5
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q171, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q171 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 9.2
+        2: 20.0
+        3: 9.7
+        4: 8.4
+        5: 5.0
+        6: 14.1
+        7: 33.3
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q171, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q171 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.3% excluded.
+- id: wvs7_q173_religious_person
+  source: WVS7
+  question_id: Q173
+  wording_en: Independently of whether you attend religious services or not, would you say you are…?
+  options:
+    1: A religious person
+    2: Not a religious person
+    3: An atheist
+  ordinal: false
+  focal_option: 1
+  domains:
+  - religion
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 36.1
+        2: 44.5
+        3: 19.4
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q173, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q173 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 58.0
+        2: 33.3
+        3: 7.9
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q173, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q173 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.7% excluded.
+- id: wvs7_q8_child_quality_independence
+  source: WVS7
+  question_id: Q8
+  wording_en: Here is a list of qualities that children can be encouraged to learn at home. Which, if any, do you
+    consider to be especially important? Please choose up to five! Independence
+  options:
+    1: Mentioned
+    2: Not mentioned
+  ordinal: false
+  focal_option: 1
+  domains:
+  - child_qualities
+  - autonomy
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 49.4
+        2: 50.6
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q8, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q8 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 55.5
+        2: 44.4
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q8, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q8 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Canada (online) presented a grid 'Most important' / 'Less important' asking respondents to choose up to
+    five; US used the standard mention list. US DK/NA 0.1% excluded.
+- id: wvs7_q12_child_quality_tolerance
+  source: WVS7
+  question_id: Q12
+  wording_en: Here is a list of qualities that children can be encouraged to learn at home. Which, if any, do you
+    consider to be especially important? Please choose up to five! Tolerance and respect for other people
+  options:
+    1: Mentioned
+    2: Not mentioned
+  ordinal: false
+  focal_option: 1
+  domains:
+  - child_qualities
+  - tolerance
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 71.3
+        2: 28.7
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q12, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q12 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 70.8
+        2: 29.1
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q12, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q12 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Near-zero gap. Canada used a 'Most important'/'Less important' grid (choose up to five). US DK/NA 0.1% excluded.
+- id: wvs7_q15_child_quality_religious_faith
+  source: WVS7
+  question_id: Q15
+  wording_en: Here is a list of qualities that children can be encouraged to learn at home. Which, if any, do you
+    consider to be especially important? Please choose up to five! Religious faith
+  options:
+    1: Mentioned
+    2: Not mentioned
+  ordinal: false
+  focal_option: 1
+  domains:
+  - child_qualities
+  - religion
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 12.4
+        2: 87.6
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q15, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q15 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 32.1
+        2: 67.7
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q15, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q15 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Canada used a 'Most important'/'Less important' grid (choose up to five). US DK/NA 0.1% excluded.
+- id: wvs7_q17_child_quality_obedience
+  source: WVS7
+  question_id: Q17
+  wording_en: Here is a list of qualities that children can be encouraged to learn at home. Which, if any, do you
+    consider to be especially important? Please choose up to five! Obedience
+  options:
+    1: Mentioned
+    2: Not mentioned
+  ordinal: false
+  focal_option: 1
+  domains:
+  - child_qualities
+  - authority
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 14.8
+        2: 85.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q17, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q17 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 20.5
+        2: 79.3
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q17, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q17 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Canada used a 'Most important'/'Less important' grid (choose up to five). US DK/NA 0.1% excluded.
+- id: wvs7_q45_greater_respect_for_authority
+  source: WVS7
+  question_id: Q45
+  wording_en: I'm going to read out a list of various changes in our way of life that might take place in the near
+    future. Please tell me for each one, if it were to happen, whether you think it would be a good thing, a bad
+    thing, or don't you mind? Greater respect for authority
+  options:
+    1: Good
+    2: Don't mind
+    3: Bad
+  ordinal: true
+  domains:
+  - authority
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 44.4
+        2: 42.8
+        3: 12.8
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q45, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q45 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 58.5
+        2: 29.9
+        3: 10.7
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q45, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q45 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 0.8% excluded.
+- id: wvs7_q28_working_mother_children_suffer
+  source: WVS7
+  question_id: Q28
+  wording_en: For each of the following statements I read out, can you tell me how strongly you agree or disagree
+    with each. Do you strongly agree, agree, disagree, or strongly disagree? When a mother works for pay, the children
+    suffer
+  options:
+    1: Strongly agree
+    2: Agree
+    3: Disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - gender_roles
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 4.4
+        2: 16.6
+        3: 49.5
+        4: 29.5
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q28, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q28 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 3.3
+        2: 17.4
+        3: 56.9
+        4: 21.7
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q28, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q28 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.8% excluded.
+- id: wvs7_q29_men_better_political_leaders
+  source: WVS7
+  question_id: Q29
+  wording_en: For each of the following statements I read out, can you tell me how strongly you agree or disagree
+    with each. Do you strongly agree, agree, disagree, or strongly disagree? On the whole, men make better political
+    leaders than women do
+  options:
+    1: Strongly agree
+    2: Agree
+    3: Disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - gender_roles
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 3.3
+        2: 11.9
+        3: 40.4
+        4: 44.4
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q29, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q29 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 3.5
+        2: 12.9
+        3: 51.6
+        4: 31.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q29, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q29 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 0.5% excluded. Agree shares nearly identical; gap is in intensity of disagreement.
+- id: wvs7_q30_university_more_for_boys
+  source: WVS7
+  question_id: Q30
+  wording_en: For each of the following statements I read out, can you tell me how strongly you agree or disagree
+    with each. Do you strongly agree, agree, disagree, or strongly disagree? A university education is more important
+    for a boy than for a girl
+  options:
+    1: Strongly agree
+    2: Agree
+    3: Disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - gender_roles
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 2.2
+        2: 4.6
+        3: 33.3
+        4: 59.8
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q30, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q30 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 2.1
+        2: 7.8
+        3: 48.8
+        4: 41.0
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q30, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q30 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.4% excluded.
+- id: wvs7_q31_men_better_executives
+  source: WVS7
+  question_id: Q31
+  wording_en: For each of the following statements I read out, can you tell me how strongly you agree or disagree
+    with each. Do you strongly agree, agree, disagree, or strongly disagree? On the whole, men make better business
+    executives than women do
+  options:
+    1: Strongly agree
+    2: Agree
+    3: Disagree
+    4: Strongly disagree
+  ordinal: true
+  domains:
+  - gender_roles
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 3.8
+        2: 10.5
+        3: 41.6
+        4: 44.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q31, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q31 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 2.2
+        2: 10.4
+        3: 49.4
+        4: 37.1
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q31, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q31 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 0.9% excluded. Agree shares near-identical (CA 14.3 vs US 12.6).
+- id: wvs7_q36_homosexual_couples_good_parents
+  source: WVS7
+  question_id: Q36
+  wording_en: How would you feel about the following statements? Do you agree or disagree with them? Homosexual
+    couples are as good parents as other couples
+  options:
+    1: Agree strongly
+    2: Agree
+    3: Neither agree nor disagree
+    4: Disagree
+    5: Disagree strongly
+  ordinal: true
+  domains:
+  - lgbtq
+  - family
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 42.2
+        2: 30.1
+        3: 19.1
+        4: 4.7
+        5: 3.9
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q36, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q36 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 26.6
+        2: 26.2
+        3: 29.7
+        4: 9.9
+        5: 6.7
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q36, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q36 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.0% excluded.
+- id: wvs7_q34_jobs_priority_nationals_over_immigrants
+  source: WVS7
+  question_id: Q34
+  wording_en: How would you feel about the following statements? Do you agree or disagree with them? When jobs are
+    scarce, employers should give priority to people of this country over immigrants
+  options:
+    1: Agree (agree strongly or agree)
+    2: Neither agree nor disagree
+    3: Disagree (disagree or disagree strongly)
+  ordinal: true
+  domains:
+  - immigration
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 36.9
+        2: 29.2
+        3: 33.9
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q34, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q34 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 45.2
+        2: 23.9
+        3: 30.6
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q34, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q34 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'COLLAPSED ITEM. The questionnaire scale is 5-point (agree strongly ... disagree strongly), but in the WVS
+    online tool the USA 2017 data have no ''Agree strongly''/''Disagree strongly'' codes for Q33-Q35 (US appears
+    to have been fielded/coded 3-point). To make CA and US comparable the 5 CA categories were collapsed to 3 by
+    summing the published percentages: CA agree = 13.7 (agree strongly) + 23.2 (agree); CA disagree = 20.0 (disagree)
+    + 13.9 (disagree strongly). US values are read directly (agree 45.2, neither 23.9, disagree 30.6). US DK/NA
+    0.2% excluded.'
+- id: wvs7_q177_justifiable_benefits_fraud
+  source: WVS7
+  question_id: Q177
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Claiming government benefits to which you are not entitled
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 59.2
+        2: 11.6
+        3: 8.2
+        4: 4.3
+        5: 6.4
+        6: 3.5
+        7: 2.3
+        8: 2.0
+        9: 1.1
+        10: 1.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q177, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q177 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 52.5
+        2: 12.9
+        3: 7.0
+        4: 4.5
+        5: 10.1
+        6: 3.7
+        7: 2.1
+        8: 1.5
+        9: 1.2
+        10: 3.0
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q177, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q177 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.4% excluded.
+- id: wvs7_q180_justifiable_cheating_taxes
+  source: WVS7
+  question_id: Q180
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Cheating on taxes if you have a chance
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 51.7
+        2: 13.3
+        3: 9.5
+        4: 5.4
+        5: 8.1
+        6: 4.2
+        7: 3.3
+        8: 2.2
+        9: 0.7
+        10: 1.5
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q180, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q180 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 63.5
+        2: 11.8
+        3: 7.5
+        4: 3.0
+        5: 6.9
+        6: 1.9
+        7: 1.7
+        8: 1.0
+        9: 0.4
+        10: 1.2
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q180, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q180 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: true
+  stereotype_note: 'Stereotype: Canadians are the more rule-abiding, ''peace, order and good government'' people
+    and Americans the more anti-tax. Data: Americans are MORE likely to say cheating on taxes is never justifiable
+    (63.5% vs 51.7% choose 1) and Canadians spread further up the scale.'
+  note: US no answer 1.0% excluded.
+- id: wvs7_q182_justifiable_homosexuality
+  source: WVS7
+  question_id: Q182
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Homosexuality
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  - lgbtq
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 6.4
+        2: 1.9
+        3: 1.4
+        4: 1.8
+        5: 13.0
+        6: 6.4
+        7: 6.7
+        8: 10.3
+        9: 8.4
+        10: 43.8
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q182, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q182 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 19.0
+        2: 3.0
+        3: 3.2
+        4: 2.9
+        5: 17.5
+        6: 5.1
+        7: 4.0
+        8: 7.3
+        9: 5.7
+        10: 30.6
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q182, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q182 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 1.7% excluded.
+- id: wvs7_q184_justifiable_abortion
+  source: WVS7
+  question_id: Q184
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Abortion
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 8.6
+        2: 2.8
+        3: 3.7
+        4: 3.5
+        5: 16.4
+        6: 8.3
+        7: 11.8
+        8: 16.3
+        9: 9.3
+        10: 19.4
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q184, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q184 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 21.8
+        2: 8.0
+        3: 7.3
+        4: 4.3
+        5: 20.4
+        6: 6.5
+        7: 6.9
+        8: 9.0
+        9: 4.2
+        10: 10.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q184, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q184 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 1.1% excluded.
+- id: wvs7_q185_justifiable_divorce
+  source: WVS7
+  question_id: Q185
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Divorce
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  - family
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 2.5
+        2: 1.2
+        3: 2.5
+        4: 2.1
+        5: 17.4
+        6: 9.6
+        7: 15.3
+        8: 18.1
+        9: 8.7
+        10: 22.5
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q185, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q185 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 4.6
+        2: 1.6
+        3: 4.6
+        4: 4.8
+        5: 25.9
+        6: 9.2
+        7: 10.5
+        8: 12.8
+        9: 7.0
+        10: 18.0
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q185, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q185 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 0.9% excluded.
+- id: wvs7_q188_justifiable_euthanasia
+  source: WVS7
+  question_id: Q188
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Euthanasia
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 9.6
+        2: 3.5
+        3: 3.5
+        4: 4.1
+        5: 18.2
+        6: 11.2
+        7: 14.1
+        8: 16.2
+        9: 6.9
+        10: 12.8
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q188, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q188 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 19.0
+        2: 6.7
+        3: 6.1
+        4: 5.3
+        5: 17.3
+        6: 7.0
+        7: 7.7
+        8: 11.0
+        9: 7.0
+        10: 11.4
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q188, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q188 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.5% excluded.
+- id: wvs7_q190_justifiable_parents_beating_children
+  source: WVS7
+  question_id: Q190
+  wording_en: Please tell me for each of the following actions whether you think it can always be justified, never
+    be justified, or something in between, using this card. Parents beating children
+  options:
+    1: Never justifiable
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Always justifiable
+  ordinal: true
+  domains:
+  - moral_justifiability
+  - family
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 69.2
+        2: 8.8
+        3: 5.2
+        4: 3.1
+        5: 4.4
+        6: 3.0
+        7: 2.7
+        8: 1.7
+        9: 0.8
+        10: 1.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q190, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q190 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 71.2
+        2: 6.4
+        3: 4.1
+        4: 2.6
+        5: 7.1
+        6: 2.0
+        7: 2.0
+        8: 1.7
+        9: 0.4
+        10: 1.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q190, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q190 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US no answer 1.1% excluded. Near-zero gap.
+- id: wvs7_q21_neighbours_immigrants
+  source: WVS7
+  question_id: Q21
+  wording_en: On this list are various groups of people. Could you please mention any that you would not like to
+    have as neighbors? Immigrants/foreign workers
+  options:
+    1: Mentioned
+    2: Not mentioned
+  ordinal: false
+  focal_option: 1
+  domains:
+  - immigration
+  - tolerance
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 8.8
+        2: 91.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q21, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q21 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 8.5
+        2: 91.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q21, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+        note: 'Published (all responses): mentioned 8.0, not mentioned 85.8, DK 3.6, no answer 2.6 (the tool''s
+          excluding-DK/NA view shows the same figures). Renormalized by the compiler over the two substantive codes
+          (8.0/93.8, 85.8/93.8) because the schema requires sums within 2 points of 100.'
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q21 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Canada (online) asked each group as a forced choice 'Would not like' / 'Wouldn't mind'; US used the mention
+    list. US DK 3.6% + no answer 2.6% excluded. Near-zero gap.
+- id: wvs7_q121_immigrant_impact_on_development
+  source: WVS7
+  question_id: Q121
+  wording_en: Now we would like to know your opinion about the people from other countries who come to live in [your
+    country] - the immigrants. How would you evaluate the impact of these people on the development of [your country]?
+  options:
+    5: Very good
+    4: Quite good
+    3: Neither good, nor bad
+    2: Quite bad
+    1: Very bad
+  ordinal: true
+  domains:
+  - immigration
+  populations:
+    CA:
+      status: verified
+      distribution:
+        5: 17.7
+        4: 40.7
+        3: 33.1
+        2: 6.3
+        1: 2.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q121, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q121 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        5: 11.3
+        4: 28.5
+        3: 43.5
+        2: 12.6
+        1: 3.4
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q121, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q121 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Codes follow the questionnaire (5 = very good ... 1 = very bad). The WVS online tool labels code 1 'Rather
+    bad'. US DK/NA 0.7% excluded.
+- id: wvs7_q124_immigration_increases_crime
+  source: WVS7
+  question_id: Q124
+  wording_en: 'From your point of view, what have been the effects of immigration on the development of [this country]?
+    For each of the following statements about the effects of immigration, please, tell me whether you agree or
+    disagree with it: Increases the crime rate'
+  options:
+    2: Agree
+    1: Hard to say
+    0: Disagree
+  ordinal: true
+  domains:
+  - immigration
+  populations:
+    CA:
+      status: verified
+      distribution:
+        2: 22.8
+        1: 38.6
+        0: 38.6
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q124, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q124 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        2: 30.7
+        1: 50.9
+        0: 17.1
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q124, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q124 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Codes follow the questionnaire (2 agree, 1 hard to say, 0 disagree). 'Hard to say' is a large substantive
+    category; the master questionnaire says not to read it out, whereas Canada's online grid displayed it as a column
+    (US presentation not verified). US DK/NA 1.3% excluded.
+- id: wvs7_q126_immigration_increases_terrorism_risk
+  source: WVS7
+  question_id: Q126
+  wording_en: 'From your point of view, what have been the effects of immigration on the development of [this country]?
+    For each of the following statements about the effects of immigration, please, tell me whether you agree or
+    disagree with it: Increases the risks of terrorism'
+  options:
+    2: Agree
+    1: Hard to say
+    0: Disagree
+  ordinal: true
+  domains:
+  - immigration
+  - security
+  populations:
+    CA:
+      status: verified
+      distribution:
+        2: 22.1
+        1: 36.4
+        0: 41.4
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q126, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q126 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        2: 41.3
+        1: 38.7
+        0: 18.3
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q126, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q126 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: Codes follow the questionnaire (2 agree, 1 hard to say, 0 disagree). US DK/NA 1.6% excluded.
+- id: wvs7_q130_immigration_policy_preference
+  source: WVS7
+  question_id: Q130
+  wording_en: How about people from other countries coming here to work. Which one of the following do you think
+    the government should do?
+  options:
+    1: Let anyone come who wants to
+    2: Let people come as long as there are jobs available
+    3: Place strict limits on the number of foreigners who can come here
+    4: Prohibit people coming here from other countries
+  ordinal: true
+  domains:
+  - immigration
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 9.3
+        2: 51.6
+        3: 35.7
+        4: 3.4
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q130, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q130 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 13.3
+        2: 37.0
+        3: 44.2
+        4: 3.8
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q130, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q130 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 1.8% excluded. Note the US is higher on the most open option (13.3 vs 9.3) as well as on strict
+    limits.
+- id: wvs7_q254_national_pride
+  source: WVS7
+  question_id: Q254
+  wording_en: How proud are you to be [country's nationality]?
+  options:
+    1: Very proud
+    2: Quite proud
+    3: Not very proud
+    4: Not at all proud
+  ordinal: true
+  domains:
+  - national_pride
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 50.9
+        2: 36.7
+        3: 8.0
+        4: 2.5
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q254, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q254 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 46.3
+        2: 32.8
+        3: 14.9
+        4: 4.3
+      n: 2558
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q254, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (excluding DK/NA)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+        note: Excluding-DK/NA view still contains code 5 'I am not [nationality]' (1.7%), which is dropped here.
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q254 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: true
+  stereotype_note: 'Stereotype: Americans are the more overtly patriotic and nationally proud people; Canadians
+    are reserved about national pride. Data: Canadians are slightly MORE likely to be ''very proud'' (50.9% vs 45.6%)
+    and less likely to be not very / not at all proud (10.5% vs 18.9%).'
+  note: 'Canadian wording: ''How proud are you to be Canadian?''. Code 5 ''I am not [nationality]'' excluded (CA
+    2.0%, US 1.7%) along with US no answer 1.5%.'
+- id: wvs7_q250_importance_of_democracy
+  source: WVS7
+  question_id: Q250
+  wording_en: How important is it for you to live in a country that is governed democratically? On this scale where
+    1 means it is “not at all important” and 10 means “absolutely important” what position would you choose?
+  options:
+    1: Not at all important
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Absolutely important
+  ordinal: true
+  domains:
+  - democracy
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 0.5
+        2: 0.3
+        3: 0.3
+        4: 0.7
+        5: 6.9
+        6: 5.4
+        7: 7.6
+        8: 13.7
+        9: 14.5
+        10: 50.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q250, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q250 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 1.7
+        2: 0.8
+        3: 0.9
+        4: 1.9
+        5: 12.8
+        6: 4.5
+        7: 6.0
+        8: 10.5
+        9: 10.9
+        10: 49.9
+      n: 2543
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q250, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (excluding DK/NA)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q250 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 2.1% excluded. Near-zero gap at the top code (50.0 vs 48.8); means CA 8.65, US 8.28.
+- id: wvs7_q238_democratic_system_good
+  source: WVS7
+  question_id: Q238
+  wording_en: I'm going to describe various types of political systems and ask what you think about each as a way
+    of governing this country. For each one, would you say it is a very good, fairly good, fairly bad or very bad
+    way of governing this country? Having a democratic political system
+  options:
+    1: Very good
+    2: Fairly good
+    3: Fairly bad
+    4: Very bad
+  ordinal: true
+  domains:
+  - democracy
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 54.6
+        2: 34.6
+        3: 7.8
+        4: 3.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q238, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q238 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 47.8
+        2: 37.2
+        3: 10.8
+        4: 4.2
+      n: 2488
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q238, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (excluding DK/NA)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q238 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK 0.4% + no answer 3.8% excluded.
+- id: wvs7_q235_strong_leader_good
+  source: WVS7
+  question_id: Q235
+  wording_en: I'm going to describe various types of political systems and ask what you think about each as a way
+    of governing this country. For each one, would you say it is a very good, fairly good, fairly bad or very bad
+    way of governing this country? Having a strong leader who does not have to bother with parliament and elections
+  options:
+    1: Very good
+    2: Fairly good
+    3: Fairly bad
+    4: Very bad
+  ordinal: true
+  domains:
+  - democracy
+  - authority
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 6.2
+        2: 18.0
+        3: 23.8
+        4: 52.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q235, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q235 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 11.8
+        2: 26.2
+        3: 26.3
+        4: 35.6
+      n: 2533
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q235, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (excluding DK/NA)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q235 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US DK/NA 2.5% excluded.
+- id: wvs7_q106_income_equality_vs_incentives
+  source: WVS7
+  question_id: Q106
+  wording_en: Now I'd like you to tell me your views on various issues. How would you place your views on this scale?
+    1 means you agree completely with the statement on the left; 10 means you agree completely with the statement
+    on the right; and if your views fall somewhere in between, you can choose any number in between. Incomes should
+    be made more equal (1) vs There should be greater incentives for individual effort (10)
+  options:
+    1: Incomes should be made more equal
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: There should be greater incentives for individual effort
+  ordinal: true
+  domains:
+  - economic_values
+  - income_equality
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 11.6
+        2: 6.6
+        3: 8.2
+        4: 9.2
+        5: 11.7
+        6: 10.5
+        7: 14.4
+        8: 13.5
+        9: 6.0
+        10: 8.2
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q106, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q106 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 21.4
+        2: 4.1
+        3: 6.8
+        4: 8.1
+        5: 18.0
+        6: 10.6
+        7: 10.3
+        8: 6.6
+        9: 2.8
+        10: 10.1
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q106, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q106 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: true
+  stereotype_note: 'Stereotype: Canadians are the more egalitarian / pro-redistribution people and Americans favour
+    incentives for individual effort. Data: Americans lean further toward ''incomes should be made more equal''
+    (21.4% vs 11.6% at code 1; mean 4.93 vs 5.53), while Canadians cluster at 7-8.'
+  note: 'US DK/NA 1.1% excluded. Means (tool): CA 5.53, US 4.93 (lower = more equal). US is more polarized (more
+    at both poles).'
+- id: wvs7_q107_private_vs_government_ownership
+  source: WVS7
+  question_id: Q107
+  wording_en: Now I'd like you to tell me your views on various issues. How would you place your views on this scale?
+    1 means you agree completely with the statement on the left; 10 means you agree completely with the statement
+    on the right; and if your views fall somewhere in between, you can choose any number in between. Private ownership
+    of business and industry should be increased (1) vs Government ownership of business and industry should be
+    increased (10)
+  options:
+    1: Private ownership of business and industry should be increased
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Government ownership of business and industry should be increased
+  ordinal: true
+  domains:
+  - economic_values
+  - government_role
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 7.8
+        2: 6.2
+        3: 11.1
+        4: 11.7
+        5: 31.5
+        6: 11.9
+        7: 8.5
+        8: 6.0
+        9: 2.6
+        10: 2.7
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q107, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q107 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 26.1
+        2: 8.7
+        3: 14.3
+        4: 10.9
+        5: 21.0
+        6: 6.2
+        7: 4.8
+        8: 2.9
+        9: 1.0
+        10: 2.9
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q107, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q107 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'US DK/NA 1.1% excluded. Means (tool): CA 4.87, US 3.72.'
+- id: wvs7_q108_government_vs_individual_responsibility
+  source: WVS7
+  question_id: Q108
+  wording_en: Now I'd like you to tell me your views on various issues. How would you place your views on this scale?
+    1 means you agree completely with the statement on the left; 10 means you agree completely with the statement
+    on the right; and if your views fall somewhere in between, you can choose any number in between. Government
+    should take more responsibility to ensure that everyone is provided for (1) vs People should take more responsibility
+    to provide for themselves (10)
+  options:
+    1: Government should take more responsibility to ensure that everyone is provided for
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: People should take more responsibility to provide for themselves
+  ordinal: true
+  domains:
+  - economic_values
+  - government_role
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 8.3
+        2: 6.3
+        3: 10.4
+        4: 10.4
+        5: 15.6
+        6: 10.0
+        7: 14.1
+        8: 12.8
+        9: 5.5
+        10: 6.5
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q108, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q108 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 13.6
+        2: 4.3
+        3: 7.5
+        4: 7.9
+        5: 18.3
+        6: 6.9
+        7: 9.8
+        8: 9.1
+        9: 3.9
+        10: 17.8
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q108, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q108 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'US DK/NA 0.9% excluded. Means (tool): CA 5.48, US 5.68 - a small mean gap despite the expected large one;
+    the US is more polarized (13.6% at 1 and 17.8% at 10 vs CA 8.3% and 6.5%).'
+- id: wvs7_q109_competition_good_vs_harmful
+  source: WVS7
+  question_id: Q109
+  wording_en: Now I'd like you to tell me your views on various issues. How would you place your views on this scale?
+    1 means you agree completely with the statement on the left; 10 means you agree completely with the statement
+    on the right; and if your views fall somewhere in between, you can choose any number in between. Competition
+    is good (1) vs Competition is harmful (10)
+  options:
+    1: Competition is good
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Competition is harmful
+  ordinal: true
+  domains:
+  - economic_values
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 13.3
+        2: 11.5
+        3: 17.8
+        4: 15.8
+        5: 17.3
+        6: 8.3
+        7: 7.1
+        8: 5.2
+        9: 2.3
+        10: 1.4
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q109, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q109 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 30.6
+        2: 12.2
+        3: 14.6
+        4: 11.5
+        5: 16.5
+        6: 4.5
+        7: 4.0
+        8: 1.7
+        9: 1.0
+        10: 2.1
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q109, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q109 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'US DK/NA 1.2% excluded. Means (tool): CA 4.15, US 3.30.'
+- id: wvs7_q110_hard_work_vs_luck
+  source: WVS7
+  question_id: Q110
+  wording_en: Now I'd like you to tell me your views on various issues. How would you place your views on this scale?
+    1 means you agree completely with the statement on the left; 10 means you agree completely with the statement
+    on the right; and if your views fall somewhere in between, you can choose any number in between. In the long
+    run, hard work usually brings a better life (1) vs Hard work doesn't generally bring success - it's more a matter
+    of luck and connections (10)
+  options:
+    1: In the long run, hard work usually brings a better life
+    2: '2'
+    3: '3'
+    4: '4'
+    5: '5'
+    6: '6'
+    7: '7'
+    8: '8'
+    9: '9'
+    10: Hard work doesn't generally bring success—it's more a matter of luck and connections
+  ordinal: true
+  domains:
+  - economic_values
+  - individualism
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 10.0
+        2: 10.4
+        3: 14.3
+        4: 12.2
+        5: 12.3
+        6: 9.6
+        7: 13.4
+        8: 9.6
+        9: 3.5
+        10: 4.7
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q110, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q110 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 27.5
+        2: 11.1
+        3: 16.0
+        4: 10.8
+        5: 12.1
+        6: 5.3
+        7: 5.5
+        8: 4.2
+        9: 2.1
+        10: 4.5
+      n: 2596
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q110, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q110 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: 'US DK/NA 0.8% excluded. Means (tool): CA 4.91, US 3.73.'
+- id: wvs7_q111_environment_vs_economic_growth
+  source: WVS7
+  question_id: Q111
+  wording_en: Here are two statements people sometimes make when discussing the environment and economic growth.
+    Which of them comes closer to your own point of view?
+  options:
+    1: Protecting the environment should be given priority, even if it causes slower economic growth and some loss
+      of jobs.
+    2: Economic growth and creating jobs should be the top priority, even if the environment suffers to some extent.
+  ordinal: false
+  focal_option: 1
+  domains:
+  - environment
+  populations:
+    CA:
+      status: verified
+      distribution:
+        1: 60.0
+        2: 40.0
+      n: 4018
+      year: 2020
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q111, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (all responses)'' crossed by ISO 3166-1 country code; column ''Canada'''
+        accessed: 2026-12-02
+      - url: https://catalog.ihsn.org/catalog/11559/download/101908
+        table: 'Q111 wording/options: WVS7 Questionnaire Canada 2020 English (via IHSN catalog)'
+        accessed: 2026-12-02
+    US:
+      status: verified
+      distribution:
+        1: 56.6
+        2: 43.4
+      n: 2557
+      year: 2017
+      weighted: true
+      provenance:
+      - url: https://www.worldvaluessurvey.org/WVSOnline.jsp
+        table: 'WVS Online Data Analysis, Wave 7 (2017-2022): variable Q111, samples ''Canada 2020'' + ''USA 2017'',
+          ''Show Column % (excluding DK/NA)'' crossed by ISO 3166-1 country code; column ''United States'''
+        accessed: 2026-12-02
+        note: 'Published (excluding DK/NA): environment 51.2, growth 39.2, volunteered ''Other answer'' 9.6. ''Other''
+          is dropped and the two substantive shares renormalized by the compiler (51.2/90.4, 39.2/90.4) because
+          the schema requires sums within 2 points of 100.'
+      - url: https://catalog.ihsn.org/catalog/12312/download/104964
+        table: 'Q111 wording/options: WVS7 Questionnaire USA 2017 English (via IHSN catalog)'
+        accessed: 2026-12-02
+  stereotype_defying: false
+  note: US respondents could volunteer 'Other answer' (code 3, 9.4%); Canada's online questionnaire offered only
+    the two statements. US 'other' 9.4% + DK/NA 1.4% excluded, so after renormalization US environment share is
+    ~56.6% vs CA 60.0% (small gap) - the raw 50.4 vs 60.0 overstates it.

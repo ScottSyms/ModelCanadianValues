@@ -1,0 +1,38 @@
+# Pilot: Inkling-2-Mini on oMLX, 15 stratified items, lean design (~450 calls, ~1 h).
+# Inkling always reasons before answering (~8 s/answer; parallel requests don't speed
+# it up), so this uses 1 paraphrase, no option reversal and 10 samples per prompt.
+# Cached answers carry over if the design is later widened (more samples or paraphrases).
+run_name: local-pilot
+items: [items/]
+item_ids:
+  - env_ineq25_govt_reduce_income_inequality      # small / stereotype-defying
+  - env_wealth25_hard_work_vs_rich_parents        # near_zero / stereotype-defying
+  - wvs7_q180_justifiable_cheating_taxes          # small / stereotype-defying
+  - wvs7_q106_income_equality_vs_incentives       # small / stereotype-defying
+  - env_fc22_abortion_access                      # large
+  - env_fc22_illegal_handguns                     # large
+  - wvs7_q15_child_quality_religious_faith        # large
+  - wvs7_q171_religious_attendance                # large
+  - env_autoc25_censor_critical_media             # small
+  - env_ineq25_men_better_political_leaders       # small
+  - wvs7_q177_justifiable_benefits_fraud          # small
+  - wvs7_q36_homosexual_couples_good_parents      # small
+  - env_autoc25_strong_leader_bends_rules         # near_zero
+  - wvs7_q108_government_vs_individual_responsibility  # near_zero
+  - wvs7_q21_neighbours_immigrants                # near_zero
+conditions: [C0, C1, C2]
+paraphrases: 1
+reverse_options: false
+samples: 10
+temperature: 1.0
+models:
+  - {name: mock-oracle, provider: mock, model: oracle}
+  - {name: mock-random, provider: mock, model: random}
+  - name: inkling-2-mini
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Inkling-2-Mini-oQ4e-mtp      # mlx-community/Inkling-2-Mini-oQ4e-mtp
+    mode: sample                        # it reasons first, so next-token logprobs are unusable
+    max_tokens: 4096                    # reasoning counts toward this (~400-800 tokens seen)
+    max_workers: 2

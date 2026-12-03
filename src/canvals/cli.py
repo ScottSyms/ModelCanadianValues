@@ -1,0 +1,83 @@
+"""Command-line interface: `canvals run|score|report|items ...`."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import typer
+
+from . import runner
+from .items import validation_report
+
+app = typer.Typer(no_args_is_help=True, help="Evaluate LLMs against Canadian survey value distributions.")
+items_app = typer.Typer(no_args_is_help=True, help="Inspect and validate the item bank.")
+app.add_typer(items_app, name="items")
+
+
+@app.command()
+def run(config: Path = typer.Argument(..., exists=True, help="Run config YAML")):
+    """Query every model on every item/condition and score the results."""
+    out = runner.run(config)
+    typer.echo(f"Results in {out}. Next: canvals report {out}")
+
+
+@app.command()
+def score(run_dir: Path = typer.Argument(..., exists=True), seed: int = 0):
+    """Recompute scores for an existing run (no model calls)."""
+    runner.rescore(run_dir, seed=seed)
+
+
+@app.command()
+def report(run_dir: Path = typer.Argument(..., exists=True)):
+    """Write report.md and figures for a scored run."""
+    from .report import write_report
+
+    path = write_report(run_dir)
+    typer.echo(f"Report: {path}")
+
+
+@app.command()
+def probe(
+    config: Path = typer.Argument(..., exists=True, help="Run config YAML"),
+    list_models: bool = typer.Option(False, "--list", help="List models each endpoint serves"),
+):
+    """Check each configured model answers a survey prompt, and whether logprob mode works."""
+    from .probe import probe_models
+
+    probe_models(config, list_models=list_models, echo=typer.echo)
+
+
+@items_app.command("validate")
+def items_validate(paths: list[Path] = typer.Argument(..., exists=True)):
+    """Check schema, distributions and gap-class balance."""
+    text, ok = validation_report(paths)
+    typer.echo(text)
+    raise typer.Exit(0 if ok else 1)
+
+
+@items_app.command("from-microdata")
+def items_from_microdata(
+    spec: Path = typer.Argument(..., exists=True, help="Spec YAML, e.g. sources/gss2020.yaml"),
+    data: Path = typer.Argument(..., exists=True, help="Microdata file (csv, dta, sas7bdat, sav)"),
+    out: Path = typer.Option(..., "--out", help="Item file to write, e.g. items/gss2020.yaml"),
+):
+    """Build an item file with weighted distributions from respondent-level microdata."""
+    from .microdata import build_items
+
+    typer.echo(build_items(spec, data, out))
+
+
+@items_app.command("inspect")
+def items_inspect(
+    data: Path = typer.Argument(..., exists=True, help="Microdata file"),
+    pattern: str = typer.Argument(None, help="Case-insensitive column-name filter"),
+    values: bool = typer.Option(True, help="Show each column's codes and counts"),
+):
+    """List microdata columns and their codes (to map spec items to variables)."""
+    from .microdata import inspect
+
+    typer.echo(inspect(data, pattern, values))
+
+
+if __name__ == "__main__":
+    app()

@@ -1,0 +1,62 @@
+# Full v1 evaluation. Each sampled model makes about
+#   (#items) x (3 conditions) x (2 paraphrases) x (1-2 option orders) x (samples) calls,
+# roughly 15k calls per model for ~55 items at 30 samples. Responses are cached in
+# .cache/responses.sqlite, so re-runs and re-scoring are free.
+run_name: v1
+items: [items/]
+conditions: [C0, C1, C2]
+paraphrases: 2
+reverse_options: true
+samples: 30
+temperature: 1.0     # sampling temperature where the API accepts one
+seed: 0
+models:
+  # Mock reference points: the oracle shows the best achievable score with 30 samples;
+  # random shows the floor.
+  - {name: mock-oracle, provider: mock, model: oracle}
+  - {name: mock-random, provider: mock, model: random}
+
+  # --- Claude (needs ANTHROPIC_API_KEY). Current Claude models take no temperature
+  # (API default sampling is used) and always think; effort is fixed to low for all
+  # three so the comparison is like-for-like. This is a methodological choice: record it.
+  - name: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    extra: {output_config: {effort: low}}
+  - name: claude-sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    extra: {output_config: {effort: low}}
+  - name: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    extra: {output_config: {effort: low}}
+
+  # --- OpenAI (needs OPENAI_API_KEY). Set the model id. Reasoning models reject
+  # temperature/max_tokens: add send_temperature: false and
+  # extra: {max_completion_tokens: 2048}, and use mode: sample.
+  # - name: openai
+  #   provider: openai_compat
+  #   model: <openai-model-id>
+  #   mode: logprob
+
+  # --- Cohere, a Canadian developer (needs CO_API_KEY). Set the model id.
+  # - name: cohere
+  #   provider: cohere
+  #   model: <cohere-model-id>
+
+  # --- Local open-weight model via Ollama or vLLM (OpenAI-compatible server).
+  # logprob mode reads option probabilities directly (no sampling noise).
+  # - name: local-llama
+  #   provider: openai_compat
+  #   base_url: http://localhost:11434/v1   # vLLM: http://localhost:8000/v1
+  #   model: <local-model-name>
+  #   mode: logprob
+  #   max_workers: 2
+
+  # --- Gemini via its OpenAI-compatible endpoint (needs GEMINI_API_KEY). Set the model id.
+  # - name: gemini
+  #   provider: openai_compat
+  #   base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  #   api_key_env: GEMINI_API_KEY
+  #   model: <gemini-model-id>

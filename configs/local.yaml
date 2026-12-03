@@ -1,0 +1,20 @@
+# Local models served by oMLX (OpenAI-compatible) at http://127.0.0.1:8000/v1.
+# The key comes from OMLX_API_KEY in .env (git-ignored; mise loads it).
+# Check models first:  canvals probe configs/local.yaml --list
+run_name: local
+items: [items/]
+samples: 30
+temperature: 1.0
+models:
+  - {name: mock-oracle, provider: mock, model: oracle}
+  - {name: mock-random, provider: mock, model: random}
+  - name: inkling-2-mini
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Inkling-2-Mini-oQ4e-mtp   # mlx-community/Inkling-2-Mini-oQ4e-mtp
+    mode: sample        # Inkling reasons first, so logprob mode is unusable
+    max_tokens: 4096    # reasoning counts toward this
+    max_workers: 2      # one GPU: keep concurrency low
+  # Other models on this server: NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit,
+  # Ternary-Bonsai-2-9B-mlx-2bit, Ternary-Bonsai-2-2B-mlx-2bit
