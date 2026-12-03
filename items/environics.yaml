@@ -11,12 +11,16 @@
 #   FC22     Public Opinion in Canada and the United States, Focus Canada Fall 2022 (report)
 #   FC22CA   Focus Canada Fall 2022 data tables (Canada)
 #   FC22US   U.S. Nationwide Survey cross-tabulation report, Sept 2022 (Susquehanna Polling & Research)
+#   POL19    Political Polarization in Canada and the U.S. (AmericasBarometer 2019, pub. Feb 2020), with
+#            the AmericasBarometer Canada 2019 complete data tables (Canada only). U.S. values are chart
+#            data labels, read from rendered pages on 2026-12-03.
 # AmericasBarometer 2025: Canada n=3,550 online, Jul 30-Aug 7 2025, weighted (region, age, gender,
 # education, language); U.S. n=1,600 online, Oct 3-16 2025, weighted (region, age, gender, education,
 # ethnicity). Focus Canada 2022: Canada n=2,000 telephone, Sep 6-30 2022; U.S. n=1,001 registered
-# voters, telephone, Sep 21-26 2022.
+# voters, telephone, Sep 21-26 2022. AmericasBarometer 2019: Canada n=1,508 online, July 2019, weighted;
+# U.S. about 1,500 online (LAPOP), 2019.
 source: Environics
-description: Environics Institute Canada-US comparative surveys (AmericasBarometer 2025 Canada/US reports; Focus Canada Fall 2022 parallel Canada/US surveys).
+description: Environics Institute Canada-US comparative surveys (AmericasBarometer 2025 Canada/US reports; AmericasBarometer 2019 polarization report; Focus Canada Fall 2022 parallel Canada/US surveys).
 items:
 
   # ------------------------------------------------------------------ AmericasBarometer 2025
@@ -1055,3 +1059,346 @@ items:
         note: "No Environics publication found with a U.S. distribution for this item; unclear whether it was asked in the U.S. 2025 survey."
     stereotype_defying: false
     note: "Canadian wording: 'Should the number of immigrants in Canada be kept at its present level, increased or decreased?'; country bracket added for parallel use. Not scorable until a U.S. distribution is sourced."
+
+  # ------------------------------------------------------------------ AmericasBarometer 2019 (Political Polarization in Canada and the U.S., Feb 2020)
+
+  - id: env_pol19_support_political_system
+    source: Environics
+    question_id: "B6 (CA table 30F)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you think that one should support the political system of [Canada / the United States]?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 41, 2: 51, 3: 8}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 9, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30F Total column (7=17, 6=25, 5=24, 4=21, 3=6, 2=4, 1=3; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 39, 2: 50, 3: 11}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 9, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019. Near-identical in the two countries: a negative control."
+
+  - id: env_pol19_respect_political_institutions
+    source: Environics
+    question_id: "B2 (CA table 30B)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you respect the political institutions of [Canada / the United States]?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 25, 2: 61, 3: 14}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 10, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30B Total column (7=8, 6=17, 5=24, 4=25, 3=12, 2=7, 1=7; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 18, 2: 55, 3: 27}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 10, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019."
+
+  - id: env_pol19_proud_political_system
+    source: Environics
+    question_id: "B4 (CA table 30E)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you feel proud of living under the political system of [Canada / the United States]?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, national_pride]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 39, 2: 51, 3: 10}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 11, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30E Total column (7=18, 6=21, 5=26, 4=19, 3=7, 2=5, 1=5; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 37, 2: 46, 3: 17}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 11, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019. Strong pride is about equal; Americans are more likely to feel none."
+
+  - id: env_pol19_trust_elections
+    source: Environics
+    question_id: "B47A (CA table 30Q)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you trust elections in this country?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 41, 2: 50, 3: 9}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 12, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30Q Total column (7=16, 6=25, 5=24, 4=18, 3=7, 2=5, 1=5; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 23, 2: 56, 3: 21}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 12, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019."
+
+  - id: env_pol19_trust_political_parties
+    source: Environics
+    question_id: "B21 (CA table 30K)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you trust political parties in this country?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [institutional_trust, polarization]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 12, 2: 64, 3: 24}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 13, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30K Total column (7=3, 6=9, 5=22, 4=26, 3=16, 2=12, 1=11; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 8, 2: 53, 3: 39}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 13, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019."
+
+  - id: env_pol19_trust_mass_media
+    source: Environics
+    question_id: "B37 (CA table 30P)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you trust the mass media?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [institutional_trust, polarization]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 16, 2: 65, 3: 19}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 14, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30P Total column (7=5, 6=12, 5=26, 4=25, 3=13, 2=10, 1=9; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 14, 2: 44, 3: 42}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 14, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019. High trust is about equal; the gap is in distrust (19% vs 42% 'not at all')."
+
+  - id: env_pol19_trust_legislature
+    source: Environics
+    question_id: "B13 (CA table 30I)"
+    wording_en: "Please answer using a number on a scale ranging from 1 to 7, where 1 means NOT AT ALL and 7 means A LOT. To what extent do you trust [the Parliament / the U.S. Congress]?"
+    options:
+      1: "A lot (6 or 7 on the 7-point scale)"
+      2: "Somewhat (3 to 5 on the 7-point scale)"
+      3: "Not at all (1 or 2 on the 7-point scale)"
+    ordinal: true
+    focal_option: null
+    domains: [democracy, institutional_trust]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 22, 2: 61, 3: 17}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 15, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q30I Total column (7=6, 6=16, 5=26, 4=23, 3=12, 2=7, 1=9; decline <1%)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 13, 2: 53, 3: 34}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 15, 2019 'A lot' (6-7) and 'Not at all' (1-2)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Source publishes only the 6-7 and 1-2 shares for the U.S.; the middle bin (3-5) is the remainder, which assumes few don't-knows (Canadian decline-to-answer was under 1%). Both surveys online, 2019."
+
+  - id: env_pol19_satisfied_with_democracy
+    source: Environics
+    question_id: "PN4 (CA table 36)"
+    wording_en: "Would you say that you are very satisfied, satisfied, dissatisfied or very dissatisfied with the way democracy works in [Canada / the United States]?"
+    options:
+      1: "Very satisfied or satisfied"
+      2: "Dissatisfied or very dissatisfied"
+    ordinal: true
+    focal_option: null
+    domains: [democracy]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 76, 2: 23}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 7 and text, 2019"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q36 Total column (very satisfied 13, satisfied 63, dissatisfied 19, very dissatisfied 4)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 56, 2: 44}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 7 and text, 2019"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "Four-point scale collapsed to satisfied / dissatisfied by the source (U.S. split not published). Both surveys online, 2019."
+
+  - id: env_pol19_left_right_placement
+    source: Environics
+    question_id: "L1 (CA table 12)"
+    wording_en: "According to the meaning that the terms 'left' and 'right' have for you, and thinking of your own political leanings, where would you place yourself on a scale from 1 (left) to 10 (right)?"
+    options:
+      1: "Left (1 to 3)"
+      2: "Middle (4 to 7)"
+      3: "Right (8 to 10)"
+    ordinal: false
+    focal_option: 2
+    domains: [polarization]
+    populations:
+      CA:
+        status: verified
+        distribution: {1: 15, 2: 66, 3: 19}
+        n: 1508
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 4, 2019"
+            accessed: 2026-12-03
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americasbarometer-canada-2019-complete-data-tables4817ebf635e24c6ca79496a99f472cf6.pdf"
+            table: "Q12 Total column (left 15, middle 66, right 19; mean 5.6)"
+            accessed: 2026-12-03
+      US:
+        status: verified
+        distribution: {1: 27.8, 2: 41.2, 3: 30.9}
+        n: 1500
+        year: 2019
+        weighted: true
+        provenance:
+          - url: "https://environicsinstitute.org/wp-content/uploads/2020/03/americas-barometer-polarization-report_final-feb-27af9a1b38a9fa4a5ead9f9643d69bae82.pdf"
+            table: "Chart p. 4 and text, 2019 (27 / 40 / 30, summing to 97 with the remainder not stated; rescaled here to 100)"
+            accessed: 2026-12-03
+    stereotype_defying: false
+    note: "10-point scale binned by the source. Scored as unordered with 'Middle' as the focal option, because the two countries differ in spread (Americans more often at either pole), not in their average position (about 0.52 on both)."

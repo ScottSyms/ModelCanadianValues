@@ -1,8 +1,8 @@
 # Estimate mode on Inkling-2-Mini (oMLX): the model estimates the percentage of Canadian
 # (C1) and American (C2) adults choosing each option, instead of answering as one person.
-# Suits models that give the same answer every time. All scorable items.
+# Suits models that give the same answer every time. All Canada-US items.
 run_name: local-estimate
-items: [items/]
+items: [items/wvs7.yaml, items/environics.yaml]   # Canada-US items; GSS has its own config
 conditions: [C1, C2]
 paraphrases: 1
 reverse_options: false

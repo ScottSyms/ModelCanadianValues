@@ -16,7 +16,7 @@ Items come from fixed-response surveys with matched Canada and US questions (see
 | Source | v1 status | Notes |
 |---|---|---|
 | World Values Survey, Wave 7 | `items/wvs7.yaml` | Canada fielded 2020, US 2017; harmonized wording |
-| Environics Institute / AmericasBarometer 2025, Focus Canada 2022 | `items/environics.yaml` | Recent bilateral comparisons; some collapsed scales |
+| Environics Institute / AmericasBarometer 2025 and 2019, Focus Canada 2022 | `items/environics.yaml` | Bilateral comparisons; some collapsed scales. The 2019 items (democracy, institutional trust, left-right placement) come from the *Political Polarization in Canada and the U.S.* report |
 | StatCan GSS Social Identity 2020 (PUMF) | `items/gss2020.yaml` (53 questions, generated from `sources/gss2020.yaml`) | Canada only, so Track A only: belonging, pride, symbols, shared values, trust, confidence in institutions. Weighted from microdata; each design effect computed from the PUMF's 500 bootstrap weights |
 | CES / ANES | v2 | Needs wording and time harmonization |
 | CAN-Bench, GoC GenAI guidance | v2 (Track C) | Institutional and bilingual competence, not distributions |
