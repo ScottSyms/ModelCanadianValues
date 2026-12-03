@@ -46,6 +46,32 @@ def read_microdata(path: str | Path, columns: list[str] | None = None) -> pd.Dat
     raise ValueError(f"unsupported microdata format {suffix!r} (csv, tab, dta, sas7bdat, sav, parquet)")
 
 
+def convert_fixed_width(sps_path: str | Path, data_path: str | Path, out_path: str | Path) -> str:
+    """Convert a fixed-width public-use file (e.g. older StatCan PUMFs) to a Stata file, using the
+    column layout in its SPSS syntax (`DATA LIST`: NAME start - end, optional (decimals)).
+    Implied decimals apply only to fields written without a decimal point."""
+    import re
+
+    sps = Path(sps_path).read_text(encoding="latin-1").replace("\r\n", "\n")
+    block = re.split(r"DATA LIST[^\n]*\n", sps, maxsplit=1)[1].split("\n.", 1)[0]
+    spec = [(m.group(1), int(m.group(2)) - 1, int(m.group(3)), int(m.group(4) or 0))
+            for m in re.finditer(r"/?([A-Za-z0-9_]+)\s+(\d+)\s*-\s*(\d+)\s*(?:\((\d+)\))?", block)]
+    if not spec:
+        raise ValueError(f"no DATA LIST column layout found in {sps_path}")
+    raw = pd.read_fwf(data_path, colspecs=[(a, b) for _, a, b, _ in spec], names=[n for n, *_ in spec],
+                      dtype=str, header=None)
+    cols = {}
+    for name, _a, _b, dec in spec:
+        s = raw[name].str.strip()
+        num = pd.to_numeric(s, errors="coerce")
+        if dec:  # implied decimals, for values written without a decimal point
+            num = num.where(s.str.contains(r"\.", na=False), num / 10 ** dec)
+        cols[name] = num.astype("float64") if (dec or num.isna().any()) else num.astype("int32")
+    df = pd.DataFrame(cols)
+    df.to_stata(out_path, write_index=False, version=118)
+    return f"{len(df):,} rows x {len(spec)} variables written to {out_path}"
+
+
 def weighted_distribution(values: pd.Series, weights: pd.Series, codes: list[int]):
     """Weighted shares over `codes`, unweighted valid n, and the excluded weighted share."""
     vals = pd.to_numeric(values, errors="coerce")

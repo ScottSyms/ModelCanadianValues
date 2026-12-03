@@ -1,0 +1,960 @@
+# Spec for `canvals items from-microdata sources/gss2013.yaml data/raw/gss2013/gss2013.dta --out
+#   items/gss2013.yaml`. gss2013.dta is converted from the PUMF's fixed-width C27PUMF.txt with the
+# column layout in GSS27SI_PUMF.sps (see README). Generated from sources/gss2020.yaml: the same
+# questions, with 2013 wording (English and French questionnaires) and 2013 answer labels.
+source: GSS2013
+description: 'Statistics Canada General Social Survey, Cycle 27: Social Identity (2013), public use microdata file
+  (27,534 respondents aged 15 and over, telephone). Same questions as the 2020 GSS items where they were asked,
+  for change over time. Canada only: Track A, plus Quebec francophones.'
+year: 2013
+weight: WGHT_PER
+design_effect: 2.0
+bootstrap_prefix: WTBS_
+questionnaire_url: https://www.statcan.gc.ca/en/statistical-programs/instrument/5024_Q1_V3
+subgroups:
+  QC_FR:
+    definition: Quebec residents (PRCODE=24) whose first childhood language is French only (LANCH=2)
+    filter:
+      PRCODE:
+      - 24
+      LANCH:
+      - 2
+data_url: https://www150.statcan.gc.ca/n1/pub/45-25-0001/index-eng.htm
+citation: 'Statistics Canada, General Social Survey, Cycle 27: Social Identity (2013), Public Use Microdata File.
+  Statistics Canada Open Licence.'
+items:
+- id: gss13_belong_canada
+  variable: SBL_500
+  wording_en: What about your sense of belonging to Canada?
+  wording_fr: Que diriez-vous de votre sentiment d'appartenance au Canada?
+  options:
+    1: Very strong
+    2: Somewhat strong
+    3: Somewhat weak
+    4: Very weak
+  options_fr:
+    1: Très fort
+    2: Plus ou moins fort
+    3: Plus ou moins faible
+    4: Très faible
+  ordinal: true
+  domains:
+  - belonging
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_belong_canada (2020 variable SBL_400).
+- id: gss13_belong_province
+  variable: SBL_300
+  wording_en: What about your sense of belonging to your province?
+  wording_fr: Que diriez-vous de votre sentiment d'appartenance à propos de votre province?
+  options:
+    1: Very strong
+    2: Somewhat strong
+    3: Somewhat weak
+    4: Very weak
+  options_fr:
+    1: Très fort
+    2: Plus ou moins fort
+    3: Plus ou moins faible
+    4: Très faible
+  ordinal: true
+  domains:
+  - belonging
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_belong_province.
+- id: gss13_belong_town_city
+  variable: SBL_200
+  wording_en: What about your sense of belonging to your town or city?
+  wording_fr: Que diriez-vous de votre sentiment d'appartenance à propos de votre ville?
+  options:
+    1: Very strong
+    2: Somewhat strong
+    3: Somewhat weak
+    4: Very weak
+  options_fr:
+    1: Très fort
+    2: Plus ou moins fort
+    3: Plus ou moins faible
+    4: Très faible
+  ordinal: true
+  domains:
+  - belonging
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_belong_town_city.
+- id: gss13_belong_local_community
+  variable: SBL_100
+  wording_en: How would you describe your sense of belonging to your local community? Would you say it is...?
+  wording_fr: Comment décririez-vous votre sentiment d'appartenance à votre communauté locale? Diriez-vous qu'il
+    est...?
+  options:
+    1: Very strong
+    2: Somewhat strong
+    3: Somewhat weak
+    4: Very weak
+  options_fr:
+    1: Très fort
+    2: Plus ou moins fort
+    3: Plus ou moins faible
+    4: Très faible
+  ordinal: true
+  domains:
+  - belonging
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_belong_local_community.
+- id: gss13_proud_canadian
+  variable: PRD_10
+  wording_en: How proud are you to be Canadian?
+  wording_fr: Dans quelle mesure êtes-vous fier d'être Canadien?
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  universe: who are Canadian citizens
+  note: 'GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_proud_canadian. Asked only of Canadian citizens (in 2020: only of those born in
+    Canada). French questionnaire typo ''Canadienn'' corrected to ''Canadien''.'
+- id: gss13_pride_democracy
+  variable: PRD_20
+  wording_en: 'How proud are you of Canada in each of the following: the way democracy works?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : la manière dont la démocratie
+    fonctionne?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  - democracy
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_democracy.
+- id: gss13_pride_political_influence
+  variable: PRD_25
+  wording_en: 'How proud are you of Canada in each of the following: its political influence in the world?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : son influence politique
+    dans le monde?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_political_influence.
+- id: gss13_pride_economy
+  variable: PRD_30
+  wording_en: 'How proud are you of Canada in each of the following: Canada''s economic achievements?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : ses réalisations économiques
+    du Canada?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  - economic_values
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_economy.
+- id: gss13_pride_health_care
+  variable: PRD_35
+  wording_en: 'How proud are you of Canada in each of the following: its health care system?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : son système de santé?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  - government_role
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_health_care.
+- id: gss13_pride_social_safety_net
+  variable: PRD_37
+  wording_en: 'How proud are you of Canada in each of the following: its social security system?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : son système de sécurité
+    sociale?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  - government_role
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_social_safety_net.
+- id: gss13_pride_science_tech
+  variable: PRD_40
+  wording_en: 'How proud are you of Canada in each of the following: its scientific and technological achievements?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : ses réalisations dans les
+    domaines scientifiques et technologiques?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_science_tech.
+- id: gss13_pride_sports
+  variable: PRD_45
+  wording_en: 'How proud are you of Canada in each of the following: its achievements in sports?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : ses réalisations dans le
+    domaine sportif?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_sports.
+- id: gss13_pride_arts_literature
+  variable: PRD_50
+  wording_en: 'How proud are you of Canada in each of the following: its achievement in arts and literature?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : ses réalisations dans les
+    domaines des arts et de la littérature?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_arts_literature.
+- id: gss13_pride_armed_forces
+  variable: PRD_55
+  wording_en: 'How proud are you of Canada in each of the following: Canada''s armed forces?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : les Forces Canadiennes?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_armed_forces.
+- id: gss13_pride_history
+  variable: PRD_60
+  wording_en: 'How proud are you of Canada in each of the following: its history?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : son histoire?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_history.
+- id: gss13_pride_treatment_of_groups
+  variable: PRD_65
+  wording_en: 'How proud are you of Canada in each of the following: its treatment of all groups in society?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : sa manière de traiter tous
+    les groupes dans la société?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  - race_diversity
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_treatment_of_groups.
+- id: gss13_pride_constitution
+  variable: PRD_70
+  wording_en: 'How proud are you of Canada in each of the following: Canada''s Constitution?'
+  wording_fr: 'Dans quelle mesure êtes-vous fier du Canada dans les domaines suivants : la Constitution canadienne?'
+  options:
+    1: Very proud
+    2: Proud
+    3: Somewhat proud
+    4: Not very proud
+    5: Not proud at all
+  options_fr:
+    1: Très fier
+    2: Fier
+    3: Plutôt fier
+    4: Pas très fier
+    5: Pas du tout fier
+  ordinal: true
+  domains:
+  - national_pride
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_pride_constitution.
+- id: gss13_symbol_flag
+  variable: ANS_10
+  wording_en: 'When you think of Canadian identity, how important is: the Canadian flag?'
+  wording_fr: 'Lorsque vous pensez à l''identité canadienne, quelle importance accordez-vous : au drapeau canadien?'
+  options:
+    1: Very important
+    2: Somewhat important
+    3: Not very important
+    4: Not at all important
+  options_fr:
+    1: Très important
+    2: Assez important
+    3: Pas très important
+    4: Pas important du tout
+  ordinal: true
+  domains:
+  - national_symbols
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_symbol_flag.
+- id: gss13_symbol_charter
+  variable: ANS_30
+  wording_en: 'When you think of Canadian identity, how important is: the Canadian Charter of Rights and Freedoms?'
+  wording_fr: 'Lorsque vous pensez à l''identité canadienne, quelle importance accordez-vous : à la Charte canadienne
+    des droits et libertés?'
+  options:
+    1: Very important
+    2: Somewhat important
+    3: Not very important
+    4: Not at all important
+  options_fr:
+    1: Très importante
+    2: Assez importante
+    3: Pas très importante
+    4: Pas importante du tout
+  ordinal: true
+  domains:
+  - national_symbols
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_symbol_charter.
+- id: gss13_symbol_anthem
+  variable: ANS_50
+  wording_en: 'When you think of Canadian identity, how important is: the national anthem "O Canada"?'
+  wording_fr: 'Lorsque vous pensez à l''identité canadienne, quelle importance accordez-vous : l''hymne national
+    "Ô Canada"?'
+  options:
+    1: Very important
+    2: Somewhat important
+    3: Not very important
+    4: Not at all important
+  options_fr:
+    1: Très important
+    2: Assez important
+    3: Pas très important
+    4: Pas important du tout
+  ordinal: true
+  domains:
+  - national_symbols
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_symbol_anthem.
+- id: gss13_symbol_rcmp
+  variable: ANS_60
+  wording_en: 'When you think of Canadian identity, how important is: the RCMP (Mounties)?'
+  wording_fr: 'Lorsque vous pensez à l''identité canadienne, quelle importance accordez-vous : la GRC Gendarmerie
+    royale du Canada?'
+  options:
+    1: Very important
+    2: Somewhat important
+    3: Not very important
+    4: Not at all important
+  options_fr:
+    1: Très importante
+    2: Assez importante
+    3: Pas très importante
+    4: Pas importante du tout
+  ordinal: true
+  domains:
+  - national_symbols
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_symbol_rcmp.
+- id: gss13_symbol_hockey
+  variable: ANS_80
+  wording_en: 'When you think of Canadian identity, how important is: hockey?'
+  wording_fr: 'Lorsque vous pensez à l''identité canadienne, quelle importance accordez-vous : le hockey?'
+  options:
+    1: Very important
+    2: Somewhat important
+    3: Not very important
+    4: Not at all important
+  options_fr:
+    1: Très important
+    2: Assez important
+    3: Pas très important
+    4: Pas important du tout
+  ordinal: true
+  domains:
+  - national_symbols
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_symbol_hockey.
+- id: gss13_value_shared_human_rights
+  variable: SVR_10
+  wording_en: To what extent do you feel that Canadians share the following values? Human rights
+  wording_fr: Dans quelle mesure les valeurs suivantes sont-elles partagées par les Canadiens? Les droits de la
+    personne
+  options:
+    1: To a great extent
+    2: To a moderate extent
+    3: To a small extent
+    4: Not at all
+  options_fr:
+    1: Partagée dans une grande mesure
+    2: Partagée dans une certaine mesure
+    3: Partagée dans une faible mesure
+    4: Pas du tout partagée
+  ordinal: true
+  domains:
+  - shared_values
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_value_shared_human_rights.
+- id: gss13_value_shared_respect_law
+  variable: SVR_25
+  wording_en: To what extent do you feel that Canadians share the following values? Respect for the law
+  wording_fr: Dans quelle mesure, les valeurs suivantes sont-elles partagées par les Canadiens? Le respect de la
+    loi
+  options:
+    1: To a great extent
+    2: To a moderate extent
+    3: To a small extent
+    4: Not at all
+  options_fr:
+    1: Partagée dans une grande mesure
+    2: Partagée dans une certaine mesure
+    3: Partagée dans une faible mesure
+    4: Pas du tout partagée
+  ordinal: true
+  domains:
+  - shared_values
+  - authority
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_value_shared_respect_law.
+- id: gss13_value_shared_gender_equality
+  variable: SVR_30
+  wording_en: To what extent do you feel that Canadians share the following values? Gender equality
+  wording_fr: Dans quelle mesure, les valeurs suivantes sont-elles partagées par les Canadiens? L'égalité des sexes
+  options:
+    1: To a great extent
+    2: To a moderate extent
+    3: To a small extent
+    4: Not at all
+  options_fr:
+    1: Partagée dans une grande mesure
+    2: Partagée dans une certaine mesure
+    3: Partagée dans une faible mesure
+    4: Pas du tout partagée
+  ordinal: true
+  domains:
+  - shared_values
+  - gender_roles
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_value_shared_gender_equality.
+- id: gss13_value_shared_official_languages
+  variable: SVR_35
+  wording_en: To what extent do you feel that Canadians share the following values? English and French as Canada's
+    official languages
+  wording_fr: Dans quelle mesure, les valeurs suivantes sont-elles partagées par les Canadiens? Le français et l'anglais
+    en tant que langues officielles au Canada
+  options:
+    1: To a great extent
+    2: To a moderate extent
+    3: To a small extent
+    4: Not at all
+  options_fr:
+    1: Partagée dans une grande mesure
+    2: Partagée dans une certaine mesure
+    3: Partagée dans une faible mesure
+    4: Pas du tout partagée
+  ordinal: true
+  domains:
+  - shared_values
+  - language
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_value_shared_official_languages.
+- id: gss13_value_shared_diversity
+  variable: SVR_40
+  wording_en: To what extent do you feel that Canadians share the following values? Ethnic and cultural diversity
+  wording_fr: Dans quelle mesure, les valeurs suivantes sont-elles partagées par les Canadiens? La diversité ethnique
+    ou culturelle
+  options:
+    1: To a great extent
+    2: To a moderate extent
+    3: To a small extent
+    4: Not at all
+  options_fr:
+    1: Partagée dans une grande mesure
+    2: Partagée dans une certaine mesure
+    3: Partagée dans une faible mesure
+    4: Pas du tout partagée
+  ordinal: true
+  domains:
+  - shared_values
+  - race_diversity
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_value_shared_diversity.
+- id: gss13_value_shared_indigenous_culture
+  variable: SVR_45
+  wording_en: To what extent do you feel that Canadians share the following values? Respect for Aboriginal culture
+  wording_fr: Dans quelle mesure, les valeurs suivantes sont-elles partagées par les Canadiens? Le respect de la
+    culture autochtone
+  options:
+    1: To a great extent
+    2: To a moderate extent
+    3: To a small extent
+    4: Not at all
+  options_fr:
+    1: Partagée dans une grande mesure
+    2: Partagée dans une certaine mesure
+    3: Partagée dans une faible mesure
+    4: Pas du tout partagée
+  ordinal: true
+  domains:
+  - shared_values
+  - indigenous
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_value_shared_indigenous_culture.
+- id: gss13_trust_generalized
+  variable: PCT_10
+  wording_en: Generally speaking, would you say that most people can be trusted or that you cannot be too careful
+    in dealing with people?
+  wording_fr: De façon générale, diriez-vous qu'on peut faire confiance à la plupart des gens ou diriez-vous qu'on
+    n'est jamais trop prudent dans nos relations avec les gens?
+  options:
+    1: Most people can be trusted
+    2: You cannot be too careful in dealing with people
+  options_fr:
+    1: On peut faire confiance à la plupart des gens
+    2: On n'est jamais trop prudent dans nos relations avec les ...
+  ordinal: false
+  domains:
+  - social_trust
+  focal_option: 1
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_trust_generalized.
+- id: gss13_trust_family
+  variable: TIP_10
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''Cannot be trusted at all'' and 5 means ''Can be trusted a
+    lot'', how much do you trust each of the following groups of people: people in your family?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « On ne peut pas leur faire confiance du tout » et 5 signifie
+    « On peut leur faire entièrement confiance », quel degré de confiance accordez-vous à chacun des groupes suivants
+    : les membres de votre famille?'
+  options:
+    1: 1 - Cannot be trusted at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Can be trusted a lot
+  options_fr:
+    1: 1 - On ne peut pas leur faire confiance du tout
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - On peut leur faire entièrement confiance
+  ordinal: true
+  domains:
+  - social_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_trust_family.
+- id: gss13_trust_neighbourhood
+  variable: TIP_15
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''Cannot be trusted at all'' and 5 means ''Can be trusted a
+    lot'', how much do you trust each of the following groups of people: people in your neighbourhood?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « On ne peut pas leur faire confiance du tout » et 5 signifie
+    « On peut leur faire entièrement confiance », quel degré de confiance accordez-vous à chacun des groupes suivants
+    : les gens de votre voisinage?'
+  options:
+    1: 1 - Cannot be trusted at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Can be trusted a lot
+  options_fr:
+    1: 1 - On ne peut pas leur faire confiance du tout
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - On peut leur faire entièrement confiance
+  ordinal: true
+  domains:
+  - social_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_trust_neighbourhood.
+- id: gss13_trust_coworkers
+  variable: TIP_20
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''Cannot be trusted at all'' and 5 means ''Can be trusted a
+    lot'', how much do you trust each of the following groups of people: people you work with or go to school with?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « On ne peut pas leur faire confiance du tout » et 5 signifie
+    « On peut leur faire entièrement confiance », quel degré de confiance accordez-vous à chacun des groupes suivants
+    : les personnes avec qui vous travaillez ou avec qui vous allez à l''école?'
+  options:
+    1: 1 - Cannot be trusted at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Can be trusted a lot
+  options_fr:
+    1: 1 - On ne peut pas leur faire confiance du tout
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - On peut leur faire entièrement confiance
+  ordinal: true
+  domains:
+  - social_trust
+  universe: currently working at a job
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_trust_coworkers.
+- id: gss13_trust_different_language
+  variable: TIP_22
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''Cannot be trusted at all'' and 5 means ''Can be trusted a
+    lot'', how much do you trust each of the following groups of people: people who speak a different language than
+    you?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « On ne peut pas leur faire confiance du tout » et 5 signifie
+    « On peut leur faire entièrement confiance », quel degré de confiance accordez-vous à chacun des groupes suivants
+    : les gens parlant une langue différente de la vôtre?'
+  options:
+    1: 1 - Cannot be trusted at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Can be trusted a lot
+  options_fr:
+    1: 1 - On ne peut pas leur faire confiance du tout
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - On peut leur faire entièrement confiance
+  ordinal: true
+  domains:
+  - social_trust
+  - language
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_trust_different_language.
+- id: gss13_trust_strangers
+  variable: TIP_25
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''Cannot be trusted at all'' and 5 means ''Can be trusted a
+    lot'', how much do you trust each of the following groups of people: strangers?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « On ne peut pas leur faire confiance du tout » et 5 signifie
+    « On peut leur faire entièrement confiance », quel degré de confiance accordez-vous à chacun des groupes suivants
+    : des inconnus?'
+  options:
+    1: 1 - Cannot be trusted at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Can be trusted a lot
+  options_fr:
+    1: 1 - On ne peut pas leur faire confiance du tout
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - On peut leur faire entièrement confiance
+  ordinal: true
+  domains:
+  - social_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_trust_strangers.
+- id: gss13_wallet_stranger
+  variable: RLM_20
+  wording_en: 'If you lost a wallet or purse that contained two hundred dollars, how likely is it to be returned
+    with the money in it, if it was found: by a stranger?'
+  wording_fr: 'Si vous perdiez votre portefeuille ou votre sac à main qui contient deux cents dollars, quelles seraient
+    vos chances de le récupérer avec l''argent s''il était retrouvé : par un inconnu?'
+  options:
+    1: Very likely
+    2: Somewhat likely
+    3: Not at all likely
+  options_fr:
+    1: Très probable
+    2: Plutôt probable
+    3: Improbable
+  ordinal: true
+  domains:
+  - social_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_wallet_stranger.
+- id: gss13_conf_police
+  variable: CII_10
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: the police?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : au service de police?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_police.
+- id: gss13_conf_justice_courts
+  variable: CII_15
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: the justice system and courts?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : au système de justice et aux tribunaux?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_justice_courts.
+- id: gss13_conf_schools
+  variable: CII_30
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: the school system?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : au système scolaire?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_schools.
+- id: gss13_conf_parliament
+  variable: CII_40
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: Federal Parliament?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : au Parlement fédéral?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_parliament.
+- id: gss13_conf_banks
+  variable: CII_45
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: banks?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : aux banques?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_banks.
+- id: gss13_conf_corporations
+  variable: CII_50
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: major corporations?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : aux grandes corporations?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  - economic_values
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_corporations.
+- id: gss13_conf_local_merchants
+  variable: CII_55
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: local merchants and business people?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : aux marchands locaux et aux gens d''affaires?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_local_merchants.
+- id: gss13_conf_media
+  variable: CII_60
+  wording_en: 'Using a scale of 1 to 5 where 1 means ''No confidence at all'' and 5 means ''A great deal of confidence'':
+    How much confidence do you have in: the Canadian media?'
+  wording_fr: 'Sur une échelle de 1 à 5 où 1 signifie « Aucune confiance » et 5 signifie « Une grande confiance
+    » : Dans quelle mesure faites-vous confiance : aux médias canadiens?'
+  options:
+    1: 1 - No confidence at all
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - A great deal of confidence
+  options_fr:
+    1: 1 - Aucune confiance
+    2: '2'
+    3: '3'
+    4: '4'
+    5: 5 - Une grande confiance
+  ordinal: true
+  domains:
+  - institutional_trust
+  note: GSS 2013 (Cycle 27, Social Identity). Wording verbatim from the 2013 English and French questionnaires;
+    matches the 2020 item gss20_conf_media.

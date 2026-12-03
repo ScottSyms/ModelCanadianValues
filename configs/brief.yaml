@@ -8,12 +8,13 @@ reference_model: mock-random      # the "random guessing" benchmark
 runs:
   - results/local-estimate        # WVS + Environics, Canada and US (+ Quebec francophones)
   - results/local-estimate-gss    # Statistics Canada GSS 2020 (+ Quebec francophones)
+  - results/local-estimate-gss13  # Statistics Canada GSS 2013 (+ Quebec francophones)
   - results/local-estimate-ces    # Canadian Election Study 2025 (+ Quebec francophones)
   - results/local-estimate-cot    # Environics Confederation of Tomorrow 2025 and 2024 (+ Quebec francophones)
 out_dir: reports/brief
 # Canada-only surveys, each shown as its own bar in the match chart (by item `source`).
 canada_only_sources:
-  - source: GSS2020
+  - source: [GSS2020, GSS2013]
     label: {en: "Canadians, Statistics Canada", fr: "Canadiens, Statistique Canada"}
     short: {en: "Statistics Canada", fr: "Statistique Canada"}
   - source: CES2025
@@ -43,8 +44,8 @@ sources:
     detail: {en: "Parallel Canada and U.S. surveys, 2019 to 2025 (1,000 to 3,550 per country)", fr: "Sondages parallèles au Canada et aux États-Unis, 2019 à 2025 (1 000 à 3 550 par pays)"}
     questions: 34
   - name: {en: "Statistics Canada, General Social Survey on Social Identity", fr: "Statistique Canada, Enquête sociale générale sur l'identité sociale"}
-    detail: {en: "2020 (34,044 Canadians, public-use microdata)", fr: "2020 (34 044 Canadiens, fichier de microdonnées à grande diffusion)"}
-    questions: 53
+    detail: {en: "2020 and 2013 (34,044 and 27,534 Canadians, public-use microdata)", fr: "2020 et 2013 (34 044 et 27 534 Canadiens, fichiers de microdonnées à grande diffusion)"}
+    questions: 96
   - name: {en: "Canadian Election Study 2025", fr: "Étude électorale canadienne 2025"}
     detail: {en: "Campaign and post-election waves (20,180 and 14,075 adults, online)", fr: "Vagues de campagne et postélectorale (20 180 et 14 075 adultes, en ligne)"}
     questions: 47
@@ -55,8 +56,9 @@ sources:
 # Direction of the model's errors on attachment and trust (ordered scales): item-id
 # prefixes to include, and those whose last option is the attached / trusting one.
 attachment_check:
-  prefixes: [gss20_belong_, gss20_proud_, gss20_pride_, gss20_symbol_, gss20_value_, gss20_conf_, gss20_trust_]
-  positive_last: [gss20_conf_, gss20_trust_]
+  prefixes: [gss20_belong_, gss20_proud_, gss20_pride_, gss20_symbol_, gss20_value_, gss20_conf_, gss20_trust_,
+             gss13_belong_, gss13_proud_, gss13_pride_, gss13_symbol_, gss13_value_, gss13_conf_, gss13_trust_]
+  positive_last: [gss20_conf_, gss20_trust_, gss13_conf_, gss13_trust_]
 
 canada_us_examples:
   - item: env_pol19_satisfied_with_democracy

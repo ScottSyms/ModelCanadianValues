@@ -65,6 +65,9 @@ API keys come from environment variables: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
 canvals items inspect data/raw/gss2020/<file>.csv BELONG                 # find variables and codes
 canvals items from-microdata sources/gss2020.yaml data/raw/gss2020/<file>.csv --out items/gss2020.yaml
 canvals items from-microdata sources/ces2025.yaml data/raw/ces2025/2025_CES_v1.dta --out items/ces2025.yaml
+canvals items convert-fixed data/raw/gss2013/c27_2013/Syntax_Syntaxe/GSS27SI_PUMF.sps \
+    data/raw/gss2013/c27_2013/Data_*/C27PUMF.txt --out data/raw/gss2013/gss2013.dta
+canvals items from-microdata sources/gss2013.yaml data/raw/gss2013/gss2013.dta --out items/gss2013.yaml
 canvals items from-microdata sources/cot2025.yaml data/raw/cot/cot2025.tab --out items/cot2025.yaml
 canvals items from-microdata sources/cot2024.yaml data/raw/cot/cot2024.tab --out items/cot2024.yaml
 ```

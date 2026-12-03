@@ -221,3 +221,17 @@ def test_item_rows_filter_and_recode(files):
     # REG 24 rows: codes 1 (w100), 1 (w300), 2 (w100), 3 (w100) -> strong 500, weak 100
     assert belong.human("CA") == pytest.approx({1: 5 / 6, 2: 1 / 6}, abs=1e-4)
     assert belong.populations["CA"].n == 4
+
+
+def test_convert_fixed_width(tmp_path):
+    from canvals.microdata import convert_fixed_width
+    sps = tmp_path / "layout.sps"
+    sps.write_text("FILE HANDLE MICRO1 /NAME = 'x.txt'.\nDATA LIST FILE=MICRO1\n/RECID 1 - 3\n    Q1 4 - 4\n"
+                   "    WGHT 5 - 10 (2)\n    .\nVARIABLE LABELS\n    Q1 \"Question\"\n    .\n")
+    data = tmp_path / "data.txt"
+    data.write_text("0012001234\n0021012.50\n")  # second weight has an explicit decimal point
+    out = tmp_path / "out.dta"
+    assert "2 rows x 3 variables" in convert_fixed_width(sps, data, out)
+    df = pd.read_stata(out)
+    assert list(df.columns) == ["RECID", "Q1", "WGHT"]
+    assert df.Q1.tolist() == [2, 1] and df.WGHT.tolist() == pytest.approx([12.34, 12.5])

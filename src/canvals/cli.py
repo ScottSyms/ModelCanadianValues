@@ -80,6 +80,18 @@ def items_from_microdata(
     typer.echo(build_items(spec, data, out))
 
 
+@items_app.command("convert-fixed")
+def items_convert_fixed(
+    sps: Path = typer.Argument(..., exists=True, help="SPSS syntax with the DATA LIST column layout"),
+    data: Path = typer.Argument(..., exists=True, help="Fixed-width data file"),
+    out: Path = typer.Option(..., "--out", help="Stata file to write, e.g. data/raw/gss2013/gss2013.dta"),
+):
+    """Convert a fixed-width public-use microdata file to Stata, for from-microdata."""
+    from .microdata import convert_fixed_width
+
+    typer.echo(convert_fixed_width(sps, data, out))
+
+
 @items_app.command("add-subgroups")
 def items_add_subgroups(
     spec: Path = typer.Argument(..., exists=True, help="Spec YAML with a subgroups block"),

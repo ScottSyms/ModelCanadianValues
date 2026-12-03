@@ -265,6 +265,7 @@ SOURCE_PATTERNS = {
     "WVS7": r"World Values|\bWVS\b",
     "Environics": r"Environics|AmericasBarometer|Americas Barometer|LAPOP|Focus Canada",
     "GSS2020": r"Statistics Canada|StatCan|Statistique Canada|General Social Survey|\bGSS\b",
+    "GSS2013": r"Statistics Canada|StatCan|Statistique Canada|General Social Survey|\bGSS\b",
     "CES2025": r"Canadian Election Stud|\bCES\b|[ÉE]tude électorale canadienne",
     "COT2025": r"Confederation of Tomorrow|Confédération de demain|Environics",
     "COT2024": r"Confederation of Tomorrow|Confédération de demain|Environics",
@@ -497,8 +498,8 @@ T = {
         "next": "Recommended next steps",
         "n1": ("Run the same evaluation on the larger hosted and Canadian models being considered: the "
                "questions and scoring work with any model."),
-        "n2": ("Add the 2013 General Social Survey and AmericasBarometer respondent data, to track change "
-               "over time and widen the Canada–U.S. comparison."),
+        "n2": ("Test whether the model knows how opinion changed between 2013 and 2020, and add "
+               "AmericasBarometer respondent data to widen the Canada–U.S. comparison."),
         "n3": "Ask the questions in French, and reword them, to test language effects and memorisation.",
         "how": "How the evaluation works",
         "method_title": "Four steps of the evaluation",
@@ -659,8 +660,8 @@ T = {
         "next": "Prochaines étapes recommandées",
         "n1": ("Soumettre à la même évaluation les modèles hébergés et canadiens de plus grande taille "
                "envisagés : les questions et la notation s'appliquent à tout modèle."),
-        "n2": ("Ajouter l'Enquête sociale générale de 2013 et les microdonnées d'AmericasBarometer, pour "
-               "suivre l'évolution dans le temps et élargir la comparaison entre le Canada et les "
+        "n2": ("Vérifier si le modèle sait comment l'opinion a évolué entre 2013 et 2020, et ajouter les "
+               "microdonnées d'AmericasBarometer pour élargir la comparaison entre le Canada et les "
                "États-Unis."),
         "n3": ("Poser les questions en français, et les reformuler, pour mesurer l'effet de la langue et de la "
                "mémorisation."),
