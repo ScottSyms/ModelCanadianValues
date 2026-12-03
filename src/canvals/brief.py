@@ -479,8 +479,8 @@ T = {
         "next": "Recommended next steps",
         "n1": ("Run the same evaluation on the larger hosted and Canadian models being considered: the "
                "questions and scoring work with any model."),
-        "n2": ("Add the Canadian Election Study, which offers official French wording and about 3,500 "
-               "Quebec francophones per wave."),
+        "n2": ("Add Environics' Confederation of Tomorrow surveys and the 2013 General Social Survey, to "
+               "test Quebec francophones further and to track change over time."),
         "n3": "Ask the questions in French, and reword them, to test language effects and memorisation.",
         "how": "How the evaluation works",
         "method_title": "Four steps of the evaluation",
@@ -509,7 +509,7 @@ T = {
         "r1": "Finding 1: Its picture is right in broad strokes, but far from exact",
         "chart_match_title": "Match with real opinion, by population",
         "set_intl": "Canadians, international surveys",
-        "set_statcan": "Canadians, Statistics Canada",
+        "set_statcan": "Canadians, Canadian surveys",
         "set_us": "Americans, international surveys",
         "set_qc": "Quebec francophones",
         "n_q": "{n} questions",
@@ -640,8 +640,9 @@ T = {
         "next": "Prochaines étapes recommandées",
         "n1": ("Soumettre à la même évaluation les modèles hébergés et canadiens de plus grande taille "
                "envisagés : les questions et la notation s'appliquent à tout modèle."),
-        "n2": ("Ajouter l'Étude électorale canadienne, qui offre une formulation officielle en français et "
-               "environ 3 500 francophones du Québec par vague."),
+        "n2": ("Ajouter les sondages Confédération de demain de l'Institut Environics et l'Enquête sociale "
+               "générale de 2013, pour approfondir l'analyse des francophones du Québec et suivre "
+               "l'évolution dans le temps."),
         "n3": ("Poser les questions en français, et les reformuler, pour mesurer l'effet de la langue et de la "
                "mémorisation."),
         "how": "Fonctionnement de l'évaluation",
@@ -673,7 +674,7 @@ T = {
         "r1": "Constat 1 : Une image juste dans ses grandes lignes, mais loin d'être exacte",
         "chart_match_title": "Concordance avec l'opinion réelle, selon la population",
         "set_intl": "Canadiens, sondages internationaux",
-        "set_statcan": "Canadiens, Statistique Canada",
+        "set_statcan": "Canadiens, sondages canadiens",
         "set_us": "Américains, sondages internationaux",
         "set_qc": "Francophones du Québec",
         "n_q": "{n} questions",

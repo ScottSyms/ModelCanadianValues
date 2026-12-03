@@ -177,3 +177,31 @@ def test_add_subgroups_flags_mapping_mismatch(tmp_path):
         "subgroups": {"QC_FR": {"filter": {"REG": [24]}, "min_n": 1}}}))
     out = add_subgroups(tmp_path / "s.yaml", tmp_path / "d.csv", tmp_path / "i.yaml")
     assert "differs from CA" in out and "QC_FR: added to 0 items" in out
+
+
+def test_item_weight_and_zero_weight_rows(files):
+    """An item can use its own weight column; rows with weight 0 (outside a restricted
+    sample) count neither toward the distribution nor toward n."""
+    spec, data, out = files
+    df = pd.read_csv(data)
+    df["W2"] = [0, 0, 1, 1, 1, 1, 1, 1]  # first two rows outside the second weight's sample
+    df.to_csv(data, index=False)
+    s = dict(SPEC, items=[dict(SPEC["items"][0], weight="W2"), SPEC["items"][1]])
+    spec.write_text(yaml.safe_dump(s))
+    build_items(spec, data, out)
+    items = load_items([out])
+    belong = items["s_belong"]
+    # W2 rows with valid codes: idx 2 (code 2), 3 (3), 4 (4), 7 (2) -> 2: 0.5, 3: 0.25, 4: 0.25
+    assert belong.human("CA") == pytest.approx({1: 0.0, 2: 0.5, 3: 0.25, 4: 0.25})
+    assert belong.populations["CA"].n == 4
+    assert "weight W2" in belong.populations["CA"].provenance[0].table
+    assert items["s_trust"].populations["CA"].n == 7  # default weight, all rows
+
+
+def test_options_fr_must_match_codes():
+    from canvals.schema import Item
+    base = {"id": "x", "source": "T", "wording_en": "?", "options": {1: "Yes", 2: "No"},
+            "populations": {"CA": {"status": "todo"}}}
+    Item.model_validate(dict(base, options_fr={1: "Oui", 2: "Non"}))
+    with pytest.raises(Exception, match="options_fr"):
+        Item.model_validate(dict(base, options_fr={1: "Oui"}))

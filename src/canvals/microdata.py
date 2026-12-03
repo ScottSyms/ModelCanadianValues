@@ -18,7 +18,7 @@ import yaml
 
 from .schema import ItemFile
 
-ITEM_FIELDS = ("id", "question_id", "wording_en", "wording_fr", "options", "ordinal",
+ITEM_FIELDS = ("id", "question_id", "wording_en", "wording_fr", "options", "options_fr", "ordinal",
                "focal_option", "domains", "stereotype_defying", "stereotype_note", "universe",
                "note")
 
@@ -47,7 +47,7 @@ def read_microdata(path: str | Path, columns: list[str] | None = None) -> pd.Dat
 def weighted_distribution(values: pd.Series, weights: pd.Series, codes: list[int]):
     """Weighted shares over `codes`, unweighted valid n, and the excluded weighted share."""
     vals = pd.to_numeric(values, errors="coerce")
-    valid = vals.isin(codes)
+    valid = vals.isin(codes) & (weights > 0)  # weight 0: outside the weighted sample
     total_w = weights.sum()
     w_valid = weights[valid]
     if w_valid.sum() <= 0:
@@ -74,7 +74,7 @@ def bootstrap_design_effect(values: pd.Series, main_w: pd.Series, boot_w: pd.Dat
     variance for the same unweighted n.
     """
     vals = pd.to_numeric(values, errors="coerce")
-    valid = vals.isin(codes).to_numpy()
+    valid = (vals.isin(codes) & (main_w > 0)).to_numpy()
     if valid.sum() < 2:
         return None
     onehot = np.stack([(vals[valid] == c).to_numpy(dtype=float) for c in codes], axis=1)
@@ -149,11 +149,15 @@ def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Pa
     weight = spec["weight"]
     variables = [i["variable"] for i in spec["items"] if i.get("variable")]
     df = read_microdata(data_path)
-    if weight not in df.columns:
-        near = [c for c in df.columns if "WGHT" in c.upper() or "WEIGHT" in c.upper()]
-        raise ValueError(f"weight column {weight!r} not in data; weight-like columns: {near}")
+    weight_cols = {weight} | {i["weight"] for i in spec["items"] if i.get("weight")}
+    for w in weight_cols:
+        if w not in df.columns:
+            near = [c for c in df.columns if "WGHT" in c.upper() or "WEIGHT" in c.upper()]
+            raise ValueError(f"weight column {w!r} not in data; weight-like columns: {near}")
     missing = sorted({v for v in variables if v not in df.columns})
-    weights = pd.to_numeric(df[weight], errors="coerce").fillna(0.0)
+    # rows without a weight (e.g. outside a "restricted" high-quality sample) get weight 0
+    weight_series = {w: pd.to_numeric(df[w], errors="coerce").fillna(0.0) for w in weight_cols}
+    weights = weight_series[weight]
     prefix = spec.get("bootstrap_prefix")
     boot_cols = [c for c in df.columns if prefix and c.startswith(prefix)]
     boot = df[boot_cols].apply(pd.to_numeric, errors="coerce").fillna(0.0) if boot_cols else None
@@ -170,6 +174,8 @@ def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Pa
         item["question_id"] = raw.get("variable") or raw.get("question_id")
         var = raw.get("variable")
         codes = [int(c) for c in raw["options"]]
+        item_weight = raw.get("weight", weight)
+        weights = weight_series[item_weight]
         populations = {}
         for key, mask in masks.items():
             pop: dict = {"status": "todo", "year": spec.get("year"), "weighted": True,
@@ -177,7 +183,7 @@ def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Pa
             if var and var in df.columns:
                 pop = _population(df[var][mask], weights[mask],
                                   boot[mask] if boot is not None else None, len(boot_cols),
-                                  codes, raw, spec, var, weight, accessed, pop,
+                                  codes, raw, spec, var, item_weight, accessed, pop,
                                   None if key == "CA" else subgroups[key])
             if key == "CA":
                 populations[key] = pop
@@ -239,7 +245,7 @@ def recode(values: pd.Series, mapping: dict | None) -> pd.Series:
 def kish_design_effect(values: pd.Series, weights: pd.Series, codes: list[int]) -> float:
     """Kish's weighting design effect n*sum(w^2)/sum(w)^2 over the valid answers (>= 1).
     Ignores clustering and stratification; used when a file has no replicate weights."""
-    valid = pd.to_numeric(values, errors="coerce").isin(codes)
+    valid = pd.to_numeric(values, errors="coerce").isin(codes) & (weights > 0)
     w = weights[valid].to_numpy(dtype=float)
     if len(w) == 0 or w.sum() <= 0:
         return 1.0

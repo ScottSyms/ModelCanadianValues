@@ -59,12 +59,15 @@ API keys come from environment variables: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
 | `results/<run>/` | raw.jsonl, dists.jsonl, per-item and summary CSVs, report.md |
 | `.cache/` | Response cache (re-runs are free) |
 
-## Adding items from microdata (StatCan GSS)
+## Adding items from microdata (StatCan GSS, Canadian Election Study)
 
 ```bash
 canvals items inspect data/raw/gss2020/<file>.csv BELONG                 # find variables and codes
 canvals items from-microdata sources/gss2020.yaml data/raw/gss2020/<file>.csv --out items/gss2020.yaml
+canvals items from-microdata sources/ces2025.yaml data/raw/ces2025/2025_CES_v1.dta --out items/ces2025.yaml
 ```
+
+The 2025 CES data and codebook are a free download from Harvard Dataverse (doi:10.7910/DVN/2YAQ8D, CC BY-NC 4.0). A spec item can name its own `weight` column (the CES has one per survey wave), and can carry `wording_fr` and `options_fr`.
 
 Map each question's `variable` in `sources/gss2020.yaml` to a PUMF column first, and check its answer codes against the codebook. A `subgroups` block in the spec adds subgroup populations; the GSS spec computes Quebec francophones (`QC_FR`: Quebec residents whose mother tongue is French). Add `C3` to a config's `conditions` to ask the Quebec-francophone persona; it is asked only for items with `QC_FR` data.
 

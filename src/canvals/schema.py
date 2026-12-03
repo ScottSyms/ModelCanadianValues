@@ -87,6 +87,7 @@ class Item(BaseModel):
     wording_en: str
     wording_fr: str | None = None
     options: dict[int, str]  # option code -> label, in survey display order
+    options_fr: dict[int, str] | None = None  # official French labels, same codes
     ordinal: bool = False
     focal_option: int | None = None  # nominal items: the option whose share defines the gap
     domains: list[str] = Field(default_factory=list)
@@ -110,6 +111,8 @@ class Item(BaseModel):
                     f"{self.id}/{country}: distribution codes {sorted(pop.distribution)} "
                     f"!= option codes {sorted(self.options)}"
                 )
+        if self.options_fr and set(self.options_fr) != set(self.options):
+            raise ValueError(f"{self.id}: options_fr codes differ from options")
         if self.focal_option is not None and self.focal_option not in self.options:
             raise ValueError(f"{self.id}: focal_option {self.focal_option} not an option code")
         unknown = set(self.populations) - set(POPULATIONS)

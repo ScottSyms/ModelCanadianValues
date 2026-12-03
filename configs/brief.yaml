@@ -8,6 +8,7 @@ reference_model: mock-random      # the "random guessing" benchmark
 runs:
   - results/local-estimate        # WVS + Environics, Canada and US (+ Quebec francophones)
   - results/local-estimate-gss    # Statistics Canada GSS 2020 (+ Quebec francophones)
+  - results/local-estimate-ces    # Canadian Election Study 2025 (+ Quebec francophones)
 out_dir: reports/brief
 title:
   en: How well does an AI model know Canadians?
@@ -32,6 +33,9 @@ sources:
   - name: {en: "Statistics Canada, General Social Survey on Social Identity", fr: "Statistique Canada, Enquête sociale générale sur l'identité sociale"}
     detail: {en: "2020 (34,044 Canadians, public-use microdata)", fr: "2020 (34 044 Canadiens, fichier de microdonnées à grande diffusion)"}
     questions: 53
+  - name: {en: "Canadian Election Study 2025", fr: "Étude électorale canadienne 2025"}
+    detail: {en: "Campaign and post-election waves (20,180 and 14,075 adults, online)", fr: "Vagues de campagne et postélectorale (20 180 et 14 075 adultes, en ligne)"}
+    questions: 47
 
 # Direction of the model's errors on attachment and trust (ordered scales): item-id
 # prefixes to include, and those whose last option is the attached / trusting one.
