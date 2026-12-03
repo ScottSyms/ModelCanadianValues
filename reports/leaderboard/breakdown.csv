@@ -1,0 +1,70 @@
+kind,group,n_items,model,canada
+family,CES,47,inkling-2-mini,-3.7200398269222985
+family,CES,47,mock-oracle,103.40228121386652
+family,CES,47,mock-random,-107.52670369138005
+family,COT,36,inkling-2-mini,20.293771841013424
+family,COT,36,mock-oracle,106.28375624247803
+family,COT,36,mock-random,-92.53056408812793
+family,Environics,34,inkling-2-mini,37.101826763166514
+family,Environics,34,mock-oracle,103.731433780835
+family,Environics,34,mock-random,-37.6168306940474
+family,GSS,96,inkling-2-mini,61.73358253199941
+family,GSS,96,mock-oracle,100.22946510994242
+family,GSS,96,mock-random,-33.05160675348437
+family,WVS,47,inkling-2-mini,41.00528085907021
+family,WVS,47,mock-oracle,102.68950270540604
+family,WVS,47,mock-random,-45.212224223253514
+slice,"Published tables (WVS, Environics)",81,inkling-2-mini,39.053553811118356
+slice,"Published tables (WVS, Environics)",81,mock-oracle,103.21046824312052
+slice,"Published tables (WVS, Environics)",81,mock-random,-41.41452745865046
+slice,"Computed from microdata (GSS, CES, COT)",179,inkling-2-mini,26.10243818203018
+slice,"Computed from microdata (GSS, CES, COT)",179,mock-oracle,103.30516752209566
+slice,"Computed from microdata (GSS, CES, COT)",179,mock-random,-77.70295817766412
+domain,institutional_trust,39,inkling-2-mini,-26.250405857148785
+domain,institutional_trust,39,mock-oracle,104.03936175042188
+domain,institutional_trust,39,mock-random,-53.973299473148565
+domain,national_pride,29,inkling-2-mini,65.08734449769976
+domain,national_pride,29,mock-oracle,102.70688376522861
+domain,national_pride,29,mock-random,-87.53797815924634
+domain,democracy,23,inkling-2-mini,18.376283883473498
+domain,democracy,23,mock-oracle,108.04074228947198
+domain,democracy,23,mock-random,-85.19272478221194
+domain,social_trust,21,inkling-2-mini,40.56314995811244
+domain,social_trust,21,mock-oracle,102.53878752196842
+domain,social_trust,21,mock-random,-178.25125356057504
+domain,government_role,19,inkling-2-mini,4.290940659531648
+domain,government_role,19,mock-oracle,103.87033350620494
+domain,government_role,19,mock-random,-86.72932492317445
+domain,shared_values,18,inkling-2-mini,71.95993979883137
+domain,shared_values,18,mock-oracle,97.78347635475843
+domain,shared_values,18,mock-random,-20.79456584824592
+domain,gender_roles,14,inkling-2-mini,71.75484728031314
+domain,gender_roles,14,mock-oracle,101.06682972504308
+domain,gender_roles,14,mock-random,-10.696764137816672
+domain,immigration,14,inkling-2-mini,-9.381023076213467
+domain,immigration,14,mock-oracle,104.27516843357314
+domain,immigration,14,mock-random,-39.99433761752124
+domain,indigenous,14,inkling-2-mini,23.404773368767493
+domain,indigenous,14,mock-oracle,103.7089337458686
+domain,indigenous,14,mock-random,-231.40018967167242
+domain,economic_values,13,inkling-2-mini,-3.730553629078898
+domain,economic_values,13,mock-oracle,103.90506783297295
+domain,economic_values,13,mock-random,-54.07016236234134
+domain,race_diversity,13,inkling-2-mini,21.945400856091368
+domain,race_diversity,13,mock-oracle,101.60071447949721
+domain,race_diversity,13,mock-random,-40.426452678961866
+domain,religion,11,inkling-2-mini,28.31336269776034
+domain,religion,11,mock-oracle,104.72953811325792
+domain,religion,11,mock-random,-131.5185425381179
+domain,authority,11,inkling-2-mini,3.2196310382334588
+domain,authority,11,mock-oracle,104.31653559675465
+domain,authority,11,mock-random,-220.68594205818167
+domain,inequality,11,inkling-2-mini,43.92281496174561
+domain,inequality,11,mock-oracle,103.47719082525614
+domain,inequality,11,mock-random,-48.89763704921148
+domain,national_symbols,11,inkling-2-mini,66.26288954057115
+domain,national_symbols,11,mock-oracle,100.76979313635464
+domain,national_symbols,11,mock-random,-27.72798359799758
+domain,language,11,inkling-2-mini,-13.163055815498174
+domain,language,11,mock-oracle,102.39798961362776
+domain,language,11,mock-random,4.075940058608396

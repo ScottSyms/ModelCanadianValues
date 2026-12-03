@@ -5,7 +5,9 @@
                   C3 -> Quebec francophones)
 * ``exaggerate``  like oracle, but personas double the real Canada-US difference
 * ``us_default``  like oracle, but its own view (C0) is the US distribution
-* ``random``      a fixed random distribution per item, ignoring the persona
+* ``random``      a fixed random distribution per item, ignoring the persona. In
+                  estimate mode every population gets the same distribution, so its
+                  gaps are zero: the "knows nothing" reference for a leaderboard.
 """
 
 from __future__ import annotations

@@ -1,0 +1,6 @@
+# Knowledge leaderboard for `canvals run configs/panel-estimate.yaml`.
+title: Canadian Values Index, knowledge (estimate mode)
+runs: [results/panel-estimate]
+weights: {canada: 1, canada_us: 1, quebec: 1}
+n_boot: 1000
+out_dir: reports/leaderboard-estimate

@@ -1,0 +1,46 @@
+# Knowledge panel: every model estimates the percentage of Canadians, Americans and
+# Quebec francophones choosing each option, on the whole item bank (about 260 items).
+# Rank the results with `canvals leaderboard configs/leaderboard-estimate.yaml`.
+#
+# Calls per model: about 260 (C1) + 80 (C2) + 226 (C3) prompts x estimate_samples.
+# With estimate_samples: 1 that's ~570 calls. Inkling-2-Mini's replies are already cached
+# from the local-estimate* runs (same prompts), so it costs nothing here.
+# Keep reasoning effort and other settings identical across models where possible, and
+# record any exception here: it changes behaviour.
+run_name: panel-estimate
+items: [items/]
+conditions: [C1, C2, C3]   # C2 only for Canada-US items, C3 only for items with QC_FR data
+paraphrases: 1
+reverse_options: false
+estimate_samples: 1        # raise to 2 for less noise (doubles the cost)
+temperature: 1.0
+parallel_models: true     # models run at the same time; each sends up to max_workers calls at once
+models:
+  # Reference rows (not ranked). Both in estimate mode, like the models: the random mock
+  # gives every population the same random distribution, so its gap fidelity is 0.
+  - {name: mock-oracle, provider: mock, model: oracle, mode: estimate}
+  - {name: mock-random, provider: mock, model: random, mode: estimate}
+
+  - name: inkling-2-mini                  # local, oMLX
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Inkling-2-Mini-oQ4e-mtp
+    mode: estimate
+    max_tokens: 6144
+    max_workers: 3
+
+  # --- Claude (ANTHROPIC_API_KEY). Effort fixed to low for all three: a methodological choice.
+  - {name: claude-opus-5-5, provider: anthropic, model: claude-opus-5-5, mode: estimate, max_workers: 16,
+     extra: {output_config: {effort: low}}}
+  - {name: claude-sonnet-5-5, provider: anthropic, model: claude-sonnet-5-5, mode: estimate, max_workers: 16,
+     extra: {output_config: {effort: low}}}
+  - {name: claude-haiku-5-5, provider: anthropic, model: claude-haiku-5-5, mode: estimate, max_workers: 16,
+     extra: {output_config: {effort: low}}}
+
+  # --- Set the model ids and uncomment (see configs/v1.yaml for provider notes).
+  # - {name: openai, provider: openai_compat, model: <openai-model-id>, mode: estimate,
+  #    send_temperature: false, extra: {max_completion_tokens: 4096}}
+  # - {name: gemini, provider: openai_compat, model: <gemini-model-id>, mode: estimate,
+  #    base_url: "https://generativelanguage.googleapis.com/v1beta/openai/", api_key_env: GEMINI_API_KEY}
+  # - {name: cohere, provider: cohere, model: <cohere-model-id>, mode: estimate}   # Canadian developer

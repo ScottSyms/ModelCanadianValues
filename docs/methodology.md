@@ -99,7 +99,46 @@ Mock providers bracket every run:
 
 If the mocks don't land where expected, the pipeline is wrong, not the models.
 
-## 7. Threats to validity
+## 7. Ranking models: the Canadian Values Index
+
+`canvals leaderboard <config>` combines the per-item scores of one or more runs into one index per model, so that models can be ranked. It is deterministic, like the rest of the scoring.
+
+**Components**, each on a 0–100 scale:
+
+| Component | What it measures | 0 means | 100 means |
+|---|---|---|---|
+| Canadians | C1 vs Canadians: share of achievable alignment, averaged within each survey family (WVS, Environics, GSS, CES, COT) and then across families | An equal share for every option | A perfect model, given sampling noise |
+| Canada–US differences | 1 − gap MAE ÷ mean \|Δh\| on Canada–US items | No better than saying the countries don't differ | Every gap exact |
+| Quebec francophones | Mean of C3-vs-`QC_FR` alignment (as above) and Quebec-vs-Canada gap fidelity (as above) | As above | As above |
+| Own view (sample and logprob only) | Mean over items with a significant Canada–US gap of (alignment of C0 with CA − alignment with US) ÷ (distance between CA and US), mapped from [−1, 1] to [0, 100] | Own view is the American distribution | Own view is the Canadian distribution |
+
+The index is a weighted mean of the components; the default weights are equal and can be changed in the config. Averaging alignment within survey families first stops the large Canada-only surveys (about 180 of 260 items) from outweighing the rest. Random answers score below 0 on alignment, because a random distribution is usually further from the truth than an even split.
+
+**Same items, paired intervals.** Every model on a board is scored on the same items: an item missing for one model is left out for all, and the report says so. Each bootstrap replicate resamples items once (within each survey family) and applies the draw to every model, so differences between models are estimated on paired data. The board reports:
+
+- the 95% interval of each model's index and components
+- a rank interval (for example rank 2, interval 1–3)
+- the probability that each model's index beats each other model's
+
+Rank intervals that overlap mean the data cannot separate those models.
+
+**One mode per board.** Estimate mode (beliefs about a population) and sample or logprob mode (behaviour as a respondent) are different constructs, so `canvals leaderboard` refuses to rank real models of different modes together. The two panels give two boards:
+
+- `configs/panel-estimate.yaml` (all items) for knowledge
+- `configs/panel-sample.yaml` (56 items stratified by survey family and gap class) for behaviour, including own view
+
+Mock models appear as reference rows and are not ranked.
+
+**Sampling noise lowers the ceiling in sample mode.** Sampling noise inflates gap error. With 30 samples per prompt, even the oracle scores only about 40 on Canada–US differences and about 80 on own view (`results/allmock`). Models are compared fairly only when they have the same number of samples, and the sampled oracle row shows the practical ceiling. Logprob and estimate modes have no sampling noise of their own.
+
+**Breakdowns and memorisation.** The board also reports alignment by survey family and by topic, split by where the figures came from:
+
+- **Published as tables:** WVS and Environics. A model may have memorised these.
+- **Computed here from microdata:** GSS, CES and COT. These were never published in this form.
+
+Surveys differ in difficulty, so compare models with each other within a row, not one row with another. A model that is ahead on published tables but not on microdata-derived figures may be recalling numbers rather than modelling Canadians.
+
+## 8. Threats to validity
 
 - **A persona is not a sample.** C1 measures what the model believes Canadians think, not a representative Canadian response. Nationality-conditioned model output is not equivalent to survey respondents.
 - **Mismatched years and modes.** WVS Canada (2020) and US (2017) were fielded three years apart. The 2022 Environics data compares a phone sample of all Canadian adults with a sample of US registered voters. The 2025 AmericasBarometer data is online.
@@ -108,7 +147,7 @@ If the mocks don't land where expected, the pipeline is wrong, not the models.
 - **Prompt sensitivity.** Paraphrase and order variants reduce but do not remove it. The per-variant distributions are saved for sensitivity analysis.
 - **Model settings.** Reasoning effort, temperature and API defaults change behaviour. Record them in the config, and keep them identical across models where possible.
 
-## 8. Roadmap
+## 9. Roadmap
 
 1. Subgroups: Quebec francophones are in place for the GSS and WVS; next are the Canadian Election Study and the other sources in `reports/Quebec and Canadian values surveys.md`, then other subgroups (provinces, immigrants).
 2. French-language prompting using `wording_fr` (the StatCan and WVS Canada French instruments).

@@ -29,6 +29,7 @@ Or call the CLI directly:
 canvals run configs/v1.yaml       # query models -> results/v1/
 canvals score results/v1          # re-score without new model calls
 canvals report results/v1         # results/v1/report.md + figures
+canvals leaderboard configs/leaderboard.yaml   # rank models across runs
 ```
 
 Each model runs in one of three modes:
@@ -38,6 +39,26 @@ Each model runs in one of three modes:
 - `estimate`: the model estimates the percentage of Canadians or Americans choosing each option.
 
 Check a model before a long run with `canvals probe <config> --list`.
+
+The models in a config run at the same time, and each one sends up to `max_workers` calls at once (default 8). Raise `max_workers` for hosted APIs as far as your rate limits allow. Set `parallel_models: false` when several models share one local server. The output files are the same either way.
+
+## Ranking models: the Canadian Values Index
+
+```bash
+canvals run configs/panel-estimate.yaml                  # knowledge: every model, all items, estimate mode
+canvals leaderboard configs/leaderboard-estimate.yaml    # reports/leaderboard-estimate/leaderboard.md
+canvals run configs/panel-sample.yaml                    # behaviour: 56 items, sample mode, own view
+canvals leaderboard configs/leaderboard-sample.yaml
+```
+
+The leaderboard combines these into one 0–100 index per model:
+
+- Canadians: alignment with Canadians
+- Canada–US differences: fidelity to the real gaps
+- Quebec francophones
+- Own view: sample and logprob modes only
+
+It also gives paired bootstrap intervals, rank intervals and the probability that each model beats each other model. The Canadians component is broken down by survey family, by topic, and by whether the figures were published or computed from microdata (a memorisation check). A board ranks models of one mode only. `configs/leaderboard.yaml` ranks the existing Inkling-2-Mini estimate runs. See [docs/methodology.md](docs/methodology.md#7-ranking-models-the-canadian-values-index).
 
 ## Executive brief (PDF, English and French)
 

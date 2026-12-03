@@ -1,0 +1,6 @@
+# Behaviour leaderboard for `canvals run configs/panel-sample.yaml`.
+title: Canadian Values Index, behaviour (sample mode)
+runs: [results/panel-sample]
+weights: {canada: 1, canada_us: 1, quebec: 1, own_view: 1}
+n_boot: 1000
+out_dir: reports/leaderboard-sample

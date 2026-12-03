@@ -185,9 +185,14 @@ def run(config_path: str | Path, log=lambda m: print(m, file=sys.stderr)) -> Pat
     cache = ResponseCache(cfg.cache_path)
     log(f"{len(items)} items x {len(cfg.conditions)} conditions x {len(cfg.models)} models")
 
+    # Models run at the same time (each with its own pool of max_workers calls); results
+    # are gathered in config order, so the output files don't depend on which finishes first.
+    workers = len(cfg.models) if cfg.parallel_models else 1
+    with ThreadPoolExecutor(workers) as ex:
+        futures = [ex.submit(_run_model, spec, cfg, items, cache, log) for spec in cfg.models]
+        results = [f.result() for f in futures]
     raw, dist_rows = [], []
-    for spec in cfg.models:
-        records = _run_model(spec, cfg, items, cache, log)
+    for spec, records in zip(cfg.models, results):
         raw.extend(records)
         dist_rows.extend(_distributions(spec, records, items))
     with open(out / "raw.jsonl", "w") as f:

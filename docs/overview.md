@@ -125,6 +125,17 @@ Every run includes fake "mock" models whose correct scores are known in advance:
 
 If a real model scores near `random`, it isn't capturing Canadian answers. If the mocks themselves don't land where expected, something is wrong with the run, not the model. In the 15-item pilot, the oracle's own scores were noisy, which showed that 10 samples per question was too few for firm conclusions.
 
+## Ranking models
+
+To compare models, `canvals leaderboard` combines a model's scores into one **Canadian Values Index** from 0 to 100. It has four parts:
+
+- how well the model matches Canadians
+- how well it reproduces the real Canada–US differences
+- how well it knows Quebec francophones
+- in sample mode, whether its own view sits closer to Canadians or to Americans
+
+Every model is scored on the same questions. The uncertainty is computed on those shared questions, so the board can say how confident a ranking is, for example "rank 2, could be 1 to 3" or "model A beats model B in 97% of resamples". Estimate-mode and sample-mode models are never ranked together. The board also shows each model's results by survey and by topic. It compares figures that were published as tables, which a model may have memorised, with figures computed here from raw survey data, which it cannot have seen in that form. See section 7 of the [methodology](methodology.md).
+
 ## Running it
 
 ```bash

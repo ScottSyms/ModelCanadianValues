@@ -1,0 +1,21 @@
+# Canadian Values Index: `canvals leaderboard configs/leaderboard.yaml`.
+# Ranks every real model in the runs below on one index, with paired bootstrap intervals.
+# All real models on one board must use the same mode: estimate mode (beliefs about a
+# population) and sample/logprob modes (behaviour as a respondent) are never pooled.
+# Mock models are shown as reference rows and are not ranked.
+title: Canadian Values Index, estimate mode
+runs:                              # a later run overrides an earlier one for the same model and item
+  - results/local-estimate         # WVS + Environics, Canada and US (+ Quebec francophones)
+  - results/local-estimate-gss     # Statistics Canada GSS 2020
+  - results/local-estimate-gss13   # Statistics Canada GSS 2013
+  - results/local-estimate-ces     # Canadian Election Study 2025
+  - results/local-estimate-cot     # Confederation of Tomorrow 2025 and 2024
+# models: [inkling-2-mini, mock-oracle, mock-random]   # optional filter
+weights:                           # relative weights of the components (0 leaves one out)
+  canada: 1      # Canadian persona vs Canadians
+  canada_us: 1   # Canada-US gap fidelity
+  quebec: 1      # Quebec-francophone persona and Quebec-vs-Canada gap
+  own_view: 1    # own view between US and Canada (sample/logprob modes only)
+n_boot: 1000
+seed: 0
+out_dir: reports/leaderboard

@@ -197,6 +197,9 @@ class RunConfig(BaseModel):
     estimate_samples: int = 2  # estimate mode: replies averaged per prompt variant
     temperature: float = 1.0
     seed: int = 0
+    # Run the models at the same time. Set false when several models share one local
+    # server that doesn't get faster with more requests at once.
+    parallel_models: bool = True
     output_dir: str = "results"
     cache_path: str = ".cache/responses.sqlite"
     models: list[ModelSpec]

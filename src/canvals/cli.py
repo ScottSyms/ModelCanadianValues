@@ -1,4 +1,4 @@
-"""Command-line interface: `canvals run|score|report|items ...`."""
+"""Command-line interface: `canvals run|score|report|leaderboard|brief|items ...`."""
 
 from __future__ import annotations
 
@@ -66,6 +66,14 @@ def brief(
     langs = LANGS if lang == "both" else (lang,)
     for path in write_brief(config, langs):
         typer.echo(f"Brief: {path}")
+
+
+@app.command()
+def leaderboard(config: Path = typer.Argument(..., exists=True, help="Leaderboard config, e.g. configs/leaderboard.yaml")):
+    """Rank models on the Canadian Values Index, with paired bootstrap intervals."""
+    from .leaderboard import write_leaderboard
+
+    typer.echo(f"Leaderboard: {write_leaderboard(config)}")
 
 
 @items_app.command("from-microdata")

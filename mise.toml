@@ -26,3 +26,7 @@ run = ["canvals run configs/smoke.yaml", "canvals report results/smoke"]
 [tasks.v1]
 description = "Full v1 evaluation run and report"
 run = ["canvals run configs/v1.yaml", "canvals report results/v1"]
+
+[tasks.leaderboard]
+description = "Rank models on the Canadian Values Index (configs/leaderboard.yaml)"
+run = "canvals leaderboard configs/leaderboard.yaml"
