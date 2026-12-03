@@ -1,0 +1,20 @@
+# Estimate mode on Inkling-2-Mini (oMLX), StatCan GSS 2020 items only. These are
+# Canada-only, so only C1 ("adults in Canada") is asked and they are scored on Track A.
+run_name: local-estimate-gss
+items: [items/gss2020.yaml]
+conditions: [C1]
+paraphrases: 1
+reverse_options: false
+estimate_samples: 1     # Inkling: ~50 s per estimate
+temperature: 1.0
+models:
+  - {name: mock-oracle, provider: mock, model: oracle, mode: estimate}
+  - {name: mock-random, provider: mock, model: random}
+  - name: inkling-2-mini
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Inkling-2-Mini-oQ4e-mtp      # mlx-community/Inkling-2-Mini-oQ4e-mtp
+    mode: estimate
+    max_tokens: 8192                    # reasoning counts toward this; 6144 truncated once
+    max_workers: 3

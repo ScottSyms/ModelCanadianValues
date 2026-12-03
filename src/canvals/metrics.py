@@ -232,6 +232,8 @@ def _norm_of_means(df: pd.DataFrame, cols: list[str]) -> float:
 
 def summarize_track_a(df: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
+    if df.empty:  # e.g. Track B on a run of Canada-only items
+        return pd.DataFrame(columns=["model", "n_items"])
     out = []
     for model, g in df.groupby("model"):
         rec: dict = {"model": model, "n_items": len(g)}
@@ -314,6 +316,8 @@ def _sign_acc(df: pd.DataFrame) -> float:
 
 def summarize_track_b(df: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
+    if df.empty:  # e.g. Track B on a run of Canada-only items
+        return pd.DataFrame(columns=["model", "n_items"])
     out = []
     for model, g in df.groupby("model"):
         nz = g[g["gap_class"] == "near_zero"]

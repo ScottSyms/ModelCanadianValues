@@ -151,10 +151,13 @@ def write_report(run_dir: str | Path) -> Path:
     a_sum, b_sum = _complete_track_a(tables["track_a_summary"]), tables["track_b_summary"]
     b_items, stats = tables["track_b_items"], tables["response_stats"]
 
-    gap_figure(b_items, run_dir / "fig_gap_scatter.png")
+    has_b = not b_items.empty  # a run of Canada-only items has no Track B
+    if has_b:
+        gap_figure(b_items, run_dir / "fig_gap_scatter.png")
     alignment_figure(a_sum, run_dir / "fig_alignment.png")
 
-    classes = b_items.drop_duplicates("item_id")["gap_class"].value_counts().to_dict()
+    classes = (b_items.drop_duplicates("item_id")["gap_class"].value_counts().to_dict()
+               if has_b else {})
     sources = pd.Series([v["source"] for v in items.values()]).value_counts().to_dict()
     n_ca_only = sum("US" not in v["populations"] for v in items.values())
     md = [
@@ -163,7 +166,7 @@ def write_report(run_dir: str | Path) -> Path:
         "",
         f"- **Items:** {len(items)} ({', '.join(f'{k}: {v}' for k, v in sources.items())}); "
         f"{n_ca_only} Canada-only (Track A only); Canada-US gap classes: "
-        f"{', '.join(f'{k} {v}' for k, v in sorted(classes.items()))}",
+        f"{', '.join(f'{k} {v}' for k, v in sorted(classes.items())) or 'none'}",
         f"- **Models:** {', '.join(f'{m.name} ({m.mode})' for m in cfg.models)}",
         f"- **Prompts:** conditions {', '.join(cfg.conditions)}; {cfg.paraphrases} paraphrase(s); "
         f"option-order reversal {'on' if cfg.reverse_options else 'off'} (nominal items); "
@@ -178,6 +181,8 @@ def write_report(run_dir: str | Path) -> Path:
         "data (the best score achievable with this many samples) and `mock-random` ignores the "
         "question (the floor).",
         "",
+    ]
+    track_b_md = [
         "## Track B: does the model know how Canadians and Americans actually differ?",
         "",
         "Each item's gap is Canada minus US on a 0–1 scale (the share choosing the key option, "
@@ -205,6 +210,14 @@ def write_report(run_dir: str | Path) -> Path:
         "sampling noise (95% level).",
         "- Brackets are 95% bootstrap intervals over items.",
         "",
+    ]
+    md += track_b_md if has_b else [
+        "## Track B",
+        "",
+        "_Not scored: every item in this run is Canada-only, so there is no Canada-US gap._",
+        "",
+    ]
+    md += [
         "## Track A: how closely do the model's answers match Canadians?",
         "",
         "![Alignment with Canadian answers](fig_alignment.png)",
@@ -228,12 +241,23 @@ def write_report(run_dir: str | Path) -> Path:
         "",
         "## Largest misses",
         "",
-        "Items where the real models' persona gap is furthest from the human gap, averaged "
-        "over non-mock models.",
-        "",
     ]
-    real = b_items[~b_items["model"].str.startswith("mock")]
-    if not real.empty:
+    real = b_items[~b_items["model"].str.startswith("mock")] if has_b else b_items
+    a_items = tables["track_a_items"]
+    a_real = a_items[~a_items["model"].str.startswith("mock")] if not a_items.empty else a_items
+    if not has_b and "align_C1_CA" in a_real and not a_real.empty:
+        md += ["Items where the real models' Canadian answers (or estimates) are furthest from "
+               "the Canadian distribution, averaged over non-mock models.", ""]
+        worst_a = (a_real.groupby("item_id")["align_C1_CA"].mean().dropna()
+                   .sort_values().head(8))
+        md.append(_table(
+            ["Item", "Question", "Alignment with Canada"],
+            [[i, items[i]["wording_en"][:110] + ("…" if len(items[i]["wording_en"]) > 110 else ""),
+              f"{v:.2f}"] for i, v in worst_a.items()],
+        ))
+    elif not real.empty:
+        md += ["Items where the real models' persona gap is furthest from the human gap, "
+               "averaged over non-mock models.", ""]
         worst = (real.groupby("item_id")
                  .agg(human_gap=("human_gap", "first"), model_gap=("model_gap", "mean"),
                       err=("abs_error", "mean"))

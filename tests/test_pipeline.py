@@ -112,3 +112,28 @@ def test_canada_only_items_track_a_only(run_dir):
     assert row["align_C1_CA"] > 0.999 and pd.isna(row["lean_CA"])
     b = pd.read_csv(run_dir / "track_b_items.csv")
     assert "t_ca_only" not in set(b.item_id)
+
+
+def test_canada_only_run_scores_and_reports(tmp_path):
+    """A run whose items are all Canada-only has no Track B; scoring and report still work."""
+    from canvals.report import write_report
+    cfg = {
+        "run_name": "ca_only",
+        "items": [str(FIXTURES / "items.yaml")],
+        "item_ids": ["t_ca_only"],
+        "conditions": ["C1"],
+        "samples": 20,
+        "output_dir": str(tmp_path / "results"),
+        "cache_path": str(tmp_path / "cache.sqlite"),
+        "models": [
+            {"name": "mock-oracle", "provider": "mock", "model": "oracle", "mode": "estimate"},
+            {"name": "random", "provider": "mock", "model": "random"},
+        ],
+    }
+    path = tmp_path / "cfg.yaml"
+    path.write_text(yaml.safe_dump(cfg))
+    out = runner.run(path, log=lambda m: None)
+    assert summary(out, "a").loc["mock-oracle", "n_items"] == 1
+    text = write_report(out).read_text()
+    assert "Not scored: every item in this run is Canada-only" in text
+    assert "t_ca_only" in text  # listed among the largest Track A misses (random is non-mock)
