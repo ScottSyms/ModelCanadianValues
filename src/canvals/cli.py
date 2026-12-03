@@ -55,6 +55,19 @@ def items_validate(paths: list[Path] = typer.Argument(..., exists=True)):
     raise typer.Exit(0 if ok else 1)
 
 
+@app.command()
+def brief(
+    config: Path = typer.Argument(..., exists=True, help="Brief config, e.g. configs/brief.yaml"),
+    lang: str = typer.Option("both", help="en, fr or both"),
+):
+    """Write the executive brief as PDF (Canadian English and Quebec French)."""
+    from .brief import LANGS, write_brief
+
+    langs = LANGS if lang == "both" else (lang,)
+    for path in write_brief(config, langs):
+        typer.echo(f"Brief: {path}")
+
+
 @items_app.command("from-microdata")
 def items_from_microdata(
     spec: Path = typer.Argument(..., exists=True, help="Spec YAML, e.g. sources/gss2020.yaml"),

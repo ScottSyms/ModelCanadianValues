@@ -1,0 +1,89 @@
+# Executive brief: `canvals brief configs/brief.yaml` writes a PDF in English and one in
+# Quebec French. All figures are computed from the runs below; this file only chooses the
+# model, the example questions shown in the charts, and their short bilingual labels.
+# `share` lists the answer codes summed for the example (e.g. [1, 2] = strongly + somewhat agree).
+
+model: inkling-2-mini
+reference_model: mock-random      # the "random guessing" benchmark
+runs:
+  - results/local-estimate        # WVS + Environics, Canada and US (+ Quebec francophones)
+  - results/local-estimate-gss    # Statistics Canada GSS 2020 (+ Quebec francophones)
+out_dir: reports/brief
+title:
+  en: How well does an AI model know Canadians?
+  fr: Un modèle d'IA connaît-il bien les Canadiens?
+subtitle:
+  en: Results of the Canadian values evaluation for Inkling‑2‑Mini
+  fr: Résultats de l'évaluation des valeurs canadiennes pour Inkling‑2‑Mini
+model_label:
+  en: Inkling‑2‑Mini, a small open-weight language model (4-bit version, run locally)
+  fr: Inkling‑2‑Mini, un petit modèle de langage à poids ouverts (version 4 bits, exécutée localement)
+mode_label:
+  en: The model was asked to estimate the percentage of each population choosing each answer.
+  fr: On a demandé au modèle d'estimer le pourcentage de chaque population ayant choisi chaque réponse.
+
+sources:
+  - name: {en: "World Values Survey, Wave 7", fr: "Enquête mondiale sur les valeurs (World Values Survey), 7ᵉ vague"}
+    detail: {en: "Canada 2020 (4,018 adults, online); United States 2017 (2,596)", fr: "Canada 2020 (4 018 adultes, en ligne); États-Unis 2017 (2 596)"}
+    questions: 47
+  - name: {en: "Environics Institute and AmericasBarometer", fr: "Institut Environics et AmericasBarometer"}
+    detail: {en: "Parallel Canada and U.S. surveys, 2019 to 2025 (1,000 to 3,550 per country)", fr: "Sondages parallèles au Canada et aux États-Unis, 2019 à 2025 (1 000 à 3 550 par pays)"}
+    questions: 34
+  - name: {en: "Statistics Canada, General Social Survey on Social Identity", fr: "Statistique Canada, Enquête sociale générale sur l'identité sociale"}
+    detail: {en: "2020 (34,044 Canadians, public-use microdata)", fr: "2020 (34 044 Canadiens, fichier de microdonnées à grande diffusion)"}
+    questions: 53
+
+# Direction of the model's errors on attachment and trust (ordered scales): item-id
+# prefixes to include, and those whose last option is the attached / trusting one.
+attachment_check:
+  prefixes: [gss20_belong_, gss20_proud_, gss20_pride_, gss20_symbol_, gss20_value_, gss20_conf_, gss20_trust_]
+  positive_last: [gss20_conf_, gss20_trust_]
+
+canada_us_examples:
+  - item: env_pol19_satisfied_with_democracy
+    share: [1]
+    label: {en: "Satisfied with how democracy works", fr: "Satisfaits du fonctionnement de la démocratie"}
+  - item: env_fc22_illegal_handguns
+    share: [1, 2]
+    label: {en: "Handguns should be illegal for civilians", fr: "Les armes de poing devraient être interdites aux civils"}
+  - item: env_fc22_abortion_access
+    share: [1, 2]
+    label: {en: "Every woman should have access to abortion", fr: "Toute femme devrait avoir accès à l'avortement"}
+  - item: env_fc22_govt_reduce_income_gap
+    share: [1, 2]
+    label: {en: "Government should reduce the income gap", fr: "Le gouvernement devrait réduire l'écart de revenus"}
+  - item: env_pol19_left_right_placement
+    share: [2]
+    label: {en: "Place themselves in the political centre", fr: "Se situent au centre politique"}
+  - item: wvs7_q6_importance_religion
+    share: [1, 2]
+    label: {en: "Religion is important in their life", fr: "La religion est importante dans leur vie"}
+  - item: env_autoc25_strong_leader_bends_rules
+    share: [1]
+    label: {en: "A strong leader who bends the rules is good", fr: "Un chef fort qui contourne les règles, c'est bien"}
+  - item: wvs7_q124_immigration_increases_crime
+    share: [2]
+    label: {en: "Immigration increases crime", fr: "L'immigration fait augmenter la criminalité"}
+
+quebec_examples:
+  - item: gss20_value_agree_official_languages
+    share: [1]
+    label: {en: "Strongly value English and French as official languages", fr: "Adhèrent fortement au français et à l'anglais comme langues officielles"}
+  - item: gss20_symbol_flag
+    share: [1]
+    label: {en: "The flag is very important to their identity", fr: "Le drapeau est très important pour leur identité"}
+  - item: gss20_symbol_anthem
+    share: [1]
+    label: {en: "O Canada is very important to their identity", fr: "Ô Canada est très important pour leur identité"}
+  - item: gss20_belong_canada
+    share: [1]
+    label: {en: "Very strong sense of belonging to Canada", fr: "Très fort sentiment d'appartenance au Canada"}
+  - item: gss20_conf_justice_courts
+    share: [4, 5]
+    label: {en: "Confidence in the courts (4 or 5 out of 5)", fr: "Confiance envers les tribunaux (4 ou 5 sur 5)"}
+  - item: gss20_trust_different_language
+    share: [4, 5]
+    label: {en: "Trust people who speak another language (4 or 5 out of 5)", fr: "Confiance envers les gens d'une autre langue (4 ou 5 sur 5)"}
+  - item: wvs7_q6_importance_religion
+    share: [1, 2]
+    label: {en: "Religion is important in their life", fr: "La religion est importante dans leur vie"}

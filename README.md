@@ -39,6 +39,14 @@ Each model runs in one of three modes:
 
 Check a model before a long run with `canvals probe <config> --list`.
 
+## Executive brief (PDF, English and French)
+
+```bash
+canvals brief configs/brief.yaml          # reports/brief/canvals-brief-en.pdf and -fr.pdf
+```
+
+A short, illustrated summary for non-specialist readers, in Canadian English and Quebec French. All figures are computed from the runs listed in `configs/brief.yaml`; the config chooses the model, the example questions in the charts and their bilingual labels. PDF output uses a local Chrome, Edge or Chromium (set `CANVALS_CHROME` to point at another).
+
 API keys come from environment variables: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CO_API_KEY` and `GEMINI_API_KEY` (or the variable named in `api_key_env`). Put them in a git-ignored `.env` (see `.env.example`), which mise loads automatically. Local models run through any OpenAI-compatible server (oMLX, Ollama, vLLM, llama.cpp) via `base_url`. `configs/local*.yaml` targets the oMLX server at `http://127.0.0.1:8000/v1`. See the commented examples in `configs/v1.yaml`.
 
 ## Layout
