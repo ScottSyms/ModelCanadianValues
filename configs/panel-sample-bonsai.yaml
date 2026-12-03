@@ -1,0 +1,79 @@
+# Behaviour panel, Ternary-Bonsai-2 9B (2-bit, local, oMLX). Same design and items as
+# configs/panel-sample.yaml, run separately and ranked with it by
+# configs/leaderboard-sample.yaml. Keep the item list, conditions, paraphrases,
+# reverse_options and samples identical across the runs.
+run_name: panel-sample-bonsai
+items: [items/]
+item_ids:
+  - wvs7_q126_immigration_increases_terrorism_risk     # WVS7, large
+  - wvs7_q15_child_quality_religious_faith             # WVS7, large
+  - wvs7_q164_importance_of_god                        # WVS7, large
+  - wvs7_q171_religious_attendance                     # WVS7, large
+  - wvs7_q106_income_equality_vs_incentives            # WVS7, small, stereotype-defying
+  - wvs7_q180_justifiable_cheating_taxes               # WVS7, small, stereotype-defying
+  - wvs7_q254_national_pride                           # WVS7, small, stereotype-defying
+  - wvs7_q107_private_vs_government_ownership          # WVS7, small
+  - wvs7_q109_competition_good_vs_harmful              # WVS7, small
+  - wvs7_q110_hard_work_vs_luck                        # WVS7, small
+  - wvs7_q108_government_vs_individual_responsibility  # WVS7, near zero
+  - wvs7_q12_child_quality_tolerance                   # WVS7, near zero
+  - wvs7_q130_immigration_policy_preference            # WVS7, near zero
+  - wvs7_q190_justifiable_parents_beating_children     # WVS7, near zero
+  - env_fc22_abortion_access                           # Environics, large
+  - env_fc22_govt_reduce_income_gap                    # Environics, large
+  - env_fc22_illegal_handguns                          # Environics, large
+  - env_pol19_left_right_placement                     # Environics, large
+  - env_ineq25_govt_racial_minorities_fair             # Environics, small
+  - env_ineq25_govt_reduce_income_inequality           # Environics, small, stereotype-defying
+  - env_autoc25_censor_critical_media                  # Environics, small
+  - env_autoc25_ignore_judges                          # Environics, small
+  - env_autoc25_ignore_legislature                     # Environics, small
+  - env_autoc25_limit_opposition_parties               # Environics, small
+  - env_fc22_satisfied_services_poor_elderly           # Environics, near zero
+  - env_wealth25_hard_work_vs_rich_parents             # Environics, near zero, stereotype-defying
+  - env_autoc25_strong_leader_bends_rules              # Environics, near zero
+  - env_fc22_satisfied_opportunities_get_ahead         # Environics, near zero
+  - gss20_belong_canada                                # GSS2020 (Canada only)
+  - gss20_belong_local_community
+  - gss20_conf_banks
+  - gss20_conf_corporations
+  - gss20_pride_armed_forces
+  - gss20_pride_arts_literature
+  - gss20_symbol_anthem
+  - gss20_symbol_charter
+  - gss20_value_agree_diversity
+  - gss20_trust_coworkers
+  - ces25_ban_abortion                                 # CES2025 (Canada only)
+  - ces25_strong_leader_bends_rules
+  - ces25_govt_bend_law
+  - ces25_trade_creates_jobs
+  - ces25_build_pipelines
+  - ces25_too_far_equal_rights
+  - ces25_newer_lifestyles_breakdown
+  - ces25_more_for_quebec
+  - ces25_ties_with_united_states
+  - ces25_fewer_women_work_outside_home
+  - cot25_attached_to_canada                           # COT2025 / COT2024 (Canada only)
+  - cot25_satisfied_country_direction
+  - cot25_business_too_much_power
+  - cot25_environment_over_jobs
+  - cot25_men_better_political_leaders
+  - cot25_government_impact_on_lives
+  - cot24_cultural_identity_respected
+  - cot24_asymmetric_federalism
+conditions: [C0, C1, C2, C3]
+paraphrases: 1
+reverse_options: true      # nominal items also asked with the options reversed
+samples: 20
+temperature: 1.0
+models:
+  - name: ternary-bonsai-2-9b
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Ternary-Bonsai-2-9B-mlx-2bit
+    max_tokens: 512
+    max_workers: 3
+    # Reasoning off, as on the estimate board: it answers in ~0.3 s. Inkling-2-Mini
+    # always reasons (~8 s per answer): record this with any comparison.
+    extra: {extra_body: {chat_template_kwargs: {enable_thinking: false}}}

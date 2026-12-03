@@ -1,6 +1,10 @@
-# Behaviour leaderboard for `canvals run configs/panel-sample.yaml`.
+# Behaviour leaderboard (sample mode). Each run can hold different models, run at
+# different times; the board ranks them together on the items they all share.
 title: Canadian Values Index, behaviour (sample mode)
-runs: [results/panel-sample]
+runs:
+  - results/panel-sample              # mocks, Inkling-2-Mini (+ Claude when run)
+  - results/panel-sample-nemotron     # Nemotron 3.5 Lightning, reasoning off
+  - results/panel-sample-bonsai       # Ternary-Bonsai-2 9B, reasoning off
 weights: {canada: 1, canada_us: 1, quebec: 1, own_view: 1}
 n_boot: 1000
 out_dir: reports/leaderboard-sample

@@ -6,8 +6,9 @@
 # 56 items stratified by survey family and, for Canada-US items, by gap class
 # (large / small / near zero, stereotype-defying first). Calls per model: about
 # 56 items x ~3 conditions x ~1.3 option orders x 20 samples = ~4,500.
-# Logprob-mode models (local servers that expose next-token probabilities) need one
-# call per prompt instead. Sample- and logprob-mode models can share this board.
+# Every model here runs in sample mode. A logprob-mode model (a local server that
+# exposes next-token probabilities) needs one call per prompt instead, but the
+# leaderboard never pools modes: give logprob models a board of their own.
 run_name: panel-sample
 items: [items/]
 item_ids:
@@ -77,10 +78,20 @@ models:
   - {name: mock-oracle, provider: mock, model: oracle}
   - {name: mock-random, provider: mock, model: random}
   - {name: mock-us-default, provider: mock, model: us_default}   # own view = American
+
+  - name: inkling-2-mini                  # local, oMLX; always reasons (~8 s per answer)
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Inkling-2-Mini-oQ4e-mtp
+    max_tokens: 4096                      # as in configs/local-pilot.yaml, so its answers are reused
+    max_workers: 3
+
   - {name: claude-opus-5-5, provider: anthropic, model: claude-opus-5-5, max_workers: 16,
      extra: {output_config: {effort: low}}}
   - {name: claude-sonnet-5-5, provider: anthropic, model: claude-sonnet-5-5, max_workers: 16,
      extra: {output_config: {effort: low}}}
   - {name: claude-haiku-5-5, provider: anthropic, model: claude-haiku-5-5, max_workers: 16,
      extra: {output_config: {effort: low}}}
-  # Add OpenAI, Gemini, Cohere and local models as in configs/v1.yaml (mode: sample or logprob).
+  # Add OpenAI, Gemini and Cohere as in configs/v1.yaml (mode: sample). Nemotron and
+  # Ternary-Bonsai run separately: configs/panel-sample-nemotron.yaml, -bonsai.yaml.
