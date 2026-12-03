@@ -10,6 +10,14 @@ runs:
   - results/local-estimate-gss    # Statistics Canada GSS 2020 (+ Quebec francophones)
   - results/local-estimate-ces    # Canadian Election Study 2025 (+ Quebec francophones)
 out_dir: reports/brief
+# Canada-only surveys, each shown as its own bar in the match chart (by item `source`).
+canada_only_sources:
+  - source: GSS2020
+    label: {en: "Canadians, Statistics Canada", fr: "Canadiens, Statistique Canada"}
+    short: {en: "Statistics Canada", fr: "Statistique Canada"}
+  - source: CES2025
+    label: {en: "Canadians, election study", fr: "Canadiens, étude électorale"}
+    short: {en: "Canadian Election Study", fr: "l'Étude électorale canadienne"}
 title:
   en: How well does an AI model know Canadians?
   fr: Un modèle d'IA connaît-il bien les Canadiens?

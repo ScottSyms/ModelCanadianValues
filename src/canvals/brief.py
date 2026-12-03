@@ -132,17 +132,24 @@ def compute(cfg: dict) -> Brief:
     stats = pd.concat([_read(r, "response_stats") for r in runs], ignore_index=True)
     out = Brief(cfg)
 
+    loaded = [runner.load_run(r) for r in runs]
+    source_of = {k: i.source for _, items in loaded for k, i in items.items()}
+
     def sets(m):
         rows = a[a["model"] == m]
         ca_us = rows[~rows["canada_only"].astype(bool)]
         ca_only = rows[rows["canada_only"].astype(bool)]
-        return {
+        out_sets = {
             "all": _norm(rows, "C1", "CA", rng),
             "intl": _norm(ca_us, "C1", "CA", rng),
             "statcan": _norm(ca_only, "C1", "CA", rng),
             "us": _norm(ca_us, "C2", "US", rng),
             "qc": _norm(rows, "C3", "QC_FR", rng),
         }
+        for src in cfg.get("canada_only_sources", []):  # one bar per Canada-only survey
+            sub = ca_only[ca_only["item_id"].map(source_of) == src["source"]]
+            out_sets[f"src:{src['source']}"] = _norm(sub, "C1", "CA", rng)
+        return out_sets
 
     out.match = sets(model)
     if ref:
@@ -169,7 +176,6 @@ def compute(cfg: dict) -> Brief:
     out.unusable = int(s[["n_invalid", "n_error"]].sum().sum()) if not s.empty else 0
 
     # example questions: human and model shares
-    loaded = [runner.load_run(r) for r in runs]
 
     def example(spec, pops, conds):
         for dists, items in loaded:
@@ -197,7 +203,6 @@ def compute(cfg: dict) -> Brief:
 
     # How often the model's reasoning names the survey a question came from: a sign it may be
     # recalling published figures rather than reasoning about the population.
-    source_of = {k: i.source for _, items in loaded for k, i in items.items()}
     hits = []
     for r in runs:
         raw = r / "raw.jsonl"
@@ -254,6 +259,7 @@ SOURCE_PATTERNS = {
     "WVS7": r"World Values|\bWVS\b",
     "Environics": r"Environics|AmericasBarometer|Americas Barometer|LAPOP|Focus Canada",
     "GSS2020": r"Statistics Canada|StatCan|Statistique Canada|General Social Survey|\bGSS\b",
+    "CES2025": r"Canadian Election Stud|\bCES\b|[ÉE]tude électorale canadienne",
 }
 
 
@@ -302,8 +308,11 @@ def _legend(items: list[tuple[str, str, str]], x: float, y: float, max_x: float 
 
 def chart_match(b: Brief, t: dict, lang: str) -> str:
     """Horizontal bars: % of the way from random guessing (0) to a perfect match (100)."""
-    rows = [(t["set_intl"], b.match["intl"]), (t["set_statcan"], b.match["statcan"]),
-            (t["set_us"], b.match["us"]), (t["set_qc"], b.match["qc"])]
+    srcs = b.cfg.get("canada_only_sources", [])
+    rows = ([(t["set_intl"], b.match["intl"])]
+            + ([(src["label"][lang], b.match[f"src:{src['source']}"]) for src in srcs]
+               if srcs else [(t["set_statcan"], b.match["statcan"])])
+            + [(t["set_us"], b.match["us"]), (t["set_qc"], b.match["qc"])])
     rows = [r for r in rows if r[1][2]]
     w, left, right, top, rh = 680, 250, 30, 34, 54
     h = top + rh * len(rows) + 46
@@ -330,7 +339,7 @@ def chart_match(b: Brief, t: dict, lang: str) -> str:
                 body.append(f'<line x1="{X(c):.1f}" y1="{y + 9}" x2="{X(c):.1f}" y2="{y + 19}" '
                             f'stroke="{INK}" stroke-opacity="0.6" stroke-width="1.5"/>')
             end = max(end, X(ci[1]))
-        body.append(_text(end + 8, y + 19, pct(v, lang), 13.5, INK, "start", 700))
+        body.append(_text(max(end, X(0)) + 8, y + 19, pct(v, lang), 13.5, INK, "start", 700))
     return _svg(w, h, "".join(body), t["chart_match_title"])
 
 
@@ -451,6 +460,7 @@ T = {
                        "francophones actually answered."),
         "tile_match": "of the way from no knowledge to a perfect match with Canadian opinion",
         "tile_sign": "of real Canada–U.S. differences pointed in the right direction",
+        "f_weak": " On the {src} questions, it did no better than spreading answers evenly.",
         "tile_slope": "the size the model gives to Canada–U.S. differences, compared with their real size",
         "tile_invent": "questions where Canadians and Americans agree, but the model invented a difference",
         "found": "What we found",
@@ -604,6 +614,7 @@ T = {
                        "Québec."),
         "tile_match": "du chemin parcouru entre l'absence de connaissance et une concordance parfaite avec l'opinion canadienne",
         "tile_sign": "des écarts réels entre le Canada et les États-Unis estimés dans le bon sens",
+        "f_weak": " Sur les questions de {src}, il n'a pas fait mieux qu'une répartition égale des réponses.",
         "tile_slope": "la taille que le modèle donne aux écarts Canada–États-Unis, par rapport à leur taille réelle",
         "tile_invent": "questions où Canadiens et Américains s'entendent, mais où le modèle a inventé un écart",
         "found": "Constats",
@@ -880,7 +891,12 @@ def render_html(b: Brief, lang: str) -> str:
     n_total = b.n_canada
     today = _date(date.today(), lang)
 
-    findings = [t["f_match"].format(all=pct(m_all, lang), n=n_total),
+    weak = ""
+    for src in cfg.get("canada_only_sources", []):
+        v = b.match.get(f"src:{src['source']}", (np.nan,))[0]
+        if not np.isnan(v) and v < 0.1:
+            weak = t["f_weak"].format(src=src["short"][lang])
+    findings = [t["f_match"].format(all=pct(m_all, lang), n=n_total) + weak,
                 (t["f_exag"] if slope > 1.2 else t["f_flat"]).format(sign=pct(sign, lang), slope=pct(slope, lang)),
                 t["f_invent"].format(inv=inv, nz=nz)]
     ol = next((e for e in b.quebec if e.item_id == "gss20_value_agree_official_languages"), None)
@@ -958,7 +974,7 @@ def render_html(b: Brief, lang: str) -> str:
         f'<section class="section"><h2>{esc(t["r1"])}</h2>'
         f'<div class="takeaway">{t["tk1"]}</div>'
         f'<div class="figure"><div class="ftitle">{esc(t["chart_match_title"])}</div>{chart_match(b, t, lang)}</div>'
-        f'<p>{esc(t["r1_p"].format(us=pct(b.match["us"][0], lang), intl=pct(b.match["intl"][0], lang)))}</p>'
+        f'<p>{esc(t["r1_p"].format(us=pct(b.match["us"][0], lang), intl=pct(b.match["intl"][0], lang)) + weak)}</p>'
         "</section>",
         # finding 2
         f'<section class="section"><h2>{esc(t["r2"])}</h2>'
@@ -1019,7 +1035,8 @@ def print_pdf(html_path: Path, pdf_path: Path) -> None:
 
 def write_brief(config_path: str | Path, langs: tuple[str, ...] = LANGS) -> list[Path]:
     cfg = yaml.safe_load(Path(config_path).read_text())
-    for key in ("title", "subtitle", "model_label", "mode_label", "sources", "canada_us_examples",
+    for key in ("title", "subtitle", "model_label", "mode_label", "sources", "canada_only_sources",
+                "canada_us_examples",
                 "quebec_examples"):
         if key in cfg:
             cfg[key] = _typo(cfg[key])
