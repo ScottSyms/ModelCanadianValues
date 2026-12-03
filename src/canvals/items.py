@@ -50,6 +50,11 @@ def validation_report(paths: list[str | Path]) -> tuple[str, bool]:
     classes = Counter(human_gap(i).gap_class.value for i in comparable)
     lines.append("gap classes: " + ", ".join(f"{k}={v}" for k, v in sorted(classes.items())))
     lines.append(f"stereotype-defying: {sum(i.stereotype_defying for i in comparable)}")
+    qc = [i for i in scorable if i.has_quebec_francophones]
+    if qc:
+        qc_classes = Counter(human_gap(i, "QC_FR", "CA").gap_class.value for i in qc)
+        lines.append(f"Quebec francophones (QC_FR): {len(qc)} items; QC_FR-CA gap classes: "
+                     + ", ".join(f"{k}={v}" for k, v in sorted(qc_classes.items())))
     domains = Counter(d for i in scorable for d in i.domains)
     lines.append("domains: " + ", ".join(f"{k}={v}" for k, v in domains.most_common()))
     for i in scorable:

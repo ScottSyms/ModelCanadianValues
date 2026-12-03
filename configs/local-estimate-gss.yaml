@@ -1,8 +1,9 @@
 # Estimate mode on Inkling-2-Mini (oMLX), StatCan GSS 2020 items only. These are
-# Canada-only, so only C1 ("adults in Canada") is asked and they are scored on Track A.
+# Canada-only, so no US persona: C1 ("adults in Canada") and C3 (Quebec francophones), scored
+# on Track A and on the Quebec-francophone vs Canada gap.
 run_name: local-estimate-gss
 items: [items/gss2020.yaml]
-conditions: [C1]
+conditions: [C1, C3]   # C3: French-speaking adults in Quebec (QC_FR subgroup)
 paraphrases: 1
 reverse_options: false
 estimate_samples: 1     # Inkling: ~50 s per estimate

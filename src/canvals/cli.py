@@ -67,6 +67,18 @@ def items_from_microdata(
     typer.echo(build_items(spec, data, out))
 
 
+@items_app.command("add-subgroups")
+def items_add_subgroups(
+    spec: Path = typer.Argument(..., exists=True, help="Spec YAML with a subgroups block"),
+    data: Path = typer.Argument(..., exists=True, help="Microdata file"),
+    items: Path = typer.Argument(..., exists=True, help="Existing item file to add them to"),
+):
+    """Add subgroup populations (e.g. QC_FR) from microdata to an existing item file."""
+    from .microdata import add_subgroups
+
+    typer.echo(add_subgroups(spec, data, items))
+
+
 @items_app.command("inspect")
 def items_inspect(
     data: Path = typer.Argument(..., exists=True, help="Microdata file"),

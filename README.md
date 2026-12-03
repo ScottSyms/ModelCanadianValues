@@ -58,7 +58,15 @@ canvals items inspect data/raw/gss2020/<file>.csv BELONG                 # find 
 canvals items from-microdata sources/gss2020.yaml data/raw/gss2020/<file>.csv --out items/gss2020.yaml
 ```
 
-Map each question's `variable` in `sources/gss2020.yaml` to a PUMF column first, and check its answer codes against the codebook.
+Map each question's `variable` in `sources/gss2020.yaml` to a PUMF column first, and check its answer codes against the codebook. A `subgroups` block in the spec adds subgroup populations; the GSS spec computes Quebec francophones (`QC_FR`: Quebec residents whose mother tongue is French). Add `C3` to a config's `conditions` to ask the Quebec-francophone persona; it is asked only for items with `QC_FR` data.
+
+For an item file built from published tables, add subgroups from microdata without regenerating it:
+
+```bash
+canvals items add-subgroups sources/wvs7_canada.yaml data/raw/wvs7/WVS_Wave_7_Canada_Stata_v5.1.dta items/wvs7.yaml
+```
+
+The WVS Canada file is a free download from worldvaluessurvey.org after a registration form (Data and Documentation → Wave 7 → Canada 2020).
 
 ## Adding items
 

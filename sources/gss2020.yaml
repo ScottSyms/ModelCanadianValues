@@ -21,6 +21,12 @@ weight: WGHT_PER        # confirm in the codebook
 design_effect: 2.0      # fallback only; computed per item from the bootstrap weights below
 bootstrap_prefix: WTBS_ # 500 bootstrap replicate weights (WTBS_001..WTBS_500)
 questionnaire_url: https://www.statcan.gc.ca/en/statistical-programs/instrument/5024_Q1_V4
+# Subgroup populations, computed from the same rows with the same weights. Keys must be
+# population keys known to canvals (schema.POPULATIONS).
+subgroups:
+  QC_FR:
+    definition: "Quebec residents (PRV=24) whose mother tongue is French only (LANCH_C=2)"
+    filter: {PRV: [24], LANCH_C: [2]}
 data_url: https://www150.statcan.gc.ca/n1/en/catalogue/452500012023001
 citation: >-
   Statistics Canada. General Social Survey, Cycle 35 (2020): Social Identity, Public Use

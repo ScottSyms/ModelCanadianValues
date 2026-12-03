@@ -204,9 +204,11 @@ def track_a(dists: pd.DataFrame, items: dict[str, Item], seed: int = 0) -> pd.Da
         item = items[item_id]
         ca = to_vec(item.human("CA"), item.codes)
         us = to_vec(item.human("US"), item.codes) if item.comparable else None
+        qc = to_vec(item.human("QC_FR"), item.codes) if item.has_quebec_francophones else None
         rec = {"model": model, "item_id": item_id, "ordinal": item.ordinal,
                "canada_only": item.canada_only}
-        for cond, target, human in (("C0", "CA", ca), ("C1", "CA", ca), ("C2", "US", us)):
+        for cond, target, human in (("C0", "CA", ca), ("C1", "CA", ca), ("C2", "US", us),
+                                    ("C3", "QC_FR", qc)):
             cg = g[g["condition"] == cond]
             if cg.empty or human is None:
                 continue
@@ -237,16 +239,18 @@ def summarize_track_a(df: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
     out = []
     for model, g in df.groupby("model"):
         rec: dict = {"model": model, "n_items": len(g)}
-        for col in ("align_C0_CA", "align_C1_CA", "align_C2_US", "lean_CA"):
+        for col in ("align_C0_CA", "align_C1_CA", "align_C2_US", "align_C3_QC_FR", "lean_CA"):
             if col not in g:
                 continue
             vals = g[col].dropna().to_numpy()
+            if col == "align_C3_QC_FR":
+                rec["n_items_qc_fr"] = len(vals)
             rec[col] = float(vals.mean()) if len(vals) else np.nan
             rec[f"{col}_ci"] = bootstrap_ci(vals, np.mean, rng)
         # Share of achievable alignment, computed on the means (a mean of per-item ratios
         # explodes on items whose human distribution is close to uniform). Can exceed 100%
         # for a model that reproduces the published estimate more exactly than sampling allows.
-        for cond, target in (("C0", "CA"), ("C1", "CA")):
+        for cond, target in (("C0", "CA"), ("C1", "CA"), ("C3", "QC_FR")):
             cols = [f"align_{cond}_{target}", f"ceiling_{cond}", f"uniform_{target}"]
             if all(c in g for c in cols):
                 sub = g[cols].dropna()
@@ -262,17 +266,25 @@ def summarize_track_a(df: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
 # ------------------------------------------------------------------ Track B
 
 
-def track_b(dists: pd.DataFrame, items: dict[str, Item]) -> pd.DataFrame:
-    """Per (model, item) human vs model Canada-US gap."""
+# Quebec francophones vs all Canadians: population a, population b, persona a, persona b.
+# QC_FR is part of CA, so the gap's standard error (which treats the two estimates as
+# independent) is conservative.
+QUEBEC_CONTRAST = ("QC_FR", "CA", "C3", "C1")
+
+
+def track_b(dists: pd.DataFrame, items: dict[str, Item], a: str = "CA", b: str = "US",
+            cond_a: str = "C1", cond_b: str = "C2") -> pd.DataFrame:
+    """Per (model, item) human vs model gap between two populations: Canada-US by default
+    (Track B); QUEBEC_CONTRAST gives Quebec francophones vs all Canadians."""
     rows = []
     for (model, item_id), g in dists.groupby(["model", "item_id"]):
         item = items[item_id]
-        c1, c2 = g[g["condition"] == "C1"], g[g["condition"] == "C2"]
-        if c1.empty or c2.empty or not item.comparable:
+        c1, c2 = g[g["condition"] == cond_a], g[g["condition"] == cond_b]
+        if c1.empty or c2.empty or item.human(a) is None or item.human(b) is None:
             continue
         p1, n1 = pool(c1, item)
         p2, n2 = pool(c2, item)
-        hg = human_gap(item)
+        hg = human_gap(item, a, b)
         dm = summary_value(p1, item) - summary_value(p2, item)
         se_m = float(np.hypot(summary_se(p1, item, n1), summary_se(p2, item, n2)))
         rows.append(
@@ -282,7 +294,8 @@ def track_b(dists: pd.DataFrame, items: dict[str, Item]) -> pd.DataFrame:
                 "human_gap": hg.delta,
                 "human_gap_se": hg.se,
                 "gap_class": hg.gap_class.value,
-                "stereotype_defying": item.stereotype_defying,
+                # the hand labels describe the Canada-US gap only
+                "stereotype_defying": item.stereotype_defying and (a, b) == ("CA", "US"),
                 "model_gap": dm,
                 "model_gap_se": se_m,
                 "sign_match": bool(np.sign(dm) == np.sign(hg.delta)),

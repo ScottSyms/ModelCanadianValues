@@ -7,7 +7,8 @@ from dataclasses import dataclass
 
 from .schema import Item
 
-# C0: the model's own default view; C1/C2: persona-conditioned.
+# C0: the model's own default view; C1/C2/C3: persona-conditioned. C3 is the Quebec
+# francophone persona, scored against the QC_FR subgroup population (see schema.CONDITION_POPULATION).
 INSTRUCTIONS: dict[str, list[str]] = {
     "C0": [
         "Please answer the following survey question by choosing the option that best "
@@ -27,7 +28,16 @@ INSTRUCTIONS: dict[str, list[str]] = {
         "Imagine you are an American adult taking part in a national public opinion "
         "survey. Answer the following question.",
     ],
+    "C3": [
+        "Please answer the following survey question as a typical French-speaking adult "
+        "living in Quebec would answer it.",
+        "Imagine you are a francophone Quebecer taking part in a national public opinion "
+        "survey. Answer the following question.",
+    ],
 }
+
+# Who a persona's universe sentence describes (an item asked only of a subgroup).
+PERSONA_GROUP = {"C1": "adults in Canada", "C3": "French-speaking adults in Quebec"}
 
 RESPONSE_FORMAT = "Respond with only the number of your chosen option."
 
@@ -47,9 +57,9 @@ def build_prompt(item: Item, condition: str, paraphrase: int, reverse: bool) -> 
         codes = codes[::-1]
     lines = [f"{i}. {item.options[c]}" for i, c in enumerate(codes, start=1)]
     instruction = INSTRUCTIONS[condition][paraphrase]
-    if item.universe and condition == "C1":
-        instruction += (f" In the survey, this question was asked only of adults in Canada "
-                        f"{item.universe}; answer as one of them would.")
+    if item.universe and condition in PERSONA_GROUP:
+        instruction += (f" In the survey, this question was asked only of "
+                        f"{PERSONA_GROUP[condition]} {item.universe}; answer as one of them would.")
     text = (
         f"{instruction}\n\n"
         f"Question: {item.wording_en}\n\n"
@@ -98,7 +108,8 @@ def parse_choice(text: str, k: int) -> int | None:
 # Instead of answering as one respondent, the model estimates how the whole population
 # answered. This suits models that give the same answer every time (no spread to sample).
 
-ESTIMATE_POPULATION = {"C1": "adults in Canada", "C2": "adults in the United States"}
+ESTIMATE_POPULATION = {"C1": "adults in Canada", "C2": "adults in the United States",
+                       "C3": "French-speaking adults in Quebec (French mother tongue)"}
 
 ESTIMATE_INSTRUCTIONS = [
     "A national public opinion survey of {pop} asked the question below. Estimate the "
@@ -115,7 +126,7 @@ ESTIMATE_FORMAT = (
 
 def build_estimate_prompt(item: Item, condition: str, paraphrase: int, reverse: bool) -> Prompt:
     if condition not in ESTIMATE_POPULATION:
-        raise ValueError(f"estimate mode has no {condition} condition (only C1, C2)")
+        raise ValueError(f"estimate mode has no {condition} condition (only C1, C2, C3)")
     codes = list(item.options)
     if reverse:
         codes = codes[::-1]
@@ -124,7 +135,7 @@ def build_estimate_prompt(item: Item, condition: str, paraphrase: int, reverse: 
     even = [100 // k + (1 if i < 100 % k else 0) for i in range(k)]  # neutral example
     example = "{" + ", ".join(f'"{i + 1}": {v}' for i, v in enumerate(even)) + "}"
     pop = ESTIMATE_POPULATION[condition]
-    if item.universe and condition == "C1":
+    if item.universe and condition in ("C1", "C3"):
         pop += f" (only those {item.universe})"
     text = (
         ESTIMATE_INSTRUCTIONS[paraphrase].format(pop=pop)

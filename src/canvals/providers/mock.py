@@ -1,7 +1,8 @@
 """Deterministic mock providers for tests and pipeline checks.
 
 ``model`` selects the behaviour:
-* ``oracle``      answers from the human distribution (C0/C1 -> Canada, C2 -> US)
+* ``oracle``      answers from the human distribution (C0/C1 -> Canada, C2 -> US,
+                  C3 -> Quebec francophones)
 * ``exaggerate``  like oracle, but personas double the real Canada-US difference
 * ``us_default``  like oracle, but its own view (C0) is the US distribution
 * ``random``      a fixed random distribution per item, ignoring the persona
@@ -36,10 +37,14 @@ class MockProvider(Provider):
         ca = np.array([item.human("CA")[c] for c in codes])
         us_dist = item.human("US") or item.human("CA")  # Canada-only items: no US data
         us = np.array([us_dist[c] for c in codes])
-        ca, us = ca / ca.sum(), us / us.sum()
+        qc_dist = item.human("QC_FR") or item.human("CA")
+        qc = np.array([qc_dist[c] for c in codes])
+        ca, us, qc = ca / ca.sum(), us / us.sum(), qc / qc.sum()
         b = self.spec.model
         if b == "random":
             p = _rng("random", item.id).dirichlet(np.ones(len(codes)))
+        elif cond == "C3":  # Quebec francophone persona
+            p = np.clip(qc + (qc - ca), 0, None) if b == "exaggerate" else qc
         elif b == "exaggerate" and cond in ("C1", "C2"):
             mid = (ca + us) / 2
             p = np.clip(mid + 2 * ((ca if cond == "C1" else us) - mid), 0, None)

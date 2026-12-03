@@ -93,6 +93,50 @@ def bootstrap_design_effect(values: pd.Series, main_w: pd.Series, boot_w: pd.Dat
     return var_boot / var_srs if var_srs > 0 else None
 
 
+MIN_SUBGROUP_N = 100  # default: fewer valid answers than this and a subgroup is left out
+                      # (a spec subgroup can set its own `min_n`)
+
+
+def _population(values: pd.Series, weights: pd.Series, boot: pd.DataFrame | None, n_boot: int,
+                codes: list[int], raw: dict, spec: dict, var: str, weight: str, accessed: date,
+                pop: dict, subgroup: dict | None) -> dict:
+    """Weighted distribution, n and bootstrap design effect for one population (all
+    respondents, or a subgroup's rows). Returns `pop` unchanged if nothing is valid."""
+    dist, n, excluded = weighted_distribution(values, weights, codes)
+    if dist is None:
+        return pop
+    deff_note = "assumed design effect (no replicate weights)"
+    if boot is None and spec.get("design_effect") == "kish":
+        pop["design_effect"] = kish_design_effect(values, weights, codes)
+        deff_note = "design effect from the weights' spread (Kish), no replicate weights"
+    elif boot is not None:
+        focal = raw.get("focal_option") or codes[0]
+        deff = bootstrap_design_effect(values, weights, boot, codes, bool(raw.get("ordinal")), focal)
+        if deff:
+            pop["design_effect"] = round(float(max(deff, 1.0)), 2)
+            deff_note = f"design effect from {n_boot} bootstrap weights"
+    who = ""
+    if subgroup:
+        who = f"Subgroup: {subgroup.get('definition', subgroup['filter'])}. "
+    pop.update({
+        "status": "verified",
+        "distribution": {c: round(v, 4) for c, v in dist.items()},
+        "n": n,
+        "provenance": [
+            {"url": spec["data_url"], "table": f"PUMF variable {var}, weight {weight}"
+             + (f", rows {subgroup['filter']}" if subgroup else ""),
+             "accessed": accessed.isoformat()},
+            {"url": spec["questionnaire_url"], "table": "question wording",
+             "accessed": accessed.isoformat()},
+        ],
+        "note": f"{who}{excluded:.1%} of weighted respondents gave a non-substantive "
+                "answer (no opinion / skip / don't know / not stated) or were not "
+                f"asked, and are excluded; {deff_note}.",
+        "_excluded": excluded,
+    })
+    return pop
+
+
 def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Path,
                 accessed: date | None = None) -> str:
     """Compute distributions for every spec item with a `variable`; write the item file.
@@ -114,54 +158,55 @@ def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Pa
     boot_cols = [c for c in df.columns if prefix and c.startswith(prefix)]
     boot = df[boot_cols].apply(pd.to_numeric, errors="coerce").fillna(0.0) if boot_cols else None
 
+    subgroups = spec.get("subgroups") or {}
+    masks = {"CA": pd.Series(True, index=df.index), **_subgroup_masks(df, subgroups)}
+
     items, notes = [], []
     n_verified = 0
+    sg_counts = {k: 0 for k in subgroups}
     for raw in spec["items"]:
         item = {k: raw[k] for k in ITEM_FIELDS if k in raw}
         item["source"] = spec["source"]
         item["question_id"] = raw.get("variable") or raw.get("question_id")
         var = raw.get("variable")
         codes = [int(c) for c in raw["options"]]
-        pop: dict = {"status": "todo", "year": spec.get("year"), "weighted": True,
-                     "design_effect": spec.get("design_effect", 1.0)}
-        if var and var in df.columns:
-            dist, n, excluded = weighted_distribution(df[var], weights, codes)
-            if dist is None:
-                notes.append(f"{raw['id']}: no valid answers in {var} for codes {codes}")
-            else:
-                deff_note = "assumed design effect (no replicate weights)"
-                if boot is not None:
-                    focal = raw.get("focal_option") or codes[0]
-                    deff = bootstrap_design_effect(df[var], weights, boot, codes,
-                                                   bool(raw.get("ordinal")), focal)
-                    if deff:
-                        pop["design_effect"] = round(float(max(deff, 1.0)), 2)
-                        deff_note = f"design effect from {len(boot_cols)} bootstrap weights"
-                pop.update({
-                    "status": "verified",
-                    "distribution": {c: round(v, 4) for c, v in dist.items()},
-                    "n": n,
-                    "provenance": [
-                        {"url": spec["data_url"], "table": f"PUMF variable {var}, weight {weight}",
-                         "accessed": accessed.isoformat()},
-                        {"url": spec["questionnaire_url"], "table": "question wording",
-                         "accessed": accessed.isoformat()},
-                    ],
-                    "note": f"{excluded:.1%} of weighted respondents gave a non-substantive "
-                            "answer (no opinion / skip / don't know / not stated) or were not "
-                            f"asked, and are excluded; {deff_note}.",
-                })
+        populations = {}
+        for key, mask in masks.items():
+            pop: dict = {"status": "todo", "year": spec.get("year"), "weighted": True,
+                         "design_effect": spec.get("design_effect", 1.0)}
+            if var and var in df.columns:
+                pop = _population(df[var][mask], weights[mask],
+                                  boot[mask] if boot is not None else None, len(boot_cols),
+                                  codes, raw, spec, var, weight, accessed, pop,
+                                  None if key == "CA" else subgroups[key])
+            if key == "CA":
+                populations[key] = pop
+                if pop["status"] != "verified":
+                    if var and var in df.columns:
+                        notes.append(f"{raw['id']}: no valid answers in {var} for codes {codes}")
+                    continue
                 n_verified += 1
+                dist = pop["distribution"]
                 never = [c for c, v in dist.items() if v == 0]
                 if never:
                     notes.append(f"{raw['id']}: option code(s) {never} never occur in {var}; "
                                  "check the codebook")
                 observed = set(pd.to_numeric(df[var], errors="coerce").dropna().astype(int))
                 other = sorted(observed - set(codes))
-                if excluded > 0.20 and not raw.get("universe"):
-                    notes.append(f"{raw['id']}: {excluded:.0%} excluded as non-substantive "
+                if pop["_excluded"] > 0.20 and not raw.get("universe"):
+                    notes.append(f"{raw['id']}: {pop['_excluded']:.0%} excluded as non-substantive "
                                  f"(codes {other}); check the codebook")
-        item["populations"] = {"CA": pop}
+            elif pop["status"] == "verified":
+                min_n = subgroups[key].get("min_n", MIN_SUBGROUP_N)
+                if pop["n"] < min_n:
+                    notes.append(f"{raw['id']}: {key} has only {pop['n']} valid answers "
+                                 f"(< {min_n}); left out")
+                    continue
+                populations[key] = pop
+                sg_counts[key] += 1
+        for pop in populations.values():
+            pop.pop("_excluded", None)
+        item["populations"] = populations
         items.append(item)
 
     out = {"source": spec["source"], "description": spec.get("description", "").strip(),
@@ -173,10 +218,116 @@ def build_items(spec_path: str | Path, data_path: str | Path, out_path: str | Pa
                                                       width=100))
     lines = [f"{len(items)} items written to {out_path}: {n_verified} with distributions, "
              f"{len(items) - n_verified} still todo (no variable mapped)"]
+    lines += [f"subgroup {k}: {v} items ({subgroups[k].get('definition', '')})"
+              for k, v in sg_counts.items()]
     if missing:
         lines.append(f"ERROR: variables not found in the data: {', '.join(missing)}")
     lines += [f"check: {n}" for n in notes]
     return "\n".join(lines)
+
+
+def recode(values: pd.Series, mapping: dict | None) -> pd.Series:
+    """Group source codes into item codes, e.g. {1: [1, 2], 2: [3], 3: [4, 5]} for a
+    5-point scale published as 3 groups. Codes not listed become missing."""
+    vals = pd.to_numeric(values, errors="coerce")
+    if not mapping:
+        return vals
+    lookup = {int(src): int(dst) for dst, srcs in mapping.items() for src in srcs}
+    return vals.map(lookup)
+
+
+def kish_design_effect(values: pd.Series, weights: pd.Series, codes: list[int]) -> float:
+    """Kish's weighting design effect n*sum(w^2)/sum(w)^2 over the valid answers (>= 1).
+    Ignores clustering and stratification; used when a file has no replicate weights."""
+    valid = pd.to_numeric(values, errors="coerce").isin(codes)
+    w = weights[valid].to_numpy(dtype=float)
+    if len(w) == 0 or w.sum() <= 0:
+        return 1.0
+    return round(float(max(len(w) * (w ** 2).sum() / w.sum() ** 2, 1.0)), 2)
+
+
+def _subgroup_masks(df: pd.DataFrame, subgroups: dict) -> dict[str, pd.Series]:
+    masks = {}
+    for key, sg in subgroups.items():
+        mask = pd.Series(True, index=df.index)
+        for col, allowed in sg["filter"].items():
+            if col not in df.columns:
+                raise ValueError(f"subgroup {key}: filter column {col!r} not in data")
+            mask &= pd.to_numeric(df[col], errors="coerce").isin([int(a) for a in allowed])
+        masks[key] = mask
+    return masks
+
+
+def _yaml_width(data, text: str) -> int:
+    """The line width that reproduces a file yaml.safe_dump wrote, so rewriting it changes
+    only what was added; 120 if none does (a hand-edited file)."""
+    body = "".join(line + "\n" for line in text.splitlines() if not line.startswith("#"))
+    for width in range(60, 161):
+        if yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=width) == body:
+            return width
+    return 120
+
+
+def add_subgroups(spec_path: str | Path, data_path: str | Path, items_path: str | Path,
+                  accessed: date | None = None, check_tolerance: float = 0.02) -> str:
+    """Add subgroup populations (e.g. QC_FR) to an existing, hand-built item file.
+
+    For sources whose national figures were entered from published tables (WVS), this
+    computes only the subgroups from microdata and leaves everything else in the file as
+    it is. As a check that variables and codes are mapped right, it also recomputes each
+    item's full-sample distribution and compares it with the file's `check_population`.
+    """
+    spec = yaml.safe_load(Path(spec_path).read_text())
+    accessed = accessed or date.today()
+    weight = spec["weight"]
+    df = read_microdata(data_path)
+    weights = pd.to_numeric(df[weight], errors="coerce").fillna(0.0)
+    masks = _subgroup_masks(df, spec["subgroups"])
+    check = spec.get("check_population", "CA")
+    text = Path(items_path).read_text()
+    data = yaml.safe_load(text)
+    width = _yaml_width(data, text)
+    overrides = {i["id"]: i for i in spec.get("items") or []}
+    lines, mismatches, added = [], [], {k: 0 for k in masks}
+    for raw in data["items"]:
+        ov = overrides.get(raw["id"], {})
+        var = ov.get("variable", raw.get("question_id"))
+        if not var or var not in df.columns:
+            lines.append(f"skip {raw['id']}: no data column {var!r}")
+            continue
+        codes = [int(c) for c in raw["options"]]
+        values = recode(df[var], ov.get("recode"))
+        full, _, _ = weighted_distribution(values, weights, codes)
+        ref = raw["populations"].get(check, {}).get("distribution")
+        if full and ref:
+            tot = sum(ref.values())
+            diff = max(abs(full[c] - ref[c] / tot) for c in codes)
+            if diff > check_tolerance:
+                mismatches.append(f"{raw['id']}: full-sample distribution differs from {check} "
+                                  f"by up to {diff:.3f}; check the variable and codes")
+                continue
+        for key, mask in masks.items():
+            sg = spec["subgroups"][key]
+            pop = {"status": "todo", "year": spec.get("year"), "weighted": True,
+                   "design_effect": 1.0}
+            pop = _population(values[mask], weights[mask], None, 0, codes, raw, spec, var,
+                              weight, accessed, pop, sg)
+            if ov.get("recode"):
+                pop["note"] += f" Source codes grouped as {ov['recode']} (item code: source codes)."
+            if pop["status"] != "verified" or pop["n"] < sg.get("min_n", MIN_SUBGROUP_N):
+                lines.append(f"{raw['id']}: {key} left out (too few valid answers)")
+                continue
+            pop.pop("_excluded", None)
+            pop["distribution"] = {c: round(v * 100, 1) for c, v in pop["distribution"].items()}
+            raw["populations"][key] = pop
+            added[key] += 1
+    ItemFile.model_validate(data)  # fail before writing
+    header = "".join(line + "\n" for line in text.splitlines() if line.startswith("#"))
+    Path(items_path).write_text(header + yaml.safe_dump(data, sort_keys=False, allow_unicode=True,
+                                                        width=width))
+    out = [f"{k}: added to {v} items ({spec['subgroups'][k].get('definition', '')})"
+           for k, v in added.items()]
+    return "\n".join(out + mismatches + lines)
 
 
 def inspect(data_path: str | Path, pattern: str | None = None, show_values: bool = True,

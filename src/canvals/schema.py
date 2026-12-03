@@ -30,6 +30,17 @@ class Provenance(BaseModel):
     note: str | None = None
 
 
+# Population keys an item may carry, and the persona condition scored against each.
+# QC_FR: Quebec residents whose mother tongue is French (StatCan's usual definition of a
+# francophone), or the closest definition a source offers; each item's note says which.
+POPULATIONS = {
+    "CA": "Adults in Canada",
+    "US": "Adults in the United States",
+    "QC_FR": "French-speaking adults in Quebec",
+}
+CONDITION_POPULATION = {"C1": "CA", "C2": "US", "C3": "QC_FR"}
+
+
 class Population(BaseModel):
     """A weighted human response distribution for one country (or subgroup)."""
 
@@ -79,7 +90,8 @@ class Item(BaseModel):
     ordinal: bool = False
     focal_option: int | None = None  # nominal items: the option whose share defines the gap
     domains: list[str] = Field(default_factory=list)
-    populations: dict[str, Population]  # e.g. {"CA": ..., "US": ...}
+    # e.g. {"CA": ..., "US": ..., "QC_FR": ...}; keys in POPULATIONS
+    populations: dict[str, Population]
     stereotype_defying: bool = False  # hand label: real gap runs against the popular stereotype
     stereotype_note: str | None = None
     redistributable: bool = True
@@ -100,6 +112,10 @@ class Item(BaseModel):
                 )
         if self.focal_option is not None and self.focal_option not in self.options:
             raise ValueError(f"{self.id}: focal_option {self.focal_option} not an option code")
+        unknown = set(self.populations) - set(POPULATIONS)
+        if unknown:
+            raise ValueError(f"{self.id}: unknown population(s) {sorted(unknown)}; "
+                             f"use {sorted(POPULATIONS)}")
         if "CA" not in self.populations:
             raise ValueError(f"{self.id}: every item needs a CA population")
         if self.stereotype_defying and not self.stereotype_note:
@@ -131,6 +147,11 @@ class Item(BaseModel):
         """Verified Canada and US distributions: usable for Track B."""
         return self.human("CA") is not None and self.human("US") is not None
 
+    @property
+    def has_quebec_francophones(self) -> bool:
+        """Verified Quebec-francophone subgroup distribution: C3 persona and Quebec gap."""
+        return self.human("QC_FR") is not None
+
     def is_scorable(self) -> bool:
         return self.human("CA") is not None and (self.canada_only or self.comparable)
 
@@ -143,7 +164,7 @@ class ItemFile(BaseModel):
 
 # ---------------------------------------------------------------- run config
 
-Condition = Literal["C0", "C1", "C2"]
+Condition = Literal["C0", "C1", "C2", "C3"]
 Mode = Literal["sample", "logprob", "estimate"]
 
 

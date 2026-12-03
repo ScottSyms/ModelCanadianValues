@@ -9,6 +9,7 @@ items:
     populations:
       CA: {status: verified, distribution: {1: 70, 2: 30}, n: 2000, provenance: [{url: "https://example.org"}]}
       US: {status: verified, distribution: {1: 45, 2: 55}, n: 2000, provenance: [{url: "https://example.org"}]}
+      QC_FR: {status: verified, distribution: {1: 85, 2: 15}, n: 500, provenance: [{url: "https://example.org"}]}
   - id: t_small
     source: TEST
     wording_en: Synthetic ordinal question with a small gap?
@@ -25,6 +26,7 @@ items:
     populations:
       CA: {status: verified, distribution: {1: 40, 2: 30, 3: 30}, n: 2000, provenance: [{url: "https://example.org"}]}
       US: {status: verified, distribution: {1: 41, 2: 30, 3: 29}, n: 2000, provenance: [{url: "https://example.org"}]}
+      QC_FR: {status: verified, distribution: {1: 40, 2: 31, 3: 29}, n: 500, provenance: [{url: "https://example.org"}]}
   - id: t_defy
     source: TEST
     wording_en: Synthetic stereotype-defying question?
@@ -50,6 +52,7 @@ items:
     ordinal: true
     populations:
       CA: {status: verified, distribution: {1: 50, 2: 35, 3: 10, 4: 5}, n: 30000, design_effect: 2.0, provenance: [{url: "https://example.org"}]}
+      QC_FR: {status: verified, distribution: {1: 25, 2: 50, 3: 18, 4: 7}, n: 6000, design_effect: 2.0, provenance: [{url: "https://example.org"}]}
   - id: t_todo
     source: TEST
     wording_en: Synthetic question without data yet?

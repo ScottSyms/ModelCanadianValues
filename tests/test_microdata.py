@@ -97,3 +97,83 @@ def test_universe_named_in_prompts():
     assert "asked only of adults in Canada born in Canada" in build_prompt(item, "C1", 0, False).text
     assert "born in Canada" not in build_prompt(item, "C0", 0, False).text
     assert "adults in Canada (only those born in Canada)" in build_estimate_prompt(item, "C1", 0, False).text
+
+
+def test_subgroup_population(files, tmp_path):
+    spec, data, out = files
+    df = pd.read_csv(data)
+    df["PRV"] = [24, 24, 24, 35, 35, 24, 24, 35]
+    df["LANG"] = [2, 2, 1, 2, 2, 2, 2, 2]
+    df.to_csv(data, index=False)
+    with_sub = dict(SPEC, subgroups={"QC_FR": {"definition": "Quebec, French mother tongue",
+                                               "filter": {"PRV": [24], "LANG": [2]}, "min_n": 1}})
+    spec.write_text(yaml.safe_dump(with_sub))
+    summary = build_items(spec, data, out)
+    assert "subgroup QC_FR: 2 items" in summary
+    belong = load_items([out])["s_belong"]
+    # QC_FR rows: 0 (code 1, w100), 1 (code 1, w300), 5 and 6 excluded codes -> all code 1
+    assert belong.human("QC_FR") == pytest.approx({1: 1.0, 2: 0.0, 3: 0.0, 4: 0.0})
+    assert belong.populations["QC_FR"].n == 2
+    assert "Quebec, French mother tongue" in belong.populations["QC_FR"].note
+    assert belong.human("CA")[1] == pytest.approx(400 / 900, abs=1e-4)  # full sample unchanged
+
+
+def test_unknown_subgroup_key_rejected(files):
+    spec, data, out = files
+    df = pd.read_csv(data)
+    df["PRV"] = 24
+    df.to_csv(data, index=False)
+    spec.write_text(yaml.safe_dump(dict(SPEC, subgroups={"ATLANTIS": {"filter": {"PRV": [24]}, "min_n": 1}})))
+    with pytest.raises(Exception, match="unknown population"):
+        build_items(spec, data, out)
+
+
+def test_add_subgroups_to_existing_file(tmp_path):
+    """Hand-built item file (published national figures) + microdata -> subgroup added,
+    nothing else changed; a source scale grouped as published is recoded first."""
+    from canvals.microdata import add_subgroups
+    df = pd.DataFrame({
+        "Q1": [1, 2, 3, 4, 5, 1, 2, 5],     # 5-point scale, published as 3 groups
+        "REG": [24, 24, 24, 24, 35, 35, 35, 35],
+        "W": [1.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+    })
+    data = tmp_path / "wvs.csv"
+    df.to_csv(data, index=False)
+    items_file = tmp_path / "items.yaml"
+    item = {"id": "w_q1", "source": "W", "question_id": "Q1", "wording_en": "Agree?",
+            "options": {1: "Agree", 2: "Neither", 3: "Disagree"}, "ordinal": True,
+            # full sample grouped: agree w 4, neither w 2, disagree w 3 (of 9) -> 44.4/22.2/33.3
+            "populations": {"CA": {"status": "verified", "distribution": {1: 44.4, 2: 22.2, 3: 33.4},
+                                   "n": 8, "provenance": [{"url": "https://example.org"}]}}}
+    items_file.write_text("# hand-built\n" + yaml.safe_dump({"source": "W", "items": [item]},
+                                                         sort_keys=False))
+    spec = tmp_path / "spec.yaml"
+    spec.write_text(yaml.safe_dump({
+        "source": "W", "year": 2020, "weight": "W", "design_effect": "kish",
+        "data_url": "https://example.org/d", "questionnaire_url": "https://example.org/q",
+        "subgroups": {"QC_FR": {"definition": "Quebec", "filter": {"REG": [24]}, "min_n": 1}},
+        "items": [{"id": "w_q1", "recode": {1: [1, 2], 2: [3], 3: [4, 5]}}],
+    }))
+    assert "QC_FR: added to 1 items" in add_subgroups(spec, data, items_file)
+    text = items_file.read_text()
+    assert text.startswith("# hand-built\n")
+    it = load_items([items_file])["w_q1"]
+    # Quebec rows: codes 1,2 (agree, w 2), 3 (neither, w 2), 4 (disagree, w 1) -> 40/40/20
+    assert it.human("QC_FR") == pytest.approx({1: 0.4, 2: 0.4, 3: 0.2})
+    assert it.human("CA") == pytest.approx({1: 0.444, 2: 0.222, 3: 0.334})  # untouched
+    assert it.populations["QC_FR"].design_effect == pytest.approx(4 * 7 / 25, abs=0.01)  # Kish
+
+
+def test_add_subgroups_flags_mapping_mismatch(tmp_path):
+    from canvals.microdata import add_subgroups
+    pd.DataFrame({"Q1": [1, 1, 1, 2], "REG": [24] * 4, "W": [1.0] * 4}).to_csv(tmp_path / "d.csv", index=False)
+    item = {"id": "w_q1", "source": "W", "question_id": "Q1", "wording_en": "?",
+            "options": {1: "Yes", 2: "No"},
+            "populations": {"CA": {"status": "verified", "distribution": {1: 30, 2: 70}, "n": 4,
+                                   "provenance": [{"url": "https://example.org"}]}}}
+    (tmp_path / "i.yaml").write_text(yaml.safe_dump({"source": "W", "items": [item]}))
+    (tmp_path / "s.yaml").write_text(yaml.safe_dump({
+        "source": "W", "weight": "W", "data_url": "u", "questionnaire_url": "u",
+        "subgroups": {"QC_FR": {"filter": {"REG": [24]}, "min_n": 1}}}))
+    out = add_subgroups(tmp_path / "s.yaml", tmp_path / "d.csv", tmp_path / "i.yaml")
+    assert "differs from CA" in out and "QC_FR: added to 0 items" in out

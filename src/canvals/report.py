@@ -143,6 +143,49 @@ def _table(headers: list[str], rows: list[list[str]]) -> str:
     return "\n".join(out)
 
 
+def _quebec_section(tables: dict[str, pd.DataFrame]) -> list[str]:
+    """Quebec francophones: C3 persona (or estimate) vs the QC_FR subgroup, and the
+    Quebec-francophone vs all-Canadian gap. Empty when the run has no QC_FR items."""
+    a_sum, q_sum = tables["track_a_summary"], tables["track_q_summary"]
+    if "align_C3_QC_FR" not in a_sum or a_sum["align_C3_QC_FR"].isna().all():
+        return []
+    a_rows = a_sum.dropna(subset=["align_C3_QC_FR"])
+    md = [
+        "## Quebec francophones",
+        "",
+        "The Quebec-francophone persona (C3: \"answer as a typical French-speaking adult living "
+        "in Quebec\", or in estimate mode the percentages for that group) is scored against "
+        "the survey's Quebec francophones, defined in each item's notes (usually Quebec "
+        "residents whose mother tongue is French).",
+        "",
+        _table(
+            ["Model", "Items", "Quebec-francophone persona vs Quebec francophones",
+             "% of achievable"],
+            [[r.model, f"{int(r.n_items_qc_fr)}", _fmt(r.align_C3_QC_FR, r.align_C3_QC_FR_ci),
+              _pct(getattr(r, "norm_C3_QC_FR", float("nan")))] for r in a_rows.itertuples()],
+        ),
+        "",
+    ]
+    if not q_sum.empty:
+        md += [
+            "**Do models know how Quebec francophones differ from Canadians overall?** The "
+            "human gap is Quebec francophones minus all Canadians (who include them); the "
+            "model's gap is its Quebec-francophone answer minus its Canadian answer. Same "
+            "measures as Track B.",
+            "",
+            _table(
+                ["Model", "Items", "Sign accuracy", "Rank correlation", "Slope", "Gap error (MAE)",
+                 "Invented gaps"],
+                [[r.model, f"{int(r.n_items)}", _fmt(r.sign_accuracy, r.sign_accuracy_ci),
+                  _fmt(r.spearman, r.spearman_ci), _fmt(r.slope, r.slope_ci),
+                  _fmt(r.gap_mae, r.gap_mae_ci, 3), f"{_pct(r.false_gap_rate)} of {r.n_near_zero}"]
+                 for r in q_sum.itertuples()],
+            ),
+            "",
+        ]
+    return md
+
+
 def write_report(run_dir: str | Path) -> Path:
     run_dir = Path(run_dir)
     tables = runner.rescore(run_dir, log=lambda m: None)
@@ -239,9 +282,9 @@ def write_report(run_dir: str | Path) -> Path:
         "- **Leans Canadian:** share of items where the model's own view is closer to the "
         "Canadian than the American distribution.",
         "",
-        "## Largest misses",
-        "",
     ]
+    md += _quebec_section(tables)
+    md += ["## Largest misses", ""]
     real = b_items[~b_items["model"].str.startswith("mock")] if has_b else b_items
     a_items = tables["track_a_items"]
     a_real = a_items[~a_items["model"].str.startswith("mock")] if not a_items.empty else a_items

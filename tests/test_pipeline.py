@@ -137,3 +137,35 @@ def test_canada_only_run_scores_and_reports(tmp_path):
     text = write_report(out).read_text()
     assert "Not scored: every item in this run is Canada-only" in text
     assert "t_ca_only" in text  # listed among the largest Track A misses (random is non-mock)
+
+
+def test_quebec_francophone_persona_and_gap(tmp_path):
+    cfg = {
+        "run_name": "qc",
+        "items": [str(FIXTURES / "items.yaml")],
+        "conditions": ["C1", "C2", "C3"],
+        "samples": 50,
+        "output_dir": str(tmp_path / "results"),
+        "cache_path": str(tmp_path / "cache.sqlite"),
+        "models": [
+            {"name": "oracle_lp", "provider": "mock", "model": "oracle", "mode": "logprob"},
+            {"name": "oracle_est", "provider": "mock", "model": "oracle", "mode": "estimate"},
+        ],
+    }
+    path = tmp_path / "cfg.yaml"
+    path.write_text(yaml.safe_dump(cfg))
+    out = runner.run(path, log=lambda m: None)
+    rows = [yaml.safe_load(line) for line in (out / "raw.jsonl").read_text().splitlines()]
+    asked = {(r["item_id"], r["condition"]) for r in rows}
+    assert ("t_large", "C3") in asked and ("t_ca_only", "C3") in asked
+    assert ("t_small", "C3") not in asked  # no QC_FR data, so no Quebec persona
+    a = summary(out, "a")
+    assert a.loc["oracle_lp", "align_C3_QC_FR"] > 0.99
+    assert a.loc["oracle_lp", "n_items_qc_fr"] == 3
+    q = pd.read_csv(out / "track_q_items.csv")
+    assert set(q.item_id) == {"t_large", "t_zero", "t_ca_only"}
+    lp = q[q.model == "oracle_lp"].set_index("item_id")
+    assert (lp.model_gap - lp.human_gap).abs().max() < 1e-9  # oracle reproduces QC_FR - CA
+    assert not lp.stereotype_defying.any()
+    from canvals.report import write_report
+    assert "## Quebec francophones" in write_report(out).read_text()

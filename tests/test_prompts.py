@@ -52,3 +52,13 @@ def test_estimate_prompts_skip_own_view():
     ps = build_estimate_prompts(item, ["C0", "C1", "C2"], 1, True)
     assert {p.condition for p in ps} == {"C1", "C2"} and len(ps) == 4
     assert "adults in Canada" in ps[0].text and '"3": 33' in ps[0].text
+
+
+def test_quebec_persona_prompts():
+    from canvals.prompts import build_estimate_prompt, build_prompt
+    item = make_item().model_copy(update={"universe": "born in Canada"})
+    p = build_prompt(item, "C3", 0, False)
+    assert "French-speaking adult living in Quebec" in p.text
+    assert "asked only of French-speaking adults in Quebec born in Canada" in p.text
+    e = build_estimate_prompt(item, "C3", 0, False)
+    assert "French-speaking adults in Quebec (French mother tongue) (only those born in Canada)" in e.text

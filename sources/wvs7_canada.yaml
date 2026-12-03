@@ -1,0 +1,24 @@
+# WVS Wave 7 Canada 2020 microdata (WVS_Wave_7_Canada_Stata_v5.1.dta, from worldvaluessurvey.org
+# after registration; kept in data/raw/wvs7/, which is git-ignored). Used by
+#   canvals items add-subgroups sources/wvs7_canada.yaml data/raw/wvs7/WVS_Wave_7_Canada_Stata_v5.1.dta items/wvs7.yaml
+# to add Quebec-francophone populations to items/wvs7.yaml. The national (CA) and US figures
+# there come from the WVS online analysis tool and are left as they are; each item's
+# full-sample distribution is recomputed here only as a check on the variable mapping.
+source: WVS7
+year: 2020
+weight: W_WEIGHT
+design_effect: kish     # no replicate weights in the file
+check_population: CA
+data_url: https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp
+questionnaire_url: https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp
+# Every item's data column is its question_id (Q57, ...). List an item only to override
+# its variable or to group source codes the way the published figures did.
+items:
+  - id: wvs7_q34_jobs_priority_nationals_over_immigrants
+    recode: {1: [1, 2], 2: [3], 3: [4, 5]}   # agree / neither / disagree, as published
+subgroups:
+  QC_FR:
+    definition: >-
+      Quebec residents (N_REGION_ISO=124009) whose language at home is French (Q272=1400);
+      the WVS has no mother-tongue question. Web survey (CAWI), 2020.
+    filter: {N_REGION_ISO: [124009], Q272: [1400]}

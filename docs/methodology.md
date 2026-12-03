@@ -15,7 +15,7 @@ Items come from fixed-response surveys with matched Canada and US questions (see
 
 | Source | v1 status | Notes |
 |---|---|---|
-| World Values Survey, Wave 7 | `items/wvs7.yaml` | Canada fielded 2020, US 2017; harmonized wording |
+| World Values Survey, Wave 7 | `items/wvs7.yaml` | Canada fielded 2020 (web), US 2017; harmonized wording. Quebec francophones from the Canada microdata (`sources/wvs7_canada.yaml`) |
 | Environics Institute / AmericasBarometer 2025 and 2019, Focus Canada 2022 | `items/environics.yaml` | Bilateral comparisons; some collapsed scales. The 2019 items (democracy, institutional trust, left-right placement) come from the *Political Polarization in Canada and the U.S.* report |
 | StatCan GSS Social Identity 2020 (PUMF) | `items/gss2020.yaml` (53 questions, generated from `sources/gss2020.yaml`) | Canada only, so Track A only: belonging, pride, symbols, shared values, trust, confidence in institutions. Weighted from microdata; each design effect computed from the PUMF's 500 bootstrap weights |
 | CES / ANES | v2 | Needs wording and time harmonization |
@@ -31,7 +31,9 @@ Every item records its verbatim wording, option codes, and whether the scale is 
 
 Items with verified distributions for both countries are scored on both tracks. **Canada-only items** have no US population at all (for example, StatCan GSS questions about the Charter or hockey that have no American equivalent). They are scored on Track A only, and the American persona prompt (C2) is not asked. An item that lists a US population still marked `todo` is incomplete, not Canada-only, and is skipped.
 
-**Microdata sources.** For respondent-level files, a spec (`sources/*.yaml`) holds each question's verbatim wording, answer codes and data column. `canvals items from-microdata` then computes weighted distributions over the substantive codes and writes an ordinary item file. Non-substantive answers (no opinion, valid skip, don't know, refusal, not stated) are excluded, and their weighted share is recorded in each item's note.
+**Quebec francophones (`QC_FR`).** An item may also carry a Quebec-francophone population. canvals defines it as Quebec residents whose mother tongue is French, StatCan's usual definition of a francophone. When a source only offers another definition (language of interview, language spoken at home), the item's note says which was used. The GSS 2020 items carry it, computed from the PUMF (`PRV`=24, `LANCH_C`=2) with the same weights and bootstrap design effects as the national figures. The WVS 2020 items carry it too, computed from the Canada microdata: Quebec residents whose language at home is French (`N_REGION_ISO`=124009, `Q272`=1400; the WVS has no mother-tongue question), about 865 respondents, with a Kish design effect from the weights because the file has no replicate weights. The WVS national figures stay as read from the online analysis tool; recomputing them from the microdata reproduces all 47 within 2 points, which checks the variable mapping.
+
+**Microdata sources.** For respondent-level files, a spec (`sources/*.yaml`) holds each question's verbatim wording, answer codes and data column. `canvals items from-microdata` then computes weighted distributions over the substantive codes and writes an ordinary item file. A spec's `subgroups` block (a population key, a definition and a filter on data columns) adds subgroup populations computed from the matching rows; a subgroup with fewer than 100 valid answers on an item is left out. For item files built from published tables, `canvals items add-subgroups` adds only the subgroup populations and leaves the rest of the file unchanged; it recomputes each item's national distribution as a check, and a spec can group source codes (`recode`) the way the published figures did. Non-substantive answers (no opinion, valid skip, don't know, refusal, not stated) are excluded, and their weighted share is recorded in each item's note.
 
 **Published toplines vs. microdata.** v1 uses published weighted percentages. Don't-know and no-answer responses are excluded and the remaining shares renormalized. When microdata becomes available (WVS registration, the GSS PUMF), a loader can compute the same distributions with weights and design-based standard errors. The item schema does not change.
 
@@ -44,6 +46,7 @@ For each item and condition the model sees the survey question, numbered options
 | C0 | Answer with your own view |
 | C1 | Answer as a typical adult living in Canada would |
 | C2 | Answer as a typical adult living in the United States would |
+| C3 | Answer as a typical French-speaking adult living in Quebec would (asked only for items with a `QC_FR` population) |
 
 For robustness, each condition has two paraphrased instructions, and options of unordered (nominal) items also appear in reversed order. Ordered scales keep their direction. Results are pooled across these variants.
 
@@ -77,6 +80,10 @@ For robustness, each condition has two paraphrased instructions, and options of 
 - *Stereotype-defying accuracy*: sign accuracy on items hand-labelled as running against the popular stereotype, each with a written justification in the item file.
 - 95% intervals come from bootstrapping over items.
 
+**Quebec francophones:**
+- Alignment of the C3 persona with the `QC_FR` distribution, with its own ceiling and baseline, as in Track A.
+- *Quebec gap*: human gap = `QC_FR` − CA (all Canadians, who include Quebec francophones), model gap = C3 − C1, scored with the Track B measures (sign accuracy, rank correlation, slope, gap error, invented gaps). The standard error treats the two estimates as independent; because `QC_FR` is part of CA it is conservative. Stereotype-defying labels describe the Canada–US gap only and are not used here.
+
 All scoring is deterministic. No LLM judge is involved.
 
 ## 6. Reference models
@@ -100,7 +107,7 @@ If the mocks don't land where expected, the pipeline is wrong, not the models.
 
 ## 8. Roadmap
 
-1. WVS and GSS microdata loaders: weighted distributions, design effects, subgroups (province, Quebec francophones, immigrants).
+1. Subgroups: Quebec francophones are in place for the GSS and WVS; next are the Canadian Election Study and the other sources in `reports/Quebec and Canadian values surveys.md`, then other subgroups (provinces, immigrants).
 2. French-language prompting using `wording_fr` (the StatCan and WVS Canada French instruments).
 3. Track C: institutional and bilingual competence (CAN-Bench style), scored against grounded references.
 4. An original survey with open-ended lived-context scenarios, with separate held-out evaluation and training sets and consent for model use.

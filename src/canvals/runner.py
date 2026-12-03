@@ -46,8 +46,10 @@ def select_items(cfg: RunConfig, log=print) -> dict[str, Item]:
 
 
 def _conditions(cfg: RunConfig, item: Item) -> list[str]:
-    """Canada-only items have no US data, so the American persona (C2) is not asked."""
-    return [c for c in cfg.conditions if not (c == "C2" and item.canada_only)]
+    """Ask a persona only when there is data to score it against: Canada-only items have
+    no US data (no C2), and only items with a Quebec-francophone distribution get C3."""
+    skip = {"C2": item.canada_only, "C3": not item.has_quebec_francophones}
+    return [c for c in cfg.conditions if not skip.get(c, False)]
 
 
 def _run_model(spec: ModelSpec, cfg: RunConfig, items: dict[str, Item], cache: ResponseCache, log):
@@ -144,11 +146,14 @@ def _distributions(spec: ModelSpec, records: list[dict], items: dict[str, Item])
 def score(dists: pd.DataFrame, items: dict[str, Item], seed: int = 0) -> dict[str, pd.DataFrame]:
     a = metrics.track_a(dists, items, seed)
     b = metrics.track_b(dists, items)
+    q = metrics.track_b(dists, items, *metrics.QUEBEC_CONTRAST)
     return {
         "track_a_items": a,
         "track_a_summary": metrics.summarize_track_a(a, seed),
         "track_b_items": b,
         "track_b_summary": metrics.summarize_track_b(b, seed),
+        "track_q_items": q,
+        "track_q_summary": metrics.summarize_track_b(q, seed),
     }
 
 
