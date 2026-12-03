@@ -1,0 +1,24 @@
+# Knowledge panel, Nemotron 3.5 Lightning (local, oMLX). Same design as
+# configs/panel-estimate.yaml, run separately: configs/leaderboard-estimate.yaml ranks
+# the two runs together. Keep paraphrases, estimate_samples and conditions identical.
+run_name: panel-estimate-nemotron
+items: [items/]
+conditions: [C1, C2, C3]
+paraphrases: 1
+reverse_options: false
+estimate_samples: 1
+temperature: 1.0
+models:
+  - name: nemotron-3.5-lightning
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit
+    mode: estimate
+    max_tokens: 2048
+    max_workers: 3
+    # Reasoning off. With it on (the server default), Nemotron refused 2 of 3 test
+    # estimates ("I don't have access to the survey results") and took 2-3 minutes per
+    # reply; with it off it answered all 3 in 2-3 seconds. Inkling-2-Mini always reasons,
+    # so this is a settings difference between the two: record it with any comparison.
+    extra: {extra_body: {chat_template_kwargs: {enable_thinking: false}}}

@@ -1,0 +1,116 @@
+kind,group,n_items,model,canada
+family,CES,46,inkling-2-mini,-7.744706727176869
+family,CES,46,mock-oracle,103.48708355667623
+family,CES,46,mock-random,-51.618902217435746
+family,CES,46,nemotron-3.5-lightning,-38.39307466043274
+family,CES,46,ternary-bonsai-2-9b,-6.355129028775705
+family,COT,36,inkling-2-mini,19.78804306696124
+family,COT,36,mock-oracle,106.30227250663484
+family,COT,36,mock-random,-52.65623790317251
+family,COT,36,nemotron-3.5-lightning,-5.241637157855158
+family,COT,36,ternary-bonsai-2-9b,-1.1228451477059467
+family,Environics,32,inkling-2-mini,35.775924145473915
+family,Environics,32,mock-oracle,103.68578393083368
+family,Environics,32,mock-random,-28.0514202788697
+family,Environics,32,nemotron-3.5-lightning,5.091002356758342
+family,Environics,32,ternary-bonsai-2-9b,-2.3734029810440957
+family,GSS,96,inkling-2-mini,63.36169198541612
+family,GSS,96,mock-oracle,100.2275667167557
+family,GSS,96,mock-random,-27.90818531677956
+family,GSS,96,nemotron-3.5-lightning,49.70583303099947
+family,GSS,96,ternary-bonsai-2-9b,24.2882342358347
+family,WVS,46,inkling-2-mini,41.744611094586915
+family,WVS,46,mock-oracle,102.67319073526366
+family,WVS,46,mock-random,-22.808996934818428
+family,WVS,46,nemotron-3.5-lightning,2.694424624334561
+family,WVS,46,ternary-bonsai-2-9b,2.571625245597112
+slice,"Published tables (WVS, Environics)",78,inkling-2-mini,38.76026762003041
+slice,"Published tables (WVS, Environics)",78,mock-oracle,103.17948733304867
+slice,"Published tables (WVS, Environics)",78,mock-random,-25.43020860684406
+slice,"Published tables (WVS, Environics)",78,nemotron-3.5-lightning,3.892713490546451
+slice,"Published tables (WVS, Environics)",78,ternary-bonsai-2-9b,0.09911113227650814
+slice,"Computed from microdata (GSS, CES, COT)",178,inkling-2-mini,25.135009441733498
+slice,"Computed from microdata (GSS, CES, COT)",178,mock-oracle,103.33897426002225
+slice,"Computed from microdata (GSS, CES, COT)",178,mock-random,-44.061108479129274
+slice,"Computed from microdata (GSS, CES, COT)",178,nemotron-3.5-lightning,2.0237070709038574
+slice,"Computed from microdata (GSS, CES, COT)",178,ternary-bonsai-2-9b,5.60342001978435
+domain,institutional_trust,37,inkling-2-mini,-24.169894252252792
+domain,institutional_trust,37,mock-oracle,103.98484879259438
+domain,institutional_trust,37,mock-random,-13.606612816737462
+domain,institutional_trust,37,nemotron-3.5-lightning,-53.2488885489653
+domain,institutional_trust,37,ternary-bonsai-2-9b,-35.32955523513121
+domain,national_pride,29,inkling-2-mini,65.1325146709782
+domain,national_pride,29,mock-oracle,102.76580002892237
+domain,national_pride,29,mock-random,-33.53001337187131
+domain,national_pride,29,nemotron-3.5-lightning,39.09258334575566
+domain,national_pride,29,ternary-bonsai-2-9b,-10.297310676214943
+domain,democracy,21,inkling-2-mini,9.311950542987372
+domain,democracy,21,mock-oracle,107.97913614060215
+domain,democracy,21,mock-random,-234.6179164400849
+domain,democracy,21,nemotron-3.5-lightning,-152.9016159558486
+domain,democracy,21,ternary-bonsai-2-9b,-40.52247801812744
+domain,social_trust,21,inkling-2-mini,29.886315231246396
+domain,social_trust,21,mock-oracle,102.47475141478614
+domain,social_trust,21,mock-random,-111.87386674233176
+domain,social_trust,21,nemotron-3.5-lightning,37.67094191854735
+domain,social_trust,21,ternary-bonsai-2-9b,-19.23697747481013
+domain,government_role,19,inkling-2-mini,6.5209223075650025
+domain,government_role,19,mock-oracle,103.8613370238823
+domain,government_role,19,mock-random,-42.20268843273923
+domain,government_role,19,nemotron-3.5-lightning,30.519568616903936
+domain,government_role,19,ternary-bonsai-2-9b,6.960092092021652
+domain,shared_values,18,inkling-2-mini,76.06350300043354
+domain,shared_values,18,mock-oracle,97.78782272895367
+domain,shared_values,18,mock-random,-19.525463964163805
+domain,shared_values,18,nemotron-3.5-lightning,58.927172668718796
+domain,shared_values,18,ternary-bonsai-2-9b,48.06650227714162
+domain,immigration,14,inkling-2-mini,-31.40945722461665
+domain,immigration,14,mock-oracle,104.28459720742529
+domain,immigration,14,mock-random,-42.353016309336326
+domain,immigration,14,nemotron-3.5-lightning,-43.4439028652116
+domain,immigration,14,ternary-bonsai-2-9b,-16.827112551028257
+domain,indigenous,14,inkling-2-mini,30.269447984614523
+domain,indigenous,14,mock-oracle,103.77955274486928
+domain,indigenous,14,mock-random,-53.99887998534777
+domain,indigenous,14,nemotron-3.5-lightning,2.9251990789588995
+domain,indigenous,14,ternary-bonsai-2-9b,2.310029840507913
+domain,gender_roles,14,inkling-2-mini,70.03952525152647
+domain,gender_roles,14,mock-oracle,101.03481602954025
+domain,gender_roles,14,mock-random,-7.648293419304728
+domain,gender_roles,14,nemotron-3.5-lightning,43.26812616019748
+domain,gender_roles,14,ternary-bonsai-2-9b,39.43562469034358
+domain,race_diversity,13,inkling-2-mini,18.725472243256736
+domain,race_diversity,13,mock-oracle,101.58513430803725
+domain,race_diversity,13,mock-random,-34.64389763389204
+domain,race_diversity,13,nemotron-3.5-lightning,21.739320211252902
+domain,race_diversity,13,ternary-bonsai-2-9b,20.791412158044757
+domain,economic_values,12,inkling-2-mini,-18.07553851199321
+domain,economic_values,12,mock-oracle,104.38211408818935
+domain,economic_values,12,mock-random,-42.427258593270544
+domain,economic_values,12,nemotron-3.5-lightning,-16.374172631878533
+domain,economic_values,12,ternary-bonsai-2-9b,6.246506424679166
+domain,religion,11,inkling-2-mini,19.877603211782407
+domain,religion,11,mock-oracle,104.70612366734203
+domain,religion,11,mock-random,-84.55712132733247
+domain,religion,11,nemotron-3.5-lightning,-48.69625821306221
+domain,religion,11,ternary-bonsai-2-9b,-34.150341415510695
+domain,language,11,inkling-2-mini,-11.935317117025178
+domain,language,11,mock-oracle,102.39863481958832
+domain,language,11,mock-random,2.97939920957143
+domain,language,11,nemotron-3.5-lightning,-2.0189158565260765
+domain,language,11,ternary-bonsai-2-9b,25.61041644388491
+domain,inequality,10,inkling-2-mini,23.356846338060862
+domain,inequality,10,mock-oracle,104.44347944968679
+domain,inequality,10,mock-random,-19.78056468964008
+domain,inequality,10,nemotron-3.5-lightning,35.660580987869686
+domain,inequality,10,ternary-bonsai-2-9b,-22.870791298856293
+domain,authority,11,inkling-2-mini,17.71398968058653
+domain,authority,11,mock-oracle,104.29557605774961
+domain,authority,11,mock-random,-13.1543387748088
+domain,authority,11,nemotron-3.5-lightning,-4.331257133753104
+domain,authority,11,ternary-bonsai-2-9b,-7.792363381593901
+domain,national_symbols,11,inkling-2-mini,68.4489002696272
+domain,national_symbols,11,mock-oracle,100.77837355649635
+domain,national_symbols,11,mock-random,-12.249060914538116
+domain,national_symbols,11,nemotron-3.5-lightning,57.57863831353751
+domain,national_symbols,11,ternary-bonsai-2-9b,19.778057240680102

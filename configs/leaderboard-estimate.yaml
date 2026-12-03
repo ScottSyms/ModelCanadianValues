@@ -1,6 +1,11 @@
-# Knowledge leaderboard for `canvals run configs/panel-estimate.yaml`.
+# Knowledge leaderboard (estimate mode). Each run can hold different models, run at
+# different times; the board ranks them together on the items they all share. Keep
+# paraphrases, estimate_samples and conditions identical across the runs.
 title: Canadian Values Index, knowledge (estimate mode)
-runs: [results/panel-estimate]
+runs:
+  - results/panel-estimate            # mocks, Inkling-2-Mini (+ Claude when run)
+  - results/panel-estimate-nemotron   # Nemotron 3.5 Lightning, reasoning off
+  - results/panel-estimate-bonsai     # Ternary-Bonsai-2 9B, reasoning off
 weights: {canada: 1, canada_us: 1, quebec: 1}
 n_boot: 1000
 out_dir: reports/leaderboard-estimate

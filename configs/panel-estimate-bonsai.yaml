@@ -1,0 +1,23 @@
+# Knowledge panel, Ternary-Bonsai-2 9B (2-bit, local, oMLX). Same design as
+# configs/panel-estimate.yaml, run separately and ranked with it by
+# configs/leaderboard-estimate.yaml.
+run_name: panel-estimate-bonsai
+items: [items/]
+conditions: [C1, C2, C3]
+paraphrases: 1
+reverse_options: false
+estimate_samples: 1
+temperature: 1.0
+models:
+  - name: ternary-bonsai-2-9b
+    provider: openai_compat
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: OMLX_API_KEY
+    model: Ternary-Bonsai-2-9B-mlx-2bit
+    mode: estimate
+    max_tokens: 2048
+    max_workers: 3
+    # Reasoning off, as for Nemotron. With it on, Bonsai wrote ~10,000 characters of
+    # reasoning per estimate (2-3 minutes each; ~20 hours for the panel); with it off it
+    # answers in 3-5 seconds. Inkling-2-Mini always reasons: record this with any comparison.
+    extra: {extra_body: {chat_template_kwargs: {enable_thinking: false}}}
