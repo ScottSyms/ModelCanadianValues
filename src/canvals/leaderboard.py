@@ -16,7 +16,14 @@ scored runs (track_a/b/q_items.csv) and combines them into four components, each
                  between the American (0) and Canadian (100) distributions, on items
                  with a real Canada-US gap. 50 is midway.
 
-The index is their weighted mean. Every model is scored on the same items, and the
+The index is their weighted mean. Alongside it, and outside it, the board shows how
+each model's Canadian-persona answers compare with Canadians' on two simpler measures:
+how often its most common answer is Canadians' most common answer (``top_answer``), and
+how much of its answers it puts on that one option (``top_share``). Alignment blends the
+two; a model that knows the majority view but gives it every time scores badly on
+alignment, and these two numbers show it.
+
+Every model is scored on the same items, and the
 bootstrap resamples items once per replicate for all models together (stratified by
 survey family), so the intervals, rank intervals and win probabilities are paired.
 
@@ -39,7 +46,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import metrics
+from . import metrics, runner
 from .schema import Item
 
 COMPONENTS = {
@@ -72,6 +79,8 @@ class Board:
     modes: dict[str, str]  # model -> mode
     mocks: set[str]
     notes: list[str] = field(default_factory=list)
+    # (model, item) -> the model's Canadian-persona (C1) distribution, pooled over variants
+    c1: dict[tuple[str, str], np.ndarray] = field(default_factory=dict)
 
 
 def _csv(path: Path) -> pd.DataFrame:
@@ -89,8 +98,17 @@ def _concat(frames: list[pd.DataFrame]) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True).drop_duplicates(["model", "item_id"], keep="last")
 
 
+def _c1_dists(run: Path) -> dict[tuple[str, str], np.ndarray]:
+    if not (run / "dists.jsonl").exists():
+        return {}
+    dists, items = runner.load_run(run)
+    dists = dists[(dists["condition"] == "C1") & dists["dist"].notna()]
+    return {(m, i): metrics.pool(g, items[i])[0]
+            for (m, i), g in dists.groupby(["model", "item_id"]) if i in items}
+
+
 def load_board(runs: list[str | Path], models: list[str] | None = None) -> Board:
-    a, b, q, items, modes, mocks, notes = [], [], [], {}, {}, set(), []
+    a, b, q, items, modes, mocks, notes, c1 = [], [], [], {}, {}, set(), [], {}
     for run in map(Path, runs):
         if not (run / "track_a_items.csv").exists():
             raise FileNotFoundError(f"{run}: not a scored run (no track_a_items.csv)")
@@ -108,6 +126,7 @@ def load_board(runs: list[str | Path], models: list[str] | None = None) -> Board
         a.append(_csv(run / "track_a_items.csv"))
         b.append(_csv(run / "track_b_items.csv"))
         q.append(_csv(run / "track_q_items.csv"))
+        c1.update(_c1_dists(run))  # a later run overrides an earlier one, as above
     a, b, q = _concat(a), _concat(b), _concat(q)
     if models:
         unknown = set(models) - set(a["model"])
@@ -116,7 +135,7 @@ def load_board(runs: list[str | Path], models: list[str] | None = None) -> Board
         a, b, q = (df[df["model"].isin(models)] for df in (a, b, q))
     present = set(a["model"])
     return Board(a, b, q, items, {k: v for k, v in modes.items() if k in present},
-                 mocks & present, notes)
+                 mocks & present, notes, {k: v for k, v in c1.items() if k[0] in present})
 
 
 # --------------------------------------------------------------- components
@@ -234,6 +253,31 @@ def _own_view(board, models, note) -> tuple[OwnView | None, list[str]]:
     return OwnView(np.clip(pos, -1, 1)), [ids[k] for k in keep]
 
 
+def _top_answer(board, models, ids, note) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
+    """Per [model, item]: credit for matching Canadians' most common answer (split evenly
+    when the model ties several options for first), and the model's top-option share;
+    plus Canadians' top-option share per item."""
+    have = [i for i in ids if all((m, i) in board.c1 for m in models)]
+    if len(have) < len(ids):
+        note.append(f"Top answer and spread: {len(ids) - len(have)} item(s) left out because "
+                    "a run has no saved answer distributions")
+    if not have:
+        return None
+    match = np.zeros((len(models), len(have)))
+    share = np.zeros_like(match)
+    human = np.zeros(len(have))
+    for k, i in enumerate(have):
+        item = board.items[i]
+        ca = metrics.to_vec(item.human("CA"), item.codes)
+        human[k] = ca.max()
+        for j, m in enumerate(models):
+            p = board.c1[(m, i)]
+            tops = np.flatnonzero(p >= p.max() - 1e-9)
+            match[j, k] = (int(ca.argmax()) in tops) / len(tops)
+            share[j, k] = p.max()
+    return match, share, human
+
+
 # ------------------------------------------------------------------ scoring
 
 
@@ -248,6 +292,7 @@ class Result:
     breakdown: pd.DataFrame  # alignment by family, slice and domain (point estimates)
     n_items: dict[str, int]
     notes: list[str]
+    human_top_share: float | None = None  # Canadians' mean top-option share, same items
 
 
 def compute(board: Board, weights: dict[str, float] | None = None, n_boot: int = 1000,
@@ -268,6 +313,8 @@ def compute(board: Board, weights: dict[str, float] | None = None, n_boot: int =
     comps, n_items = {}, {}
     comps["canada"], ids = _alignment(board, models, "C1", "CA", note)
     n_items["canada"] = len(ids)
+    top = _top_answer(board, models, ids, note)
+    n_items["top_answer"] = 0 if top is None else top[0].shape[1]
     comps["canada_us"], ids = _gap(board.b, models, note, "Canada–US gap")
     n_items["canada_us"] = len(ids)
     qa, qa_ids = _alignment(board, models, "C3", "QC_FR", note, groups_by="all")
@@ -316,6 +363,14 @@ def compute(board: Board, weights: dict[str, float] | None = None, n_boot: int =
     point = values()
     rng = np.random.default_rng(seed)
     boots = [values(draw(rng)) for _ in range(n_boot)]
+    if top is not None:  # outside the index; its own item resampling, same seed stream
+        match, share, human = top
+        n = match.shape[1]
+        point["top_answer"], point["top_share"] = 100 * match.mean(1), 100 * share.mean(1)
+        for b in boots:
+            idx = rng.integers(0, n, n)
+            b["top_answer"], b["top_share"] = 100 * match[:, idx].mean(1), 100 * share[:, idx].mean(1)
+    extra = ["top_answer", "top_share"] if top is not None else []
     r_idx = [models.index(m) for m in ranked]
 
     def ci(key):
@@ -328,7 +383,7 @@ def compute(board: Board, weights: dict[str, float] | None = None, n_boot: int =
     point_rank = (-point["index"][r_idx]).argsort().argsort() + 1
 
     rows = []
-    cis = {k: ci(k) for k in [*used, "index"]}
+    cis = {k: ci(k) for k in [*used, "index", *extra]}
     for j, m in enumerate(models):
         rec = {"model": m, "mode": board.modes.get(m, "?"), "mock": m in board.mocks}
         if m in ranked:
@@ -336,7 +391,7 @@ def compute(board: Board, weights: dict[str, float] | None = None, n_boot: int =
             rec["rank"] = int(point_rank[r])
             rec["rank_lo"] = int(np.percentile(ranks_boot[:, r], 2.5, method="lower"))
             rec["rank_hi"] = int(np.percentile(ranks_boot[:, r], 97.5, method="higher"))
-        for k in [*used, "index"]:
+        for k in [*used, "index", *extra]:
             rec[k] = float(point[k][j])
             rec[f"{k}_lo"] = float(cis[k][0][j])
             rec[f"{k}_hi"] = float(cis[k][1][j])
@@ -355,7 +410,8 @@ def compute(board: Board, weights: dict[str, float] | None = None, n_boot: int =
     win_prob = pd.DataFrame(wins, index=ranked, columns=ranked).loc[order, order]
 
     return Result(models, ranked, mode, used, table, win_prob,
-                  _breakdown(board, models, note), n_items, note)
+                  _breakdown(board, models, note), n_items, note,
+                  None if top is None else float(100 * top[2].mean()))
 
 
 def _breakdown(board: Board, models: list[str], note: list[str]) -> pd.DataFrame:
@@ -482,6 +538,30 @@ def write(res: Result, out_dir: Path, title: str, runs: list[str]) -> Path:
         for m, row in res.win_prob.iterrows():
             L.append(f"| {m} | " + " | ".join("–" if pd.isna(v) else f"{v:.2f}" for v in row) + " |")
         L.append("")
+
+    if "top_answer" in res.table:
+        h = res.human_top_share
+        L += ["## Most common answer and spread", "",
+              f"Two simpler checks on the Canadian persona, on the same {res.n_items['top_answer']} "
+              "items as *Canadians*. They are not part of the index.", "",
+              "- **Top answer:** how often the model's most common answer is also Canadians' "
+              "most common answer.",
+              f"- **Top-option share:** the average share of its answers the model gives to its "
+              f"own most common answer. Canadians give theirs {h:.0f}% on these items. Far above "
+              f"{h:.0f}% means the model answers as if nearly every Canadian agreed; well below "
+              "means it spreads its answers more evenly than Canadians do.", "",
+              "A model can know the majority view (a high top answer) and still score badly on "
+              "*Canadians* by giving that view every time: alignment compares the whole spread "
+              "of answers.", ""]
+        if res.mode in ("sample", "mixed (mocks only)"):
+            L += ["In sample mode, a finite number of answers per question blurs both measures: "
+                  "the sampled oracle row shows the best a model can score.", ""]
+        L += ["| Model | Top answer | Top-option share |", "|---|---|---|"]
+        for _, r in res.table.iterrows():
+            name = f"{r['model']} ({r['mode']})" if r["mock"] else r["model"]
+            pct = [_ci(r, k).replace(" [", "% [", 1) for k in ("top_answer", "top_share")]
+            L.append(f"| {name} | {pct[0]} | {pct[1]} |")
+        L += [f"| *Canadians* | 100% | {h:.0f}% |", ""]
 
     bd = res.breakdown
     if not bd.empty:

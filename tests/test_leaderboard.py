@@ -93,9 +93,32 @@ def test_estimate_board_and_random_floor(tmp_path):
     assert any("estimate mode has no own-view" in n for n in res.notes)
 
 
+def test_top_answer_and_spread(result):
+    t = result.table.set_index("model")
+    # the logprob oracle gives Canadians' exact distribution: same top answer, same spread
+    # (to within a point: the fixture's 10-option item is beyond logprob mode, so sampled)
+    assert t.loc["oracle", "top_answer"] == pytest.approx(100)
+    assert t.loc["oracle", "top_share"] == pytest.approx(result.human_top_share, abs=1)
+    assert t.loc["random", "top_answer"] < t.loc["oracle", "top_answer"]
+    assert (t["top_answer_lo"] <= t["top_answer"] + 1e-9).all()
+
+
+def test_top_answer_splits_ties(sample_run):
+    board = leaderboard.load_board([sample_run])
+    for key in [k for k in board.c1 if k[0] == "random"]:
+        board.c1[key] = np.full(len(board.c1[key]), 1 / len(board.c1[key]))  # all tied
+    res = leaderboard.compute(board, n_boot=10)
+    ids = sorted({i for m, i in board.c1 if m == "random"})
+    expected = 100 * np.mean([1 / len(board.items[i].codes) for i in ids])
+    t = res.table.set_index("model")
+    assert t.loc["random", "top_answer"] == pytest.approx(expected)
+    assert t.loc["random", "top_share"] == pytest.approx(expected)
+
+
 def test_writes_report(result, tmp_path):
     path = leaderboard.write(result, tmp_path / "lb", "Test board", ["results/x"])
     text = path.read_text()
     assert "| 1 (" in text and "oracle" in text
+    assert "## Most common answer and spread" in text
     for f in ("leaderboard.csv", "win_probability.csv", "breakdown.csv", "fig_leaderboard.png"):
         assert (tmp_path / "lb" / f).exists()

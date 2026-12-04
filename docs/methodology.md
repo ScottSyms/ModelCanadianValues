@@ -129,7 +129,7 @@ Rank intervals that overlap mean the data cannot separate those models.
 
 Mock models appear as reference rows and are not ranked.
 
-**Sampling noise lowers the ceiling in sample mode.** Sampling noise inflates gap error. With 30 samples per prompt, even the oracle scores only about 40 on Canada–US differences and about 80 on own view (`results/allmock`). Models are compared fairly only when they have the same number of samples, and the sampled oracle row shows the practical ceiling. Logprob and estimate modes have no sampling noise of their own.
+**Sampling noise lowers the ceiling in sample mode.** Sampling noise inflates gap error. With 30 samples per prompt, even the oracle scores only about 40 on Canada–US differences and about 80 on own view (`results/allmock`). With the 20 samples of `configs/panel-sample.yaml` it scores about 7 on Canada–US differences, with an interval from about −50 to 40, and about 70 on own view: at that sample size the Canada–US component mostly adds noise to the index. Models are compared fairly only when they have the same number of samples, and the sampled oracle row shows the practical ceiling. Logprob and estimate modes have no sampling noise of their own.
 
 **Breakdowns and memorisation.** The board also reports alignment by survey family and by topic, split by where the figures came from:
 
@@ -137,6 +137,13 @@ Mock models appear as reference rows and are not ranked.
 - **Computed here from microdata:** GSS, CES and COT. These were never published in this form.
 
 Surveys differ in difficulty, so compare models with each other within a row, not one row with another. A model that is ahead on published tables but not on microdata-derived figures may be recalling numbers rather than modelling Canadians.
+
+**Top answer and spread.** Alignment blends two abilities: knowing which answer is most common among Canadians, and spreading answers the way Canadians do. The board separates them on the Canadian-persona items, outside the index:
+
+- **Top answer:** the share of items where the model's most common answer (its largest share, in estimate and logprob modes) is Canadians' most common answer. When the model ties several options for first, the credit is split between them.
+- **Top-option share:** the mean share the model gives its own most common answer, shown next to Canadians' mean share on the same items.
+
+Both come with paired bootstrap intervals. The first panel shows why they matter. In sample mode, Inkling-2-Mini, which reasons before every answer, matched Canadians' most common answer about as often as the sampled oracle (61% vs 64%). But it gave that answer 88% of the time, where Canadians give theirs 46%, so its alignment was close to random and it ranked last. In estimate mode, where it states the spread directly, it ranked first. A model with a high top answer and a very high top-option share knows the majority view but answers as if every Canadian agreed.
 
 ## 8. Threats to validity
 

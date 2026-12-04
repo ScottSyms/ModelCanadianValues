@@ -134,7 +134,7 @@ To compare models, `canvals leaderboard` combines a model's scores into one **Ca
 - how well it knows Quebec francophones
 - in sample mode, whether its own view sits closer to Canadians or to Americans
 
-Every model is scored on the same questions. The uncertainty is computed on those shared questions, so the board can say how confident a ranking is, for example "rank 2, could be 1 to 3" or "model A beats model B in 97% of resamples". Estimate-mode and sample-mode models are never ranked together. The board also shows each model's results by survey and by topic. It compares figures that were published as tables, which a model may have memorised, with figures computed here from raw survey data, which it cannot have seen in that form. See section 7 of the [methodology](methodology.md).
+Every model is scored on the same questions. The uncertainty is computed on those shared questions, so the board can say how confident a ranking is, for example "rank 2, could be 1 to 3" or "model A beats model B in 97% of resamples". Estimate-mode and sample-mode models are never ranked together. The board also shows each model's results by survey and by topic. It compares figures that were published as tables, which a model may have memorised, with figures computed here from raw survey data, which it cannot have seen in that form. Two simpler checks sit beside the index: how often the model's most common answer is Canadians' most common answer, and how much of its answers go to that one option. A model can know the majority view and still score badly by giving it every time. See section 7 of the [methodology](methodology.md).
 
 ## Running it
 

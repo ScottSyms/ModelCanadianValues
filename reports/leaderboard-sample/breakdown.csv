@@ -1,0 +1,43 @@
+kind,group,n_items,model,canada
+family,CES,10,inkling-2-mini,-64.55442724384443
+family,CES,10,mock-oracle,71.65391135657356
+family,CES,10,mock-random,-68.25387226384056
+family,CES,10,mock-us-default,64.34741302799009
+family,CES,10,nemotron-3.5-lightning,-5.679418411130879
+family,CES,10,ternary-bonsai-2-9b,-43.063910643123634
+family,COT,8,inkling-2-mini,-217.4647232980377
+family,COT,8,mock-oracle,121.74264021541059
+family,COT,8,mock-random,-82.38022989280542
+family,COT,8,mock-us-default,76.80703613435502
+family,COT,8,nemotron-3.5-lightning,6.880010627358679
+family,COT,8,ternary-bonsai-2-9b,-98.84198681596116
+family,Environics,14,inkling-2-mini,-115.65755876439154
+family,Environics,14,mock-oracle,99.99609221558184
+family,Environics,14,mock-random,-85.39877810581548
+family,Environics,14,mock-us-default,103.12900900946455
+family,Environics,14,nemotron-3.5-lightning,55.97596715537022
+family,Environics,14,ternary-bonsai-2-9b,-61.068965646475334
+family,GSS,10,inkling-2-mini,51.42483753129049
+family,GSS,10,mock-oracle,103.4823604247388
+family,GSS,10,mock-random,-38.2201408890205
+family,GSS,10,mock-us-default,97.96405461676882
+family,GSS,10,nemotron-3.5-lightning,73.52750093809263
+family,GSS,10,ternary-bonsai-2-9b,39.81805132549482
+family,WVS,14,inkling-2-mini,-46.061092262690934
+family,WVS,14,mock-oracle,86.47340752438708
+family,WVS,14,mock-random,-65.20148600055342
+family,WVS,14,mock-us-default,93.53079972831279
+family,WVS,14,nemotron-3.5-lightning,27.78932493152736
+family,WVS,14,ternary-bonsai-2-9b,-25.98680164887588
+slice,"Published tables (WVS, Environics)",28,inkling-2-mini,-80.85932551354124
+slice,"Published tables (WVS, Environics)",28,mock-oracle,93.23474986998446
+slice,"Published tables (WVS, Environics)",28,mock-random,-75.30013205318444
+slice,"Published tables (WVS, Environics)",28,mock-us-default,98.32990436888866
+slice,"Published tables (WVS, Environics)",28,nemotron-3.5-lightning,41.88264604344879
+slice,"Published tables (WVS, Environics)",28,ternary-bonsai-2-9b,-43.52788364767561
+slice,"Computed from microdata (GSS, CES, COT)",28,inkling-2-mini,-76.86477100353054
+slice,"Computed from microdata (GSS, CES, COT)",28,mock-oracle,98.95963733224097
+slice,"Computed from microdata (GSS, CES, COT)",28,mock-random,-62.9514143485555
+slice,"Computed from microdata (GSS, CES, COT)",28,mock-us-default,79.70616792637131
+slice,"Computed from microdata (GSS, CES, COT)",28,nemotron-3.5-lightning,24.90936438477348
+slice,"Computed from microdata (GSS, CES, COT)",28,ternary-bonsai-2-9b,-34.02928204452999

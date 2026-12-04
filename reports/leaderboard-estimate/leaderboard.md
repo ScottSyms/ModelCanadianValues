@@ -1,5 +1,5 @@
 # Canadian Values Index, knowledge (estimate mode)
-_Generated 2026-12-03 by canvals._
+_Generated 2026-12-04 by canvals._
 
 - **Mode:** estimate. Estimate-mode and sample-mode results are never pooled; each mode gets its own leaderboard.
 - **Runs:** `results/panel-estimate`, `results/panel-estimate-nemotron`, `results/panel-estimate-bonsai`
@@ -28,6 +28,24 @@ The probability that the row model's index is higher than the column model's ind
 | inkling-2-mini | – | 1.00 | 1.00 |
 | nemotron-3.5-lightning | 0.00 | – | 0.81 |
 | ternary-bonsai-2-9b | 0.00 | 0.19 | – |
+
+## Most common answer and spread
+
+Two simpler checks on the Canadian persona, on the same 256 items as *Canadians*. They are not part of the index.
+
+- **Top answer:** how often the model's most common answer is also Canadians' most common answer.
+- **Top-option share:** the average share of its answers the model gives to its own most common answer. Canadians give theirs 47% on these items. Far above 47% means the model answers as if nearly every Canadian agreed; well below means it spreads its answers more evenly than Canadians do.
+
+A model can know the majority view (a high top answer) and still score badly on *Canadians* by giving that view every time: alignment compares the whole spread of answers.
+
+| Model | Top answer | Top-option share |
+|---|---|---|
+| inkling-2-mini | 53% [48, 59] | 47% [46, 49] |
+| nemotron-3.5-lightning | 46% [40, 52] | 46% [44, 48] |
+| ternary-bonsai-2-9b | 34% [28, 40] | 41% [39, 43] |
+| mock-oracle (estimate) | 99% [98, 100] | 47% [45, 49] |
+| mock-random (estimate) | 32% [27, 38] | 53% [51, 55] |
+| *Canadians* | 100% | 47% |
 
 ## Where each model does well or badly
 

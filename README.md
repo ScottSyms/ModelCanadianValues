@@ -58,7 +58,7 @@ The leaderboard combines these into one 0–100 index per model:
 - Quebec francophones
 - Own view: sample and logprob modes only
 
-It also gives paired bootstrap intervals, rank intervals and the probability that each model beats each other model. The Canadians component is broken down by survey family, by topic, and by whether the figures were published or computed from microdata (a memorisation check). A board ranks models of one mode only. `configs/leaderboard.yaml` ranks the existing Inkling-2-Mini estimate runs. See [docs/methodology.md](docs/methodology.md#7-ranking-models-the-canadian-values-index).
+It also gives paired bootstrap intervals, rank intervals and the probability that each model beats each other model. The Canadians component is broken down by survey family, by topic, and by whether the figures were published or computed from microdata (a memorisation check). Beside the index, it shows how often each model's most common answer matches Canadians' and how much of its answers go to that option, which separates knowing the majority view from reproducing the spread of opinion. A board ranks models of one mode only. `configs/leaderboard.yaml` ranks the existing Inkling-2-Mini estimate runs. See [docs/methodology.md](docs/methodology.md#7-ranking-models-the-canadian-values-index).
 
 ## Executive brief (PDF, English and French)
 

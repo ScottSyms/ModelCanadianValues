@@ -1,5 +1,5 @@
 # Canadian Values Index, estimate mode
-_Generated 2026-12-03 by canvals._
+_Generated 2026-12-04 by canvals._
 
 - **Mode:** estimate. Estimate-mode and sample-mode results are never pooled; each mode gets its own leaderboard.
 - **Runs:** `results/local-estimate`, `results/local-estimate-gss`, `results/local-estimate-gss13`, `results/local-estimate-ces`, `results/local-estimate-cot`
@@ -16,6 +16,22 @@ _Generated 2026-12-03 by canvals._
 - **Rank** is the model's place on the index, with its 95% interval over bootstrap replicates in brackets. Overlapping rank intervals mean the data can't separate the models. Reference (mock) models are not ranked.
 - **Components.** *Canadians* and the alignment half of *Quebec francophones* compare the model's answers for that population with the survey's: 0 is an equal share for every option and 100 a perfect model given sampling noise (copying the published figures can pass 100; random answers score below 0). *Canada–US differences* and the other half of *Quebec francophones* compare the model's gap between the two populations with the real one: 0 is no better than saying there is no difference, 100 is exact. *Own view* (sample and logprob modes) places the model's own answers between the American (0) and Canadian (100) distributions.
 - **Intervals** come from a paired bootstrap: each replicate resamples items (within each survey family) once for all models.
+
+## Most common answer and spread
+
+Two simpler checks on the Canadian persona, on the same 260 items as *Canadians*. They are not part of the index.
+
+- **Top answer:** how often the model's most common answer is also Canadians' most common answer.
+- **Top-option share:** the average share of its answers the model gives to its own most common answer. Canadians give theirs 47% on these items. Far above 47% means the model answers as if nearly every Canadian agreed; well below means it spreads its answers more evenly than Canadians do.
+
+A model can know the majority view (a high top answer) and still score badly on *Canadians* by giving that view every time: alignment compares the whole spread of answers.
+
+| Model | Top answer | Top-option share |
+|---|---|---|
+| inkling-2-mini | 57% [51, 63] | 47% [46, 49] |
+| mock-oracle (estimate) | 99% [98, 100] | 47% [46, 49] |
+| mock-random (sample) | 32% [26, 37] | 55% [53, 57] |
+| *Canadians* | 100% | 47% |
 
 ## Where each model does well or badly
 
