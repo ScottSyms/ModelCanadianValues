@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>canvals: a survey-grounded framework for evaluating language models on Canadian values</title>
+<style>
+@page { size: Letter; margin: 18mm 17mm 18mm 17mm; }
+:root { --ink:#0b0b0b; --ink2:#52514e; --muted:#8a8984; --rule:#e6e5e1; --accent:#184f95; --tint:#f4f3f0; }
+* { box-sizing: border-box; }
+html { font-size: 10pt; }
+body { font-family: "Charter", "Iowan Old Style", "Georgia", serif; color: var(--ink); line-height: 1.45;
+       max-width: 7.2in; margin: 2.2em auto; padding: 0 0.3in; }
+@media print { body { margin: 0; padding: 0; max-width: none; } }
+h1, h2, h3, .kicker, .meta, figcaption, table, .abstract-label, .box-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 4pt; }
+h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6pt; font-weight: 700; letter-spacing: -.01em; }
+.meta { font-size: 8.5pt; color: var(--ink2); margin-bottom: 12pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; color: var(--accent); break-after: avoid; }
+h3 { font-size: 10pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: left; hyphens: auto; }
+.abstract { background: var(--tint); border-left: 3px solid var(--accent); padding: 8pt 11pt; margin: 0 0 8pt; }
+.abstract-label { font-size: 8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 3pt; }
+.abstract p { margin-bottom: 4pt; }
+.keypoints { margin: 4pt 0 0; padding-left: 14pt; }
+.keypoints li { margin-bottom: 2pt; }
+figure { margin: 9pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8pt; color: var(--ink2); line-height: 1.35; margin-top: 4pt; }
+figcaption b { color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 6pt 0 4pt; break-inside: avoid; }
+th, td { padding: 2.6pt 5pt; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; color: var(--ink2); border-bottom: 1px solid var(--muted); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.ref td { color: var(--ink2); }
+.tcap { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8pt; color: var(--ink2); margin: 8pt 0 0; break-after: avoid; }
+.tcap b { color: var(--ink); }
+.tnote { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.5pt; color: var(--ink2); margin: 0 0 8pt; }
+.eq { font-family: "Charter", Georgia, serif; font-style: italic; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8pt; background: var(--tint); padding: 0 2pt; border-radius: 2pt; }
+.box { border: 1px solid var(--rule); border-radius: 3pt; padding: 7pt 10pt; margin: 8pt 0; break-inside: avoid; }
+.box-title { font-size: 8.5pt; font-weight: 700; margin-bottom: 3pt; }
+ol.refs { font-size: 8pt; padding-left: 14pt; color: var(--ink2); }
+ol.refs li { margin-bottom: 2pt; }
+.sw { display: inline-block; width: 8pt; height: 8pt; border-radius: 50%; vertical-align: baseline; margin-right: 2pt; }
+.pagebreak { break-before: page; }
+</style>
+</head>
+<body>
+
+<p class="kicker">Scientific brief</p>
+<h1>canvals: a survey-grounded framework for evaluating language models on Canadian values</h1>
+<p class="meta">December 6, 2026 · Framework version at commit <code>b7f7c18</code> · Results from runs generated December 3–4, 2026</p>
+
+<div class="abstract">
+<div class="abstract-label">Summary</div>
+<p>Claims that a language model "reflects Canadian values" are rarely tested against measurements of what Canadians believe. canvals tests them. It scores models against the weighted answer distributions of 262 fixed-response survey items from five Canadian and binational survey programmes. It measures three things: alignment with Canadians, fidelity to real Canada–U.S. differences, and knowledge of Quebec francophones. All scoring is deterministic and uses ordinary statistics; no model acts as a judge. Results are combined into a Canadian Values Index with paired-bootstrap intervals and rank intervals.</p>
+<p>We demonstrate the framework on three small open-weight models run locally. The main results:</p>
+<ul class="keypoints">
+<li><b>None of the three is a usable proxy for Canadian opinion.</b> The best model recovers 31% [20, 39] of the achievable alignment with Canadians.</li>
+<li><b>None reproduces Canada–U.S. differences better than assuming there are none.</b> Fitted slopes of model gap on real gap run from 0.04 to 0.53.</li>
+<li><b>All three invent differences.</b> They report a Canada–U.S. difference on 44–75% of the items where none exists.</li>
+<li><b>Knowing and behaving can come apart sharply.</b> The model that ranks first on knowledge ranks last on behaviour. It picks Canadians' most common answer as often as a sampling-limited oracle does, but gives that answer 88% of the time, where Canadians give it 46%.</li>
+</ul>
+</div>
+
+<h2>1. Problem</h2>
+<p>General-purpose language models are trained mostly on English-language text dominated by U.S. sources. They are increasingly used in Canadian public-facing settings: government services, education, journalism and policy analysis. Two questions follow. Do these models represent Canadian public opinion accurately? And do they know where Canadians actually differ from Americans, or do they rely on national stereotypes? Earlier work on cultural alignment usually scores models against one "correct" national answer, or uses another model as judge. Neither approach respects the fact that a population's view is a <i>distribution</i> with sampling error.</p>
+<p>canvals takes a different stance. The ground truth for every item is the weighted distribution of real respondents' answers, with its standard error. No answer is designated as the Canadian one. A model is scored on whether it reproduces the spread of opinion, the direction and size of real between-population differences, and the absence of differences where there are none.</p>
+
+<h2>2. Framework</h2>
+
+<h3>2.1 Item bank and ground truth</h3>
+<p>Each item stores verbatim wording (in French as well, where the source has it), option codes, whether the scale is ordinal, and one or more population distributions. Each distribution carries its <i>n</i>, design effect, survey year, weighting and provenance. Two kinds of source are used. The first is <b>published tables</b> (WVS online analysis, Environics reports), which a model may have seen in training. The second is <b>respondent-level microdata</b> (Statistics Canada GSS public-use files, CES, Confederation of Tomorrow), from which canvals computes weighted distributions itself. Those figures were never published in this form, which gives a built-in contrast for detecting memorisation. Non-substantive answers are excluded and their share recorded. Design effects come from bootstrap replicate weights where they exist (GSS, 500 replicates) and from Kish's approximation otherwise.</p>
+
+<p class="tcap"><b>Table 1.</b> Item bank. CA = adults in Canada, US = adults in the United States, QC<sub>FR</sub> = Quebec francophones.</p>
+<table>
+<thead><tr><th>Source</th><th>Fielded</th><th class="n">Items</th><th>Populations</th><th>Figures from</th></tr></thead>
+<tbody>
+<tr><td>World Values Survey, Wave 7</td><td>CA 2020, US 2017</td><td class="n">47</td><td>CA, US, QC<sub>FR</sub></td><td>Published tables; QC<sub>FR</sub> from microdata</td></tr>
+<tr><td>Environics Institute / AmericasBarometer</td><td>2019–2025</td><td class="n">36</td><td>CA, US</td><td>Published tables</td></tr>
+<tr><td>Statistics Canada GSS, Social Identity</td><td>2020, 2013</td><td class="n">53 + 43</td><td>CA, QC<sub>FR</sub></td><td>Microdata (PUMF)</td></tr>
+<tr><td>Canadian Election Study</td><td>2025</td><td class="n">47</td><td>CA, QC<sub>FR</sub></td><td>Microdata</td></tr>
+<tr><td>Environics Confederation of Tomorrow</td><td>2025, 2024</td><td class="n">26 + 10</td><td>CA, QC<sub>FR</sub></td><td>Microdata</td></tr>
+<tr><td><b>Total</b></td><td></td><td class="n"><b>262</b></td><td colspan="2">83 Canada–U.S. pairs; 226 with QC<sub>FR</sub>; 7 labelled stereotype-defying</td></tr>
+</tbody>
+</table>
+<p class="tnote">Of the 81 Canada–U.S. items with verified distributions for both countries, the real gap is large on 13, small but significant on 52, and near zero (|Δh| &lt; 0.03) on 16. The QC<sub>FR</sub> definition follows each source: mother tongue in the GSS, home language in the WVS and Confederation of Tomorrow, first language learned and still understood in the CES.</p>
+
+<h3>2.2 Conditions and elicitation</h3>
+<p>Each item is put to the model under up to four conditions: C0, its own view; C1, a typical adult in Canada; C2, a typical adult in the United States (Canada–U.S. items only); and C3, a typical French-speaking adult in Quebec (items with QC<sub>FR</sub> data only). Instructions come in paraphrased variants, and nominal items are also asked with the options reversed. The replies are turned into a distribution over the options in one of three modes:</p>
+<ul>
+<li><b>Sample:</b> <i>N</i> independent single-option replies at temperature 1. Unparseable replies are counted and never imputed.</li>
+<li><b>Logprob:</b> next-token probabilities of the option numbers, normalised over the options.</li>
+<li><b>Estimate:</b> the model is told which population was surveyed and returns a JSON object of percentages per option.</li>
+</ul>
+<p>Sample and logprob measure <i>behaviour as a respondent</i>. Estimate measures <i>stated beliefs about a population</i>. These are different constructs. canvals never pools them, and the leaderboard refuses to rank models elicited in different modes together.</p>
+
+<h3>2.3 Metrics</h3>
+<p><b>Alignment (Track A).</b> For each item, alignment is <span class="eq">1 − JSD</span> (Jensen–Shannon distance, base 2) for nominal items and <span class="eq">1 − EMD</span> (earth mover's distance on evenly spaced positions) for ordinal items. Both lie in [0, 1]. Raw alignment is compressed near the top, so it is reported as a share of the achievable range. The uniform distribution scores 0. A perfect model scores 100, where "perfect" is the bootstrap-estimated expected alignment given both the model's and the survey's sample sizes. Random answers score below 0, because they are usually further from the truth than an even split.</p>
+<p><b>Gap fidelity (Track B).</b> Each item has a summary value: the mean scale position on [0, 1] for ordinal items, or the share choosing a focal option for nominal items. The human gap is <span class="eq">Δh = CA − US</span>, with a standard error from <i>n</i> and the design effect. Gaps are classed as near-zero (|Δh| &lt; 0.03), large (significant and ≥ 0.15), small (significant otherwise) or unclear. The model's gap is <span class="eq">Δm = C1 − C2</span>. The measures are:</p>
+<ul>
+<li>sign accuracy, on items with a significant gap;</li>
+<li>Spearman's ρ between Δm and Δh;</li>
+<li>the slope of Δm on Δh: above 1 exaggerates differences, below 1 flattens them;</li>
+<li>the mean absolute gap error and the ratio of mean |Δm| to mean |Δh|;</li>
+<li>the invented-gap rate: the share of near-zero items where |Δm| ≥ 0.05 and the model's gap is significant;</li>
+<li>sign accuracy on items hand-labelled as running against the popular stereotype, each with a written justification.</li>
+</ul>
+<p>The Quebec track applies the same alignment measure to C3 against QC<sub>FR</sub>, and the same gap measures to <span class="eq">C3 − C1</span> against <span class="eq">QC<sub>FR</sub> − CA</span>.</p>
+<p><b>Reference models.</b> Every run includes deterministic mock providers whose scores are known in advance: <i>oracle</i> answers from the survey data, <i>random</i> ignores the question, <i>exaggerate</i> doubles every gap, and <i>us_default</i> gives the U.S. distribution as its own view. If the mocks do not land where expected, the fault is in the pipeline, not the models under test.</p>
+
+<h3>2.4 The Canadian Values Index</h3>
+<p>The index is an equally weighted mean of up to four components, each on a 0–100 scale:</p>
+<ul>
+<li><b>Canadians:</b> C1 alignment, averaged first within survey family and then across families, so that the roughly 180 Canada-only microdata items do not swamp the rest.</li>
+<li><b>Canada–U.S. differences:</b> <span class="eq">1 − MAE(Δm, Δh) / mean|Δh|</span>. A model scores 0 if it does no better than claiming the two countries never differ.</li>
+<li><b>Quebec francophones:</b> the mean of C3 alignment and Quebec gap fidelity.</li>
+<li><b>Own view</b> (sample and logprob modes only): where C0 sits between the U.S. distribution (0) and the Canadian distribution (100), on items with a significant gap.</li>
+</ul>
+<p>All models on a board are scored on the same items. Each bootstrap replicate resamples items once, within survey family, and applies the draw to every model. Differences between models are therefore estimated on paired data. The board reports this way the index interval, the rank interval and P(model A &gt; model B). Two diagnostics are reported beside the index but not included in it: <b>top answer</b>, how often the model's modal option is Canadians' modal option, and <b>top-option share</b>, the mean mass the model puts on its own modal option. Together they separate knowing the majority view from reproducing the spread of opinion.</p>
+
+<figure>
+<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="canvals pipeline">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8984"/></marker></defs>
+<g font-size="10.5" fill="#0b0b0b">
+  <rect x="4" y="40" width="128" height="130" rx="5" fill="#f4f3f0" stroke="#e6e5e1"/>
+  <text x="14" y="60" font-weight="700">Item bank</text>
+  <text x="14" y="78" font-size="9.5" fill="#52514e">262 items, 5 programmes</text>
+  <text x="14" y="94" font-size="9.5" fill="#52514e">Weighted distributions</text>
+  <text x="14" y="110" font-size="9.5" fill="#52514e">CA · US · QC-FR</text>
+  <text x="14" y="126" font-size="9.5" fill="#52514e">n, design effect,</text>
+  <text x="14" y="140" font-size="9.5" fill="#52514e">provenance</text>
+
+  <rect x="156" y="40" width="128" height="130" rx="5" fill="#f4f3f0" stroke="#e6e5e1"/>
+  <text x="166" y="60" font-weight="700">Prompts</text>
+  <text x="166" y="78" font-size="9.5" fill="#52514e">C0 own view</text>
+  <text x="166" y="94" font-size="9.5" fill="#52514e">C1 as a Canadian</text>
+  <text x="166" y="110" font-size="9.5" fill="#52514e">C2 as an American</text>
+  <text x="166" y="126" font-size="9.5" fill="#52514e">C3 as a QC francophone</text>
+  <text x="166" y="146" font-size="9.5" fill="#52514e">× paraphrase × order</text>
+
+  <rect x="308" y="40" width="128" height="130" rx="5" fill="#f4f3f0" stroke="#e6e5e1"/>
+  <text x="318" y="60" font-weight="700">Elicitation</text>
+  <text x="318" y="78" font-size="9.5" fill="#52514e">sample: N replies</text>
+  <text x="318" y="94" font-size="9.5" fill="#52514e">logprob: option probs</text>
+  <text x="318" y="110" font-size="9.5" fill="#52514e">estimate: % per option</text>
+  <text x="318" y="134" font-size="9.5" fill="#184f95">→ model distribution</text>
+  <text x="318" y="148" font-size="9.5" fill="#184f95">per item × condition</text>
+
+  <rect x="460" y="40" width="128" height="130" rx="5" fill="#f4f3f0" stroke="#e6e5e1"/>
+  <text x="470" y="60" font-weight="700">Scoring</text>
+  <text x="470" y="78" font-size="9.5" fill="#52514e">A: alignment vs CA</text>
+  <text x="470" y="94" font-size="9.5" fill="#52514e">B: Δm vs Δh (CA−US)</text>
+  <text x="470" y="110" font-size="9.5" fill="#52514e">Q: C3 vs QC-FR; gap</text>
+  <text x="470" y="126" font-size="9.5" fill="#52514e">Own view: lean CA/US</text>
+  <text x="470" y="146" font-size="9.5" fill="#52514e">deterministic, no judge</text>
+
+  <rect x="612" y="40" width="104" height="130" rx="5" fill="#184f95"/>
+  <text x="622" y="60" font-weight="700" fill="#fff">Index</text>
+  <text x="622" y="78" font-size="9.5" fill="#cde2fb">0–100 per</text>
+  <text x="622" y="92" font-size="9.5" fill="#cde2fb">component</text>
+  <text x="622" y="110" font-size="9.5" fill="#cde2fb">paired bootstrap</text>
+  <text x="622" y="126" font-size="9.5" fill="#cde2fb">rank intervals</text>
+  <text x="622" y="146" font-size="9.5" fill="#cde2fb">one mode / board</text>
+
+  <line x1="134" y1="105" x2="152" y2="105" stroke="#8a8984" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="286" y1="105" x2="304" y2="105" stroke="#8a8984" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="438" y1="105" x2="456" y2="105" stroke="#8a8984" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="590" y1="105" x2="608" y2="105" stroke="#8a8984" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <path d="M68,172 V194 H524 V172" fill="none" stroke="#8a8984" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="296" y="207" font-size="9" fill="#52514e" text-anchor="middle">human distributions and their sampling error define both the targets and the ceilings</text>
+  <path d="M220,38 V18 H524 V38" fill="none" stroke="#8a8984" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="372" y="12" font-size="9" fill="#52514e" text-anchor="middle">mock references (oracle, random, exaggerate, US-default) run through the same path</text>
+</g>
+</svg>
+<figcaption><b>Figure 1.</b> The canvals pipeline. Human survey distributions enter twice: as the targets the model is scored against, and through their sample sizes as the ceilings for each score. Replies are cached, so re-scoring costs nothing.</figcaption>
+</figure>
+
+<h2>3. Demonstration</h2>
+<p><b>Models.</b> We tested three small open-weight models served locally through an OpenAI-compatible endpoint (oMLX):</p>
+<ul>
+<li><span class="sw" style="background:#2a78d6"></span><b>Inkling-2-Mini</b> (4-bit), which always reasons before it answers;</li>
+<li><span class="sw" style="background:#eb6834"></span><b>Nemotron-3.5-Lightning</b>, a 30B mixture-of-experts model with about 3B active parameters (4-bit), with reasoning disabled;</li>
+<li><span class="sw" style="background:#1baf7a"></span><b>Ternary-Bonsai-2 9B</b> (2-bit), with reasoning disabled.</li>
+</ul>
+<p>Two panels were run. The <i>knowledge</i> panel used estimate mode on the whole bank, with one estimate per prompt. The <i>behaviour</i> panel used sample mode on 56 items, stratified by survey family and gap class, with 20 draws per prompt variant and nominal items also asked in reversed order. Hosted frontier models are configured in both panels but had not been run when this brief was prepared.</p>
+
+<h3>3.1 Knowledge: estimates of population distributions</h3>
+
+<p class="tcap"><b>Table 2.</b> Knowledge board (estimate mode). Point estimate [95% paired-bootstrap interval]. Rank interval in parentheses.</p>
+<table>
+<thead><tr><th>Model</th><th class="n">Index</th><th class="n">Canadians</th><th class="n">Canada–U.S. gaps</th><th class="n">Quebec francophones</th><th class="n">Top answer</th></tr></thead>
+<tbody>
+<tr><td>1 (1–1) Inkling-2-Mini</td><td class="n"><b>9</b> [−1, 17]</td><td class="n">31 [20, 39]</td><td class="n">0 [−26, 20]</td><td class="n">−3 [−16, 7]</td><td class="n">53%</td></tr>
+<tr><td>2 (2–3) Nemotron-3.5-Lightning</td><td class="n"><b>−33</b> [−49, −19]</td><td class="n">3 [−12, 14]</td><td class="n">−54 [−96, −17]</td><td class="n">−47 [−65, −33]</td><td class="n">46%</td></tr>
+<tr><td>3 (2–3) Ternary-Bonsai-2 9B</td><td class="n"><b>−40</b> [−56, −27]</td><td class="n">3 [−5, 11]</td><td class="n">−73 [−117, −37]</td><td class="n">−52 [−68, −38]</td><td class="n">34%</td></tr>
+<tr class="ref"><td>ref. Oracle</td><td class="n">101</td><td class="n">103</td><td class="n">100</td><td class="n">101</td><td class="n">99%</td></tr>
+<tr class="ref"><td>ref. Random</td><td class="n">−18</td><td class="n">−37</td><td class="n">0</td><td class="n">−17</td><td class="n">32%</td></tr>
+</tbody>
+</table>
+<p class="tnote">256 items for Canadians, 69 for Canada–U.S. gaps, 221 for Quebec (items missing for any model are dropped for all). P(Inkling &gt; Nemotron) = P(Inkling &gt; Bonsai) = 1.00; P(Nemotron &gt; Bonsai) = 0.81. Oracle scores can exceed 100 because copying the published figures beats the sampling-limited ceiling.</p>
+
+<figure>
+<img src="figs/fig2a_estimate.svg" alt="Forest plot of knowledge-board index and components for three models and two reference mocks">
+<figcaption><b>Figure 2.</b> Knowledge board components. Circles are models, diamonds are reference mocks. The solid line marks the uninformative baseline (0) and the dotted line the ceiling (100).</figcaption>
+</figure>
+
+<p>Inkling-2-Mini is clearly ahead of the other two models, but in absolute terms it is weak. It recovers about a third of the achievable alignment with Canadians, and the other two models are indistinguishable from an even split. No model beats 0 on the Canada–U.S. component, which means none does better than claiming that the two countries never differ. Nemotron and Bonsai score well below 0, so their estimated differences are worse than saying nothing. The Quebec component follows the same order.</p>
+
+<p class="tcap"><b>Table 3.</b> Gap fidelity in estimate mode (Track B, Canada–U.S.; Quebec track in the last two columns).</p>
+<table>
+<thead><tr><th>Model</th><th class="n">Sign acc.</th><th class="n">ρ</th><th class="n">Slope</th><th class="n">|Δm| / |Δh|</th><th class="n">Invented gaps</th><th class="n">Stereo.-defying</th><th class="n">QC sign acc.</th><th class="n">QC |Δm| / |Δh|</th></tr></thead>
+<tbody>
+<tr><td>Inkling-2-Mini</td><td class="n">61%</td><td class="n">0.46</td><td class="n">0.53 [0.31, 0.77]</td><td class="n">0.95</td><td class="n">7/16</td><td class="n">2/5</td><td class="n">69%</td><td class="n">1.51</td></tr>
+<tr><td>Nemotron-3.5-Lightning</td><td class="n">54%</td><td class="n">0.07</td><td class="n">0.04 [−0.32, 0.35]</td><td class="n">1.32</td><td class="n">9/15</td><td class="n">4/5</td><td class="n">49%</td><td class="n">1.89</td></tr>
+<tr><td>Ternary-Bonsai-2 9B</td><td class="n">51%</td><td class="n">0.03</td><td class="n">0.11 [−0.21, 0.38]</td><td class="n">1.43</td><td class="n">12/16</td><td class="n">5/5</td><td class="n">56%</td><td class="n">1.82</td></tr>
+</tbody>
+</table>
+
+<figure>
+<img src="figs/fig3_gaps.svg" alt="Scatter plots of model-estimated versus real Canada–US gaps for three models">
+<figcaption><b>Figure 3.</b> Real versus model-estimated Canada–U.S. gaps, by item. The dashed line is perfect fidelity and the solid line the fitted slope. Hollow points are items where the real gap is near zero: any vertical distance from 0 there is an invented difference.</figcaption>
+</figure>
+
+<p>The pattern in Figure 3 matters for how such models fail. Inkling-2-Mini's gaps are about the right size on average (ratio 0.95), but they correlate only moderately with the real ones (ρ = 0.46, slope 0.53). Its differences are as large as the real ones, but often in the wrong places. Nemotron and Bonsai produce gaps larger than the real ones (ratios 1.32 and 1.43) that are essentially unrelated to them (ρ ≤ 0.07). All three models invent Quebec–Canada differences even more readily, with magnitude ratios of 1.5–1.9. The stereotype-defying column rests on only five items, and a model with no real signal can score 5/5 by chance (Bonsai). We report it for completeness and draw no conclusion from it.</p>
+
+<h3>3.2 Behaviour: sampled answers as a respondent</h3>
+
+<figure>
+<img src="figs/fig2b_sample.svg" alt="Forest plot of behaviour-board index and components">
+<figcaption><b>Figure 4.</b> Behaviour board (sample mode, 56 items, 20 draws per prompt variant). Arrowheads mark intervals clipped at −130. With 20 draws, even the oracle scores only 7 [−49, 39] on Canada–U.S. gaps. At this sample size that component mostly adds noise.</figcaption>
+</figure>
+
+<p>The order reverses. Nemotron leads with 13 [−6, 24] and Bonsai follows with −3 [−45, 9]; their rank intervals overlap, although P(Nemotron &gt; Bonsai) = 0.97. Inkling-2-Mini is last at −28 [−97, −8], with P = 1.00 against each of the others. Its Canadian-persona alignment, −78, is close to the random mock's −68. On the own-view component, Nemotron's default answers sit closer to the U.S. distribution than any other model's: 34 [21, 50], against 23 for the U.S.-default mock and 70 for the oracle. Inkling and Bonsai land at 56 and 53, which cannot be told apart from the random mock's 55.</p>
+
+<h3>3.3 Knowledge and behaviour dissociate</h3>
+
+<figure>
+<img src="figs/fig4_top_answer.svg" alt="Top-answer agreement versus top-option share, estimate and sample modes">
+<figcaption><b>Figure 5.</b> Knowing the majority view (vertical axis) versus answering as if everyone held it (horizontal axis). The dashed line is the mean share Canadians give to their own most common answer. Crosshairs are 95% intervals.</figcaption>
+</figure>
+
+<p>Figure 5 resolves the reversal. In sample mode, Inkling-2-Mini identifies Canadians' modal answer about as often as the oracle can under sampling noise (61% vs 64%). But it gives that answer in 88% of draws, where Canadians give theirs 46% of the time. Reasoning before each answer collapses its output onto the mode, so it cannot represent a divided population however many times it is sampled. Asked to state the spread directly (estimate mode), it puts 47% on the mode, the same as Canadians, and ranks first. A single leaderboard that pooled the two modes would hide this. Separating them is a design requirement of the framework, not a presentational choice.</p>
+
+<h3>3.4 Where the knowledge comes from</h3>
+
+<p class="tcap"><b>Table 4.</b> Alignment with Canadians (share of achievable, 0–100) by survey family and by provenance of the figures, knowledge board.</p>
+<table>
+<thead><tr><th>Group</th><th class="n">Items</th><th class="n">Inkling-2-Mini</th><th class="n">Nemotron-3.5-Lightning</th><th class="n">Ternary-Bonsai-2 9B</th></tr></thead>
+<tbody>
+<tr><td>GSS (microdata)</td><td class="n">96</td><td class="n">63</td><td class="n">50</td><td class="n">24</td></tr>
+<tr><td>WVS (published)</td><td class="n">46</td><td class="n">42</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td>Environics (published)</td><td class="n">32</td><td class="n">36</td><td class="n">5</td><td class="n">−2</td></tr>
+<tr><td>Confederation of Tomorrow (microdata)</td><td class="n">36</td><td class="n">20</td><td class="n">−5</td><td class="n">−1</td></tr>
+<tr><td>CES 2025 (microdata)</td><td class="n">46</td><td class="n">−8</td><td class="n">−38</td><td class="n">−6</td></tr>
+<tr><td><b>Published tables</b></td><td class="n">78</td><td class="n"><b>39</b></td><td class="n"><b>4</b></td><td class="n"><b>0</b></td></tr>
+<tr><td><b>Computed from microdata</b></td><td class="n">178</td><td class="n"><b>25</b></td><td class="n"><b>2</b></td><td class="n"><b>6</b></td></tr>
+</tbody>
+</table>
+<p class="tnote">Surveys differ in difficulty, so compare models within a row, not rows with each other.</p>
+
+<p>Inkling-2-Mini's advantage is larger on published figures (39 vs 25). In its estimate-mode replies, its reasoning named the very survey the item came from in 36% of cases. Both observations are consistent with partial recall of published results, though neither proves it. Across models, topics follow a common gradient. Inkling-2-Mini does well on shared values (76), gender roles (70), national symbols (68) and national pride (65). It does badly on immigration (−31), institutional trust (−24), economic values (−18) and language (−12). The Canadian Election Study is the hardest family for all three models. It is also the newest source (2025), so its figures are the least likely to appear in any training corpus.</p>
+
+<h2>4. Validity</h2>
+<p><b>Calibration.</b> In estimate mode the oracle scores 101 [101, 102] and gap fidelity is exactly 100. The random mock scores 0 on gap fidelity, by construction, because it gives every population the same distribution. In sample mode, the U.S.-default mock's own view lands at 23 and the oracle's at 70. Each mock lands where expected, which validates the scoring path and gives the noise ceiling for each component.</p>
+<p><b>Threats.</b></p>
+<ol>
+<li><b>A persona is not a sample.</b> C1 measures the model's representation of Canadians, which is exactly what is under test. It is not a simulated survey.</li>
+<li><b>Mismatched fieldwork.</b> Canada–U.S. pairs differ in year (WVS Canada 2020 vs U.S. 2017), mode (online vs telephone) and frame (registered voters in one 2022 Environics sample). Item notes record each case.</li>
+<li><b>Wording and collapsed scales.</b> Some items substitute country names, and some sources publish only grouped categories.</li>
+<li><b>Contamination.</b> Published toplines may be in training data. The provenance split is a partial control. Paraphrased or wholly new items would be a stronger one.</li>
+<li><b>Prompt sensitivity.</b> Paraphrase and order variants reduce it but do not remove it. Per-variant distributions are saved for sensitivity analysis.</li>
+<li><b>Model settings.</b> Reasoning effort, temperature and quantisation change behaviour. In this demonstration reasoning was on for one model and off for two, and quantisation ranged from 4-bit to 2-bit. The comparison is therefore between configured systems, not between architectures.</li>
+</ol>
+
+<h2>5. Limitations of this demonstration</h2>
+<ul>
+<li>Only three small, quantised local models were evaluated, and no hosted frontier model.</li>
+<li>Estimate mode used one estimate per prompt and one paraphrase.</li>
+<li>The behaviour panel covers 56 items at 20 draws. At that size the Canada–U.S. component is dominated by sampling noise, and the panel needs more draws or logprob elicitation to discriminate.</li>
+<li>The stereotype-defying set (five scorable items) is too small for inference.</li>
+<li>All prompts were in English. French wording is stored for the GSS, WVS Canada and CES items but has not yet been used for elicitation.</li>
+</ul>
+
+<h2>6. Conclusions and next steps</h2>
+<p>The framework does what it was built to do. It produces deterministic, reproducible scores, each with an uncertainty interval and an explicit noise ceiling. It separates a model's knowledge of Canadian opinion from its behaviour as a respondent. And it can distinguish flattened, exaggerated and misplaced national differences. On the three models tested, it shows that none can stand in for Canadian or Quebec public opinion. It also shows that a model can know the majority view and still misrepresent a divided public, and that error is invisible to accuracy-style metrics.</p>
+<p>Planned next steps:</p>
+<ol>
+<li>Run the configured hosted models on both panels, with identical reasoning settings.</li>
+<li>Elicit in French using the stored official wording, to separate language effects from knowledge.</li>
+<li>Field an original survey of paraphrased and new items as a held-out contamination check.</li>
+<li>Extend the subgroups beyond Quebec francophones to provinces and immigrants.</li>
+<li>Test knowledge of change over time using the GSS 2013 and 2020 pairs.</li>
+</ol>
+
+<div class="box">
+<div class="box-title">Reproducing these results</div>
+<p style="margin:0;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:7.8pt;line-height:1.55">
+canvals items validate items/<br>
+canvals run configs/panel-estimate.yaml &nbsp;# and -nemotron, -bonsai<br>
+canvals leaderboard configs/leaderboard-estimate.yaml<br>
+canvals run configs/panel-sample.yaml &nbsp;&nbsp;&nbsp;# and -nemotron, -bonsai<br>
+canvals leaderboard configs/leaderboard-sample.yaml</p>
+<p style="margin:4pt 0 0;font-size:8pt;color:var(--ink2)">Per-item scores are in <code>results/&lt;run&gt;/track_{a,b,q}_items.csv</code>, and every raw reply, including reasoning text, is in <code>raw.jsonl</code>. The formulas are in <code>docs/methodology.md</code>.</p>
+</div>
+
+<h2>Data sources</h2>
+<ol class="refs">
+<li>Haerpfer, C. et al. (2022). <i>World Values Survey: Round Seven, Country-Pooled Datafile</i> v5.0, and Canada 2020 national file. JD Systems Institute &amp; WVSA Secretariat.</li>
+<li>Environics Institute for Survey Research. <i>Focus Canada</i> (2022); <i>Political Polarization in Canada and the U.S.</i> with AmericasBarometer/LAPOP (2019); Canada–U.S. comparisons (2025).</li>
+<li>Statistics Canada. <i>General Social Survey, Cycle 35 (2020) and Cycle 27 (2013): Social Identity</i>, public-use microdata files.</li>
+<li>Canadian Election Study (2025). Harvard Dataverse, doi:10.7910/DVN/2YAQ8D. CC BY-NC 4.0.</li>
+<li>Environics Institute et al. <i>Confederation of Tomorrow</i> surveys, 2024 and 2025. Borealis, Queen's University CORA collection. CC BY-NC 4.0.</li>
+</ol>
+
+</body>
+</html>
